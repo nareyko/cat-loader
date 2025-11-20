@@ -137,6 +137,165 @@ export class AppComponent {
 }
 ```
 
+## Complete Example
+
+Here's a complete example showing how to use Cat Loader in a real-world scenario with async data loading:
+
+```javascript
+import { CatLoader } from 'cat-loader';
+
+// Create loader instance
+const loader = CatLoader('#app-container', {
+  size: 120,
+  theme: 'auto',
+  label: 'Loading data...',
+  timeout: 10000, // 10 seconds
+  enablePerformanceObserver: true,
+  onEvent: (eventName, payload) => {
+    // Track loader events for analytics
+    console.log(`Loader event: ${eventName}`, payload);
+  },
+});
+
+// Listen for timeout events
+loader.on('cat-loader-timeout', (payload) => {
+  console.warn('Loading is taking longer than expected:', payload.duration, 'ms');
+  // Optionally show a message to the user
+});
+
+// Start loading
+loader.start();
+
+// Simulate async data loading
+async function loadData() {
+  try {
+    const response = await fetch('/api/data');
+    const data = await response.json();
+
+    // Stop loader when data is loaded
+    loader.stop();
+
+    // Render your data
+    renderData(data);
+  } catch (error) {
+    // Stop loader on error
+    loader.stop();
+    console.error('Failed to load data:', error);
+  }
+}
+
+// Call the async function
+loadData();
+```
+
+**React Example:**
+
+```jsx
+import { useState, useEffect } from 'react';
+import { CatLoader } from 'cat-loader/react';
+
+function DataLoader() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const response = await fetch('/api/data');
+        const result = await response.json();
+        setData(result);
+      } catch (error) {
+        console.error('Error:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchData();
+  }, []);
+
+  return (
+    <div>
+      {loading ? (
+        <CatLoader
+          size={120}
+          theme="auto"
+          label="Loading data..."
+          timeout={10000}
+          enablePerformanceObserver={true}
+          onTimeout={(e) => console.warn('Timeout:', e.detail)}
+        />
+      ) : (
+        <div>{/* Render your data */}</div>
+      )}
+    </div>
+  );
+}
+```
+
+## Configuration Options
+
+### Size Options
+
+The loader supports different sizes:
+
+```javascript
+// Small (80px)
+const smallLoader = CatLoader('#container', { size: 80 });
+
+// Default (120px)
+const defaultLoader = CatLoader('#container', { size: 120 });
+
+// Large (160px)
+const largeLoader = CatLoader('#container', { size: 160 });
+```
+
+### Theme Options
+
+```javascript
+// Auto-detect system theme
+const autoLoader = CatLoader('#container', { theme: 'auto' });
+
+// Force light theme
+const lightLoader = CatLoader('#container', { theme: 'light' });
+
+// Force dark theme
+const darkLoader = CatLoader('#container', { theme: 'dark' });
+```
+
+### Animation Speed
+
+Control the animation speed:
+
+```javascript
+// Slower (0.5x speed)
+const slowLoader = CatLoader('#container', { animationSpeed: 0.5 });
+
+// Normal (1x speed)
+const normalLoader = CatLoader('#container', { animationSpeed: 1.0 });
+
+// Faster (2x speed)
+const fastLoader = CatLoader('#container', { animationSpeed: 2.0 });
+```
+
+### Dynamic Updates
+
+Update loader properties at runtime:
+
+```javascript
+const loader = CatLoader('#container', { size: 120, label: 'Loading...' });
+loader.start();
+
+// Update label dynamically
+loader.setLabel('Almost done...');
+
+// Change theme
+loader.setTheme('dark');
+
+// Stop when done
+loader.stop();
+```
+
 ## Optional Features
 
 ### Timeout
@@ -332,6 +491,36 @@ For no-JavaScript contexts (e.g., CSP-restricted emails), use the static fallbac
 
 The fallback SVG is located at `assets/fallback.svg` and can be used in environments where JavaScript is disabled or blocked.
 
+### Shadow DOM Support
+
+Cat Loader works seamlessly with Shadow DOM for style isolation:
+
+```javascript
+const shadowHost = document.createElement('div');
+const shadowRoot = shadowHost.attachShadow({ mode: 'open' });
+document.body.appendChild(shadowHost);
+
+// Create loader in shadow DOM
+const loader = CatLoader(shadowRoot, {
+  size: 120,
+  theme: 'auto',
+});
+
+loader.start();
+```
+
+**Web Component in Shadow DOM:**
+
+```html
+<div id="shadow-host"></div>
+
+<script>
+  const host = document.getElementById('shadow-host');
+  const shadow = host.attachShadow({ mode: 'open' });
+  shadow.innerHTML = '<cat-loader size="120" theme="auto"></cat-loader>';
+</script>
+```
+
 ### Media Query Support
 
 The loader respects user accessibility preferences:
@@ -341,6 +530,73 @@ The loader respects user accessibility preferences:
 - **`prefers-reduced-motion: reduce`** - Slows down or disables animations
 
 These preferences are automatically detected and applied. No configuration needed.
+
+## CDN Usage
+
+You can use Cat Loader directly from a CDN without npm:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="https://unpkg.com/cat-loader@1.0.0/dist/tokens.css" />
+  </head>
+  <body>
+    <div id="loader-container"></div>
+
+    <script type="module">
+      import { CatLoader } from 'https://unpkg.com/cat-loader@1.0.0/dist/index.js';
+
+      const loader = CatLoader('#loader-container', {
+        size: 120,
+        theme: 'auto',
+        label: 'Loading...',
+      });
+
+      loader.start();
+    </script>
+  </body>
+</html>
+```
+
+**Web Component via CDN:**
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="https://unpkg.com/cat-loader@1.0.0/dist/tokens.css" />
+  </head>
+  <body>
+    <script type="module">
+      import 'https://unpkg.com/cat-loader@1.0.0/dist/index.js';
+    </script>
+
+    <cat-loader size="120" theme="auto" label="Loading..."></cat-loader>
+  </body>
+</html>
+```
+
+## Design Tokens
+
+Customize the loader appearance using CSS custom properties:
+
+```css
+.my-loader {
+  --cat-color-fur-primary: #ff6b6b;
+  --cat-color-fur-border: #c92a2a;
+  --cat-color-collar-base: #4ecdc4;
+  --cat-color-collar-highlight: #45b7b8;
+  --cat-motion-easing-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+```
+
+```javascript
+const loader = CatLoader('.my-loader', { size: 120 });
+loader.start();
+```
+
+See the [Design Tokens Guide](docs/1.0.0/tokens-guide.md) for a complete list of available tokens.
 
 ## Documentation
 
