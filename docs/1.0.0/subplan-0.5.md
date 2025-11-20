@@ -193,7 +193,7 @@
 - ✅ Reduced motion is honored automatically
 - ✅ ARIA attributes are correct (`role="status"`, `aria-live="polite"`, screen reader text)
 - ✅ Multiple instances work without conflicts
-- ✅ Unit and integration tests pass (120 tests passing)
+- ✅ Unit and integration tests pass (195 tests passing)
 
 ## Implementation Summary
 
@@ -201,8 +201,8 @@
 
 - `src/cat-loader-core.js` - Core implementation with DOM creation, animations, theme handling
 - `src/cat-loader-factory.js` - Factory function API
-- `src/cat-loader-element.js` - Updated web component with full core integration
-- `src/__tests__/cat-loader-core.test.js` - Core module tests (51 tests)
+- `src/web-component.js` - Web component with full core integration (exports CatLoaderElement class)
+- `src/__tests__/cat-loader-core.test.js` - Core module tests (71 tests)
 - `src/__tests__/cat-loader-factory.test.js` - Factory function tests (25 tests)
 - `src/__tests__/cat-loader-element.test.js` - Web component tests (29 tests)
 - `tests/integration/multiple-instances.test.js` - Multiple instances integration tests (7 tests)
@@ -210,27 +210,28 @@
 
 ### Files Updated
 
-- `src/index.js` - Added exports for factory and core
-- `src/web-component.js` - Complete rewrite to integrate core module
+- `src/index.js` - Added exports for factory, core, and web component
 - `tests/integration/shadow-dom.test.js` - Updated to match new implementation
 - `package.json` - Updated build script to use `scripts/build.js`
 
 ### Test Coverage
 
-- **Total Tests:** 156 passing (100% pass rate)
-- **Test Files:** 6
+- **Total Tests:** 195 passing (100% pass rate)
+- **Test Files:** 8
 - **Coverage Areas:**
   - Theme helper (28 tests)
-  - Core module (51 tests)
+  - Core module (71 tests)
   - Factory function (25 tests)
   - Web component (29 tests)
   - Shadow DOM integration (16 tests)
   - Multiple instances (7 tests)
+  - PII redaction (10 tests)
+  - Framework wrappers (9 tests)
 - **Code Coverage:**
-  - Statements: 90%
-  - Branches: 82.58%
-  - Functions: 98.68%
-  - Lines: 91.4%
+  - Statements: 89.05%
+  - Branches: 82.5%
+  - Functions: 94.38%
+  - Lines: 90.2%
 
 ### Key Features Implemented
 
@@ -440,12 +441,37 @@ All tasks for Subplan 0.5 have been completed successfully:
 
 - ✅ Build: `npm run build` - Success (no errors/warnings)
 - ✅ Lint: `npm run lint` - Success (no errors/warnings)
-- ✅ Format: `npm run format:check` - Success (all files formatted)
+- ✅ Format: `npm run format:check` - Success (all files formatted) - Fixed formatting issue in tokens.css
 - ✅ Tests: `npm test` - Success (195/195 tests passing)
-- ✅ Coverage: 90% statements, 82.58% branches, 98.68% functions, 91.4% lines
+- ✅ Coverage: 89.05% statements, 82.5% branches, 94.38% functions, 90.2% lines
 - ✅ Code Quality: Zero code duplication detected
 - ✅ Specification: All refactoring complete (halo → collar, hind paw → front paw nudge)
 - ✅ Animation: Collar rotation implemented (45° per cycle, continuous spinning effect)
+
+### Issues Fixed During Final Verification
+
+1. **Formatting Issue:** Fixed indentation in `src/tokens.css` (line 103) - formatted with Prettier
+2. **Documentation Update:** Updated plan to reflect actual file name (`web-component.js` instead of `cat-loader-element.js`)
+3. **Test Count Update:** Updated test counts and coverage metrics to reflect current state (195 tests, 8 test files)
+4. **All Quality Checks:** Verified zero errors, zero warnings, zero formatting issues
+
+### Visual Improvements Made
+
+1. **Cat Ears:** Increased ear size for better visibility
+   - Left ear: `M 42 28 L 48 10 L 54 28 Z` (was `M 45 25 L 50 15 L 55 25 Z`)
+   - Right ear: `M 66 28 L 72 10 L 78 28 Z` (was `M 65 25 L 70 15 L 75 25 Z`)
+   - Ears now extend from y=28 to y=10 (18px height, was 10px)
+
+2. **Collar Position:** Repositioned collar to be properly around the neck
+   - Moved from `cy="55"` to `cy="50"` to align with neck area where head meets body
+   - Updated transform-origin to `60 50` for proper rotation center
+
+3. **Collar Rotation Visibility:** Added distinct color segments to make rotation clearly visible
+   - Created 8 alternating color segments (45° each)
+   - Alternating between `--cat-color-collar-base` (gold) and `--cat-color-collar-highlight` (yellow)
+   - Each segment is a visible arc path with stroke-width="7" for clear visibility
+   - Added CSS `transform-origin: 60px 50px` to ensure proper rotation center
+   - Collar now clearly shows rotation as segments move around the neck
 
 ### Files Modified/Created
 

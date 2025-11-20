@@ -110,24 +110,8 @@ function createCatSVG(size) {
         </filter>
       </defs>
       
-      <!-- Cat Body -->
+      <!-- Cat Body (rendered first, behind collar) -->
       <g class="cat-loader__body">
-        <!-- Head -->
-        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"/>
-        <!-- Ears -->
-        <path d="M 45 25 L 50 15 L 55 25 Z" fill="var(--cat-color-fur-primary, #F4A460)"/>
-        <path d="M 65 25 L 70 15 L 75 25 Z" fill="var(--cat-color-fur-primary, #F4A460)"/>
-        <!-- Inner ears -->
-        <path d="M 47 22 L 50 17 L 53 22 Z" fill="var(--cat-color-fur-shadow, #D2691E)"/>
-        <path d="M 67 22 L 70 17 L 73 22 Z" fill="var(--cat-color-fur-shadow, #D2691E)"/>
-        <!-- Eyes -->
-        <circle cx="55" cy="38" r="3" fill="#000"/>
-        <circle cx="65" cy="38" r="3" fill="#000"/>
-        <!-- Nose -->
-        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"/>
-        <!-- Mouth -->
-        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
         <!-- Body -->
         <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"/>
         <!-- Tail -->
@@ -137,14 +121,54 @@ function createCatSVG(size) {
         <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"/>
       </g>
       
-      <!-- Protective Collar (around neck) -->
-      <g class="cat-loader__collar" transform-origin="60 55">
-        <!-- Outer ring -->
-        <circle cx="60" cy="55" r="28" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="6" opacity="0.8" filter="url(#collar-glow)"/>
-        <!-- Inner padding (plush appearance) -->
-        <circle cx="60" cy="55" r="24" fill="var(--cat-color-collar-base, #FFD700)" opacity="0.6"/>
-        <!-- Highlight -->
-        <circle cx="60" cy="52" r="22" fill="var(--cat-color-collar-highlight, #FFE44D)" opacity="0.4"/>
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head bottom is at y=65 (cy=40 + r=25), neck area is around y=50-52, collar should be at y=50-51 -->
+      <g class="cat-loader__collar" transform-origin="60 51">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="51" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"/>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 24 A 27 27 0 0 1 79.1 31.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 31.9 A 27 27 0 0 1 87 51" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 51 A 27 27 0 0 1 79.1 70.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 70.1 A 27 27 0 0 1 60 78" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 78 A 27 27 0 0 1 40.9 70.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 70.1 A 27 27 0 0 1 33 51" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 51 A 27 27 0 0 1 40.9 31.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 31.9 A 27 27 0 0 1 60 24" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="51" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"/>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"/>
+        <circle cx="65" cy="38" r="3" fill="#000"/>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"/>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
       </g>
       
       <!-- Front Paw (animated - right paw) -->
@@ -167,6 +191,7 @@ function createCatSVG(size) {
 function createAnimationCSS(animationSpeed) {
   const baseDuration = 1200; // Base duration in ms
   const duration = baseDuration / animationSpeed;
+  const collarRotationDuration = duration * 3; // Slower rotation for collar (3x slower)
 
   return `
     @keyframes paw-nudge {
@@ -195,7 +220,7 @@ function createAnimationCSS(animationSpeed) {
         transform: rotate(0deg);
       }
       100% {
-        transform: rotate(45deg);
+        transform: rotate(360deg);
       }
     }
     
@@ -231,10 +256,8 @@ function createAnimationCSS(animationSpeed) {
     }
     
     .cat-loader__collar {
-      animation: 
-        collar-rotate ${duration}ms linear infinite,
-        collar-wobble ${duration}ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
-      animation-delay: ${duration * 0.4}ms;
+      transform-origin: 60px 51px;
+      animation: collar-rotate ${collarRotationDuration}ms linear infinite;
     }
     
     .cat-loader__body {
@@ -246,8 +269,7 @@ function createAnimationCSS(animationSpeed) {
         animation-duration: ${duration * 3}ms;
       }
       .cat-loader__collar {
-        animation: collar-rotate ${duration * 3}ms linear infinite;
-        animation-delay: ${duration * 1.2}ms;
+        animation: collar-rotate ${collarRotationDuration * 2}ms linear infinite;
       }
       .cat-loader__body {
         animation: none;
