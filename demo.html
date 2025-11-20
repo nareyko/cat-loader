@@ -268,70 +268,50 @@
         style="margin-top: 1rem; padding: 1rem; background: #f8f8f8; border-radius: 4px"
       ></div>
       <div class="code-block" id="perf-code">
-        const loader = CatLoader('#performance-demo-container', { enablePerformanceObserver: true });
-        loader.start(); // Performance mark created: loader-instanceId-start
-        loader.stop(); // Performance measure created: loader-instanceId-dwell
-        const measures = performance.getEntriesByName('loader-instanceId-dwell', 'measure');
+        const loader = CatLoader('#performance-demo-container', { enablePerformanceObserver: true }); loader.start(); //
+        Performance mark created: loader-instanceId-start loader.stop(); // Performance measure created:
+        loader-instanceId-dwell const measures = performance.getEntriesByName('loader-instanceId-dwell', 'measure');
         console.log('Dwell time:', measures[0]?.duration, 'ms');
       </div>
     </div>
 
     <div class="demo-section">
       <h2>13a. Timeout Feature</h2>
-      <p>Configure a timeout to detect when the loader runs longer than expected. Open browser console to see timeout event.</p>
+      <p>
+        Configure a timeout to detect when the loader runs longer than expected. Open browser console to see timeout
+        event.
+      </p>
       <div class="button-group">
         <button onclick="startTimeoutDemo()">Start Loader (5s timeout)</button>
         <button onclick="stopTimeoutDemo()" id="stop-timeout-btn" disabled>Stop Loader</button>
       </div>
       <div class="loader-container" id="timeout-demo-container"></div>
-      <div
-        id="timeout-output"
-        style="margin-top: 1rem; padding: 1rem; background: #f8f8f8; border-radius: 4px"
-      ></div>
+      <div id="timeout-output" style="margin-top: 1rem; padding: 1rem; background: #f8f8f8; border-radius: 4px"></div>
       <div class="code-block" id="timeout-code">
-        const loader = CatLoader('#timeout-demo-container', {
-          size: 120,
-          timeout: 5000, // 5 seconds
-        });
-        loader.on('cat-loader-timeout', (payload) => {
-          console.warn('Loader timeout:', payload.duration, 'ms');
-        });
+        const loader = CatLoader('#timeout-demo-container', { size: 120, timeout: 5000, // 5 seconds });
+        loader.on('cat-loader-timeout', (payload) => { console.warn('Loader timeout:', payload.duration, 'ms'); });
         loader.start();
       </div>
     </div>
 
     <div class="demo-section">
       <h2>13b. PII Redaction</h2>
-      <p>Redact sensitive information before sending events to analytics. Open browser console to see redacted payloads.</p>
+      <p>
+        Redact sensitive information before sending events to analytics. Open browser console to see redacted payloads.
+      </p>
       <div class="button-group">
         <button onclick="startPIIRedactionDemo()">Start Loader with PII Redaction</button>
         <button onclick="stopPIIRedactionDemo()" id="stop-pii-btn" disabled>Stop Loader</button>
       </div>
       <div class="loader-container" id="pii-demo-container"></div>
       <div class="code-block" id="pii-code">
-        import { redactPII, createRedactedEventHandler } from 'cat-loader/react';
-        
-        // Option 1: Manual redaction
-        const redacted = redactPII(payload, {
-          hashInstanceId: true,
-          fieldsToRedact: ['userId', 'sessionId'],
-        });
-        
-        // Option 2: Create event handler with redaction
-        const redactedHandler = createRedactedEventHandler({
-          hashInstanceId: true,
-          fieldsToRedact: ['userId'],
-        });
-        
-        const loader = CatLoader('#pii-demo-container', {
-          size: 120,
-          onEvent: (eventName, payload) => {
-            const { payload: redacted } = redactedHandler(eventName, payload);
-            console.log('Redacted event:', eventName, redacted);
-            // analytics.track(`cat-loader-${eventName}`, redacted);
-          },
-        });
-        loader.start();
+        import { redactPII, createRedactedEventHandler } from 'cat-loader/react'; // Option 1: Manual redaction const
+        redacted = redactPII(payload, { hashInstanceId: true, fieldsToRedact: ['userId', 'sessionId'], }); // Option 2:
+        Create event handler with redaction const redactedHandler = createRedactedEventHandler({ hashInstanceId: true,
+        fieldsToRedact: ['userId'], }); const loader = CatLoader('#pii-demo-container', { size: 120, onEvent:
+        (eventName, payload) => { const { payload: redacted } = redactedHandler(eventName, payload);
+        console.log('Redacted event:', eventName, redacted); // analytics.track(`cat-loader-${eventName}`, redacted); },
+        }); loader.start();
       </div>
     </div>
 
@@ -661,7 +641,7 @@
         if (piiDemoLoader) {
           piiDemoLoader.destroy();
         }
-        
+
         // Simulate PII redaction (in real app, import from cat-loader/react)
         const createRedactedEventHandler = (options) => {
           const hashString = (str) => {
@@ -673,7 +653,7 @@
             }
             return Math.abs(hash).toString(36);
           };
-          
+
           return (eventName, payload) => {
             const redacted = { ...payload };
             if (options.hashInstanceId && redacted.instanceId) {
@@ -691,12 +671,12 @@
             return { eventName, payload: redacted };
           };
         };
-        
+
         const redactedHandler = createRedactedEventHandler({
           hashInstanceId: true,
           fieldsToRedact: ['userId', 'sessionId'],
         });
-        
+
         piiDemoLoader = CatLoader('#pii-demo-container', {
           size: 120,
           theme: 'auto',
@@ -729,8 +709,8 @@
       <h2>14. Timeout Feature</h2>
       <p>Configure a timeout to detect when the loader runs longer than expected:</p>
       <div class="code-block">
-        const loader = CatLoader('#container', { size: 120, timeout: 5000 }); loader.on('cat-loader-timeout',
-        (payload) => { console.warn('Loader timeout:', payload.duration, 'ms'); }); loader.start();
+        const loader = CatLoader('#container', { size: 120, timeout: 5000 }); loader.on('cat-loader-timeout', (payload)
+        => { console.warn('Loader timeout:', payload.duration, 'ms'); }); loader.start();
       </div>
     </div>
 
