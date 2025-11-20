@@ -28,8 +28,8 @@
     "indicator",
     "accessibility"
   ],
-  "author": "",
-  "license": "MIT",
+  "author": "Vadim Nareyko <vadim@nareyko.com>",
+  "license": "GPL-3.0",
   "engines": {
     "node": ">=18.0.0"
   },

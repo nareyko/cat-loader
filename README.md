@@ -63,6 +63,12 @@ The project uses GitHub Actions for continuous integration. The CI pipeline runs
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on contributing to this project.
 
+## Author
+
+Vadim Nareyko <vadim@nareyko.com>
+
 ## License
 
-MIT
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+
+For commercial use or proprietary projects that cannot comply with GPL-3.0, a commercial license is available by request. Please contact **Vadim Nareyko** at **vadim@nareyko.com** for commercial licensing options.

@@ -171,6 +171,7 @@ The v1.0.0 release is successful when:
 
 ---
 
+**Author:** Vadim Nareyko <vadim@nareyko.com>  
 **Last Updated:** [Date]  
 **Current Status:** Planning phase  
 **Next Action:** Begin Subplan 0.1

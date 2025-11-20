@@ -556,3 +556,7 @@ Both APIs share the same core implementation, ensuring consistent behavior and f
   - Exposes properties and methods
   - Handles attribute changes via `observedAttributes` and `attributeChangedCallback`
 - **Benefits**: Single source of truth, easier maintenance, consistent behavior across both APIs
+
+---
+
+**Author:** Vadim Nareyko <vadim@nareyko.com>
