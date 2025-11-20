@@ -120,13 +120,15 @@ export class CatLoaderElement extends HTMLElement {
 
   /**
    * Gets CSS styles for Shadow DOM
+   *
+   * Note: CSS custom properties cascade into Shadow DOM, so tokens set on the host
+   * element (via applyCatLoaderTheme or CSS) are available here. Default token
+   * values are defined in tokens.css on :root.
+   *
    * @returns {string} CSS string
    */
   _getStyles() {
-    // Import tokens.css content would be injected here
-    // For now, return basic styles with token references
     return `
-      /* Import tokens - in production, this would be the actual tokens.css content */
       :host {
         display: inline-block;
       }

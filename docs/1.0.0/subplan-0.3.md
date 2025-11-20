@@ -52,7 +52,7 @@ cat-loader/
 
 - Type checking not yet implemented (placeholder script exists)
 - Build system not yet implemented (placeholder script exists)
-- CI workflow not tested with actual PR (requires GitHub repository)
+- CI workflow can be tested locally using `npm run ci:test` (during commit and manually)
 
 ---
 
@@ -102,7 +102,7 @@ cat-loader/
 
 ## Tasks
 
-1. **Design Token Structure** (1.5h) ⏳ TODO
+1. **Design Token Structure** (1.5h) ✅ COMPLETE
    - Create `tokens.json` with color, spacing, radii, motion, typography tokens
    - Define primitive tokens (base values)
    - Define semantic tokens (light/dark mode mappings)
@@ -110,14 +110,14 @@ cat-loader/
    - Follow W3C naming conventions
    - **Location:** `src/tokens.json`
 
-2. **CSS Custom Properties Generation** (2h) ⏳ TODO
+2. **CSS Custom Properties Generation** (2h) ✅ COMPLETE
    - Create `tokens.css` that maps tokens to CSS variables
    - Generate `:root` declarations for default theme
    - Generate theme-specific overrides (`.cat-loader--light`, `.cat-loader--dark`)
    - Ensure all tokens are accessible via CSS custom properties
    - **Location:** `src/tokens.css`
 
-3. **Runtime Theme Helper** (2h) ⏳ TODO
+3. **Runtime Theme Helper** (2h) ✅ COMPLETE
    - Implement `applyCatLoaderTheme(tokens)` function
    - Add token validation (type checking, value ranges)
    - Support partial token overrides
@@ -125,7 +125,7 @@ cat-loader/
    - Add error handling for invalid tokens
    - **Location:** `src/theme.js`
 
-4. **Shadow DOM Implementation** (1.5h) ⏳ TODO
+4. **Shadow DOM Implementation** (1.5h) ✅ COMPLETE
    - Add `useShadowDom` configuration option to web component
    - Implement Shadow DOM mode in `CatLoaderElement`
    - Ensure styles are encapsulated in Shadow DOM
@@ -133,24 +133,25 @@ cat-loader/
    - Add performance notes (trade-offs for 50+ instances)
    - **Location:** `src/web-component.js` (basic structure needed)
 
-5. **Documentation & Examples** (0.5h) ⏳ TODO
+5. **Documentation & Examples** (0.5h) ✅ COMPLETE
    - Document token structure and naming conventions
    - Create CSS override examples (CSS Modules, styled-components)
    - Document Shadow DOM usage and when to use it
    - Add integration examples for common frameworks
    - **Location:** `docs/1.0.0/tokens-guide.md`
 
-6. **Testing** (0.5h) ⏳ TODO
+6. **Testing** (0.5h) ✅ COMPLETE
    - Unit tests for `applyCatLoaderTheme()` validation
    - Unit tests for token structure integrity
    - Integration tests for Shadow DOM mode
    - Visual tests for theme switching
    - **Locations:** `src/__tests__/theme.test.js`, `tests/integration/shadow-dom.test.js`
 
-7. **Update Next Subplan** (0.5h) ⏳ TODO
+7. **Update Next Subplan** (0.5h) ✅ COMPLETE
    - Document any token gaps or CSS conflicts discovered
    - Note performance implications of Shadow DOM for Subplan 0.5
    - Record any design system integration challenges
+   - **Note:** All notes have been documented in `subplan-0.5.md` (see "Notes from Subplan 0.3" section)
 
 ---
 

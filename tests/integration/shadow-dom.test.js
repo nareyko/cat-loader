@@ -1,6 +1,6 @@
 /**
  * Integration tests for Shadow DOM mode
- * 
+ *
  * @module shadow-dom.test
  */
 
@@ -13,7 +13,7 @@ describe('Shadow DOM Integration', () => {
   beforeEach(() => {
     container = document.createElement('div');
     document.body.appendChild(container);
-    
+
     // Register custom element
     if (!customElements.get('cat-loader')) {
       defineCatLoaderElement('cat-loader');
@@ -61,7 +61,7 @@ describe('Shadow DOM Integration', () => {
 
       const shadowRoot = element.shadowRoot;
       const styleElement = shadowRoot.querySelector('style');
-      
+
       expect(styleElement).toBeTruthy();
       expect(styleElement.textContent).toContain('.cat-loader');
     });
@@ -73,7 +73,7 @@ describe('Shadow DOM Integration', () => {
 
       const shadowRoot = element.shadowRoot;
       const loaderContainer = shadowRoot.querySelector('.cat-loader');
-      
+
       expect(loaderContainer).toBeTruthy();
       expect(loaderContainer.getAttribute('role')).toBe('status');
     });
@@ -85,7 +85,7 @@ describe('Shadow DOM Integration', () => {
 
       const shadowRoot = element.shadowRoot;
       const slot = shadowRoot.querySelector('slot[name="label"]');
-      
+
       expect(slot).toBeTruthy();
     });
 
@@ -123,7 +123,7 @@ describe('Shadow DOM Integration', () => {
 
       const shadowRoot = element.shadowRoot;
       const styleElement = shadowRoot.querySelector('style');
-      
+
       // Styles should only exist in shadow root
       expect(document.querySelector('style[data-cat-loader]')).toBeNull();
       expect(styleElement.parentNode).toBe(shadowRoot);
@@ -137,7 +137,7 @@ describe('Shadow DOM Integration', () => {
 
       const shadowRoot = element.shadowRoot;
       const loaderContainer = shadowRoot.querySelector('.cat-loader');
-      
+
       expect(loaderContainer.getAttribute('aria-label')).toBe('Custom loading message');
     });
 
@@ -148,7 +148,7 @@ describe('Shadow DOM Integration', () => {
 
       const shadowRoot = element.shadowRoot;
       const loaderContainer = shadowRoot.querySelector('.cat-loader');
-      
+
       expect(loaderContainer.getAttribute('aria-label')).toBe('Loading');
     });
   });
@@ -212,4 +212,3 @@ describe('Shadow DOM Integration', () => {
     });
   });
 });
-

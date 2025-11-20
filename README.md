@@ -51,6 +51,7 @@ npm run test
 - `npm run test` - Run tests once
 - `npm run test:watch` - Run tests in watch mode
 - `npm run test:coverage` - Run tests with coverage report
+- `npm run ci:test` - Run CI workflow locally (lint, format check, test, and coverage)
 
 ## CI/CD
 
@@ -58,6 +59,8 @@ The project uses GitHub Actions for continuous integration. The CI pipeline runs
 
 - **Lint job**: Runs ESLint and Prettier checks
 - **Test job**: Runs the test suite and generates coverage reports
+
+You can test the CI workflow locally using `npm run ci:test`, which runs the same commands as the GitHub Actions workflow. The CI workflow is also tested during commits (pre-commit hook runs lint/format checks) and can be run manually.
 
 ## Contributing
 

@@ -10,9 +10,9 @@
 
 :root {
   /* Color Tokens - Light Mode (default) */
-  --cat-color-fur-primary: #F4A460;
-  --cat-color-fur-shadow: #D2691E;
-  --cat-color-halo-glow: #FFD700;
+  --cat-color-fur-primary: #f4a460;
+  --cat-color-fur-shadow: #d2691e;
+  --cat-color-halo-glow: #ffd700;
   --cat-color-background-overlay: rgba(0, 0, 0, 0.1);
   --cat-color-label-text: #333333;
 
@@ -37,7 +37,8 @@
   --cat-motion-easing-ease-out: cubic-bezier(0, 0, 0.2, 1);
 
   /* Typography Tokens */
-  --cat-font-family-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --cat-font-family-display:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   --cat-font-family-label: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   --cat-font-size-label: 14px;
   --cat-font-size-label-large: 16px;
@@ -48,19 +49,18 @@
 
 /* Light Theme Overrides */
 .cat-loader--light {
-  --cat-color-fur-primary: #F4A460;
-  --cat-color-fur-shadow: #D2691E;
-  --cat-color-halo-glow: #FFD700;
+  --cat-color-fur-primary: #f4a460;
+  --cat-color-fur-shadow: #d2691e;
+  --cat-color-halo-glow: #ffd700;
   --cat-color-background-overlay: rgba(0, 0, 0, 0.1);
   --cat-color-label-text: #333333;
 }
 
 /* Dark Theme Overrides */
 .cat-loader--dark {
-  --cat-color-fur-primary: #E8956F;
-  --cat-color-fur-shadow: #CD853F;
-  --cat-color-halo-glow: #FFA500;
+  --cat-color-fur-primary: #e8956f;
+  --cat-color-fur-shadow: #cd853f;
+  --cat-color-halo-glow: #ffa500;
   --cat-color-background-overlay: rgba(255, 255, 255, 0.1);
-  --cat-color-label-text: #E0E0E0;
+  --cat-color-label-text: #e0e0e0;
 }
-
