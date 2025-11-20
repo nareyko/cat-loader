@@ -1,0 +1,20 @@
+{
+  "threshold": 5,
+  "reporters": ["html", "console"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/report/**",
+    "**/*.test.js",
+    "**/*.spec.js",
+    "**/__tests__/**",
+    "**/tests/**",
+    "**/*.config.js",
+    "**/demo.html"
+  ],
+  "format": ["javascript"],
+  "minLines": 5,
+  "minTokens": 50,
+  "output": "./report"
+}

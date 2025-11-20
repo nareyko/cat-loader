@@ -691,5 +691,74 @@
         <li>Observe the visual changes in the loader above</li>
       </ol>
     </div>
+
+    <div class="demo-section">
+      <h2>20. Visual Regression Test Scenarios</h2>
+      <p>This section showcases all scenarios covered by visual regression tests:</p>
+
+      <h3>Theme Variations</h3>
+      <div class="loader-grid">
+        <div class="loader-container" style="background: #fff">
+          <cat-loader theme="light" size="120" aria-label="Light theme for visual regression"></cat-loader>
+        </div>
+        <div class="loader-container" style="background: #000">
+          <cat-loader theme="dark" size="120" aria-label="Dark theme for visual regression"></cat-loader>
+        </div>
+        <div class="loader-container" style="background: #f5f5f5">
+          <cat-loader theme="auto" size="120" aria-label="Auto theme for visual regression"></cat-loader>
+        </div>
+      </div>
+
+      <h3>Size Variations</h3>
+      <div class="loader-grid">
+        <div class="loader-container">
+          <cat-loader size="80" aria-label="80px size for visual regression"></cat-loader>
+        </div>
+        <div class="loader-container">
+          <cat-loader size="120" aria-label="120px size for visual regression"></cat-loader>
+        </div>
+        <div class="loader-container">
+          <cat-loader size="160" aria-label="160px size for visual regression"></cat-loader>
+        </div>
+      </div>
+
+      <h3>Shadow DOM Mode</h3>
+      <div class="loader-container">
+        <cat-loader use-shadow-dom size="120" aria-label="Shadow DOM mode for visual regression"></cat-loader>
+      </div>
+
+      <h3>Reduced Motion</h3>
+      <p>Enable "prefers-reduced-motion: reduce" in browser DevTools to see reduced motion mode.</p>
+      <div class="loader-container">
+        <cat-loader size="120" aria-label="Reduced motion mode for visual regression"></cat-loader>
+      </div>
+
+      <p>
+        <strong>Note:</strong> These scenarios are automatically tested in CI using Playwright visual regression tests.
+      </p>
+    </div>
+
+    <div class="demo-section">
+      <h2>21. CI/CD Quality Gates</h2>
+      <p>This project uses comprehensive CI/CD quality gates:</p>
+      <ul>
+        <li><strong>Lint:</strong> ESLint with complexity rules (max complexity: 15, max depth: 4)</li>
+        <li><strong>Tests:</strong> Unit tests with 90%+ statement coverage</li>
+        <li><strong>Visual Regression:</strong> Playwright screenshot tests for all key states</li>
+        <li><strong>Build:</strong> Production build verification</li>
+        <li><strong>Bundle Size:</strong> Enforced limit of 15KB gzipped</li>
+        <li>
+          <strong>Static Analysis:</strong> jscpd duplicate detection (&lt;5% threshold), depcheck for unused
+          dependencies
+        </li>
+      </ul>
+      <p><strong>Bundle Size Monitoring:</strong></p>
+      <div class="code-block">npm run check:size # Check bundle size against 15KB limit</div>
+      <p><strong>Static Analysis:</strong></p>
+      <div class="code-block">
+        npm run check:duplicates # Check for duplicate code (&lt;5% threshold) npm run check:deps # Check for unused
+        dependencies
+      </div>
+    </div>
   </body>
 </html>

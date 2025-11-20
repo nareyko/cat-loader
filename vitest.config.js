@@ -5,6 +5,7 @@ export default defineConfig({
     globals: true,
     environment: 'happy-dom',
     passWithNoTests: true,
+    exclude: ['node_modules/', 'dist/', 'build/', '**/*.config.js', 'tests/visual/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

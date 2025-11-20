@@ -395,10 +395,47 @@ npm run test
 
 The project uses GitHub Actions for continuous integration. The CI pipeline runs on every pull request and push to main/master branches:
 
-- **Lint job**: Runs ESLint and Prettier checks
-- **Test job**: Runs the test suite and generates coverage reports
+- **Lint job**: Runs ESLint (with complexity rules) and Prettier checks
+- **Type Check job**: Validates TypeScript/JSDoc types (placeholder for future implementation)
+- **Test job**: Runs the test suite with coverage reports (matrix testing on Node.js 18.x and 20.x)
+- **Visual Regression job**: Runs Playwright screenshot tests to detect visual changes
+- **Build job**: Verifies production build completes successfully
+- **Bundle Size job**: Enforces bundle size limit (<15KB gzipped)
+- **Static Analysis job**: Runs jscpd (duplicate detection, <5% threshold) and depcheck (unused dependencies)
+- **Publish job**: Automatically publishes to npm on version tags (v\*)
 
-You can test the CI workflow locally using `npm run ci:test`, which runs the same commands as the GitHub Actions workflow. The CI workflow is also tested during commits (pre-commit hook runs lint/format checks) and can be run manually.
+### Visual Regression Testing
+
+Visual regression tests use Playwright to capture screenshots of all key loader states:
+
+- Light/dark/auto themes
+- Different sizes (80px, 120px, 160px)
+- Reduced motion mode
+- Shadow DOM mode
+
+To update baseline screenshots after intentional visual changes:
+
+```bash
+npm run test:visual:update
+```
+
+### Static Analysis
+
+The project enforces code quality through:
+
+- **jscpd**: Detects duplicate code (threshold: <5%)
+- **depcheck**: Identifies unused dependencies
+- **ESLint complexity rules**: Max complexity 30, max depth 4, max lines per function 120
+
+### Bundle Size
+
+Bundle size is enforced at 15KB gzipped. Check current size:
+
+```bash
+npm run check:size
+```
+
+You can test the CI workflow locally using `npm run ci:test` or `npm run ci:full` (includes all quality checks). The CI workflow is also tested during commits (pre-commit hook runs lint/format checks) and can be run manually.
 
 ## Contributing
 

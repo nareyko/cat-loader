@@ -1,12 +1,12 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-20T16:17:57.141Z",
+    "detectionDate": "2025-11-20T20:41:06.046Z",
     "formats": {
       "javascript": {
         "sources": {
           "src/vue/useCatLoader.js": {
-            "lines": 111,
-            "tokens": 690,
+            "lines": 126,
+            "tokens": 738,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -17,8 +17,8 @@
             "newClones": 0
           },
           "src/vue/index.js": {
-            "lines": 7,
-            "tokens": 31,
+            "lines": 8,
+            "tokens": 47,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -29,8 +29,8 @@
             "newClones": 0
           },
           "src/react/useCatLoader.js": {
-            "lines": 88,
-            "tokens": 577,
+            "lines": 103,
+            "tokens": 625,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -41,20 +41,8 @@
             "newClones": 0
           },
           "src/react/index.js": {
-            "lines": 7,
-            "tokens": 34,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/react/CatLoader.jsx": {
-            "lines": 0,
-            "tokens": 3,
+            "lines": 8,
+            "tokens": 50,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -65,8 +53,8 @@
             "newClones": 0
           },
           "src/web-component.js": {
-            "lines": 364,
-            "tokens": 1897,
+            "lines": 387,
+            "tokens": 2008,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -88,9 +76,21 @@
             "newDuplicatedLines": 0,
             "newClones": 0
           },
+          "src/pii-redaction.js": {
+            "lines": 100,
+            "tokens": 624,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
           "src/index.js": {
-            "lines": 9,
-            "tokens": 59,
+            "lines": 10,
+            "tokens": 75,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -101,7 +101,7 @@
             "newClones": 0
           },
           "src/cat-loader-factory.js": {
-            "lines": 161,
+            "lines": 163,
             "tokens": 687,
             "sources": 1,
             "clones": 0,
@@ -113,197 +113,82 @@
             "newClones": 0
           },
           "src/cat-loader-core.js": {
-            "lines": 654,
-            "tokens": 3776,
+            "lines": 842,
+            "tokens": 4959,
             "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
+            "clones": 2,
+            "duplicatedLines": 20,
+            "duplicatedTokens": 190,
+            "percentage": 2.38,
+            "percentageTokens": 3.83,
             "newDuplicatedLines": 0,
             "newClones": 0
           }
         },
         "total": {
-          "lines": 1757,
-          "tokens": 10387,
+          "lines": 2103,
+          "tokens": 12446,
           "sources": 10,
-          "clones": 0,
-          "duplicatedLines": 0,
-          "duplicatedTokens": 0,
-          "percentage": 0,
-          "percentageTokens": 0,
-          "newDuplicatedLines": 0,
-          "newClones": 0
-        }
-      },
-      "markup": {
-        "sources": {
-          "src/vue/CatLoader.vue": {
-            "lines": 134,
-            "tokens": 742,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          }
-        },
-        "total": {
-          "lines": 134,
-          "tokens": 742,
-          "sources": 1,
-          "clones": 0,
-          "duplicatedLines": 0,
-          "duplicatedTokens": 0,
-          "percentage": 0,
-          "percentageTokens": 0,
-          "newDuplicatedLines": 0,
-          "newClones": 0
-        }
-      },
-      "jsx": {
-        "sources": {
-          "src/react/CatLoader.jsx": {
-            "lines": 141,
-            "tokens": 936,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          }
-        },
-        "total": {
-          "lines": 141,
-          "tokens": 936,
-          "sources": 1,
-          "clones": 0,
-          "duplicatedLines": 0,
-          "duplicatedTokens": 0,
-          "percentage": 0,
-          "percentageTokens": 0,
-          "newDuplicatedLines": 0,
-          "newClones": 0
-        }
-      },
-      "typescript": {
-        "sources": {
-          "src/angular/index.ts": {
-            "lines": 6,
-            "tokens": 14,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          },
-          "src/angular/cat-loader.component.ts": {
-            "lines": 158,
-            "tokens": 1371,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          }
-        },
-        "total": {
-          "lines": 164,
-          "tokens": 1385,
-          "sources": 2,
-          "clones": 0,
-          "duplicatedLines": 0,
-          "duplicatedTokens": 0,
-          "percentage": 0,
-          "percentageTokens": 0,
-          "newDuplicatedLines": 0,
-          "newClones": 0
-        }
-      },
-      "json": {
-        "sources": {
-          "src/tokens.json": {
-            "lines": 201,
-            "tokens": 1106,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          }
-        },
-        "total": {
-          "lines": 201,
-          "tokens": 1106,
-          "sources": 1,
-          "clones": 0,
-          "duplicatedLines": 0,
-          "duplicatedTokens": 0,
-          "percentage": 0,
-          "percentageTokens": 0,
-          "newDuplicatedLines": 0,
-          "newClones": 0
-        }
-      },
-      "css": {
-        "sources": {
-          "src/tokens.css": {
-            "lines": 114,
-            "tokens": 608,
-            "sources": 1,
-            "clones": 0,
-            "duplicatedLines": 0,
-            "duplicatedTokens": 0,
-            "percentage": 0,
-            "percentageTokens": 0,
-            "newDuplicatedLines": 0,
-            "newClones": 0
-          }
-        },
-        "total": {
-          "lines": 114,
-          "tokens": 608,
-          "sources": 1,
-          "clones": 0,
-          "duplicatedLines": 0,
-          "duplicatedTokens": 0,
-          "percentage": 0,
-          "percentageTokens": 0,
+          "clones": 1,
+          "duplicatedLines": 10,
+          "duplicatedTokens": 95,
+          "percentage": 0.48,
+          "percentageTokens": 0.76,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
       }
     },
     "total": {
-      "lines": 2511,
-      "tokens": 15164,
-      "sources": 16,
-      "clones": 0,
-      "duplicatedLines": 0,
-      "duplicatedTokens": 0,
-      "percentage": 0,
-      "percentageTokens": 0,
+      "lines": 2103,
+      "tokens": 12446,
+      "sources": 10,
+      "clones": 1,
+      "duplicatedLines": 10,
+      "duplicatedTokens": 95,
+      "percentage": 0.48,
+      "percentageTokens": 0.76,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
   },
-  "duplicates": [],
+  "duplicates": [
+    {
+      "format": "javascript",
+      "lines": 11,
+      "fragment": "if (this._domEventHandlers) {\n        this._domEventHandlers.forEach((handlers, eventName) => {\n          handlers.forEach((h) => {\n            if (this.container) {\n              this.container.removeEventListener(eventName, h.handler);\n            }\n          });\n        });\n        this._domEventHandlers.clear();\n      }\n      this",
+      "tokens": 0,
+      "firstFile": {
+        "name": "src/cat-loader-core.js",
+        "start": 680,
+        "end": 690,
+        "startLoc": {
+          "line": 680,
+          "column": 7,
+          "position": 3764
+        },
+        "endLoc": {
+          "line": 690,
+          "column": 5,
+          "position": 3859
+        }
+      },
+      "secondFile": {
+        "name": "src/cat-loader-core.js",
+        "start": 661,
+        "end": 671,
+        "startLoc": {
+          "line": 661,
+          "column": 7,
+          "position": 3590
+        },
+        "endLoc": {
+          "line": 671,
+          "column": 30,
+          "position": 3685
+        }
+      }
+    }
+  ],
   "filename": "/data/projects2/cat-loader/node_modules/@jscpd/html-reporter/dist/templates/main.pug"
 }
