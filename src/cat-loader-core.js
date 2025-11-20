@@ -259,7 +259,8 @@ function createAnimationCSS(animationSpeed, instanceId) {
     
     ${scopeId}.cat-loader .cat-loader__collar {
       transform-origin: 60px 45px;
-      animation: collar-rotate-${instanceId} ${collarRotationDuration}ms linear infinite;
+      animation: collar-rotate-${instanceId} ${collarRotationDuration}ms linear infinite,
+                 collar-wobble-${instanceId} ${duration}ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
     
     ${scopeId}.cat-loader .cat-loader__body {
@@ -272,6 +273,7 @@ function createAnimationCSS(animationSpeed, instanceId) {
       }
       ${scopeId}.cat-loader .cat-loader__collar {
         animation: collar-rotate-${instanceId} ${collarRotationDuration * 2}ms linear infinite;
+        /* Wobble minimized - only rotation */
       }
       ${scopeId}.cat-loader .cat-loader__body {
         animation: none;

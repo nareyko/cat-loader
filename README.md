@@ -335,7 +335,7 @@ The fallback SVG is located at `assets/fallback.svg` and can be used in environm
 The loader respects user accessibility preferences:
 
 - **`prefers-contrast: more`** - Increases contrast ratios and adds stroke outlines for better visibility
-- **`prefers-reduced-transparency: reduce`** - Reduces halo blur and transparency effects
+- **`prefers-reduced-transparency: reduce`** - Reduces collar blur and transparency effects
 - **`prefers-reduced-motion: reduce`** - Slows down or disables animations
 
 These preferences are automatically detected and applied. No configuration needed.

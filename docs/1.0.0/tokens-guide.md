@@ -25,7 +25,7 @@ Cat Loader uses the [W3C Design Tokens Community Group](https://design-tokens.gi
 
 ### Token Categories
 
-1. **Color Tokens** - Colors for cat fur, halo, background, and labels
+1. **Color Tokens** - Colors for cat fur, collar, background, and labels
 2. **Spacing Tokens** - Spacing values (xs, sm, md, lg, xl)
 3. **Radius Tokens** - Border radius values (circle, soft, badge)
 4. **Motion Tokens** - Animation durations and easing functions
@@ -74,7 +74,8 @@ All tokens are available as CSS custom properties on `:root` and theme-specific 
 ```css
 :root {
   --cat-color-fur-primary: #f4a460;
-  --cat-color-halo-glow: #ffd700;
+  --cat-color-collar-base: #ffd700;
+  --cat-color-collar-highlight: #ffe44d;
   --cat-spacing-xs: 4px;
   --cat-spacing-sm: 8px;
   /* ... more tokens ... */
@@ -86,12 +87,14 @@ All tokens are available as CSS custom properties on `:root` and theme-specific 
 ```css
 .cat-loader--light {
   --cat-color-fur-primary: #f4a460;
-  --cat-color-halo-glow: #ffd700;
+  --cat-color-collar-base: #ffd700;
+  --cat-color-collar-highlight: #ffe44d;
 }
 
 .cat-loader--dark {
   --cat-color-fur-primary: #e8956f;
-  --cat-color-halo-glow: #ffa500;
+  --cat-color-collar-base: #ffa500;
+  --cat-color-collar-highlight: #ffb84d;
 }
 ```
 
@@ -104,7 +107,8 @@ All tokens are available as CSS custom properties on `:root` and theme-specific 
 
   /* Override colors */
   --cat-color-fur-primary: #ff5733;
-  --cat-color-halo-glow: #ffd700;
+  --cat-color-collar-base: #ffd700;
+  --cat-color-collar-highlight: #ffe44d;
 }
 
 /* Use tokens in your styles */
@@ -444,8 +448,9 @@ const customTheme = {
         shadow: { $type: 'color', $value: '#CC0000' },
       },
     },
-    halo: {
-      glow: { $type: 'color', $value: '#FFD700' },
+    collar: {
+      base: { $type: 'color', $value: '#FFD700' },
+      highlight: { $type: 'color', $value: '#FFE44D' },
     },
   },
   spacing: {

@@ -437,7 +437,8 @@ Design tokens can be customized via CSS custom properties or the theme API.
 ```css
 :root {
   --cat-color-fur-primary: #f4a460;
-  --cat-color-halo-glow: #ffd700;
+  --cat-color-collar-base: #ffd700;
+  --cat-color-collar-highlight: #ffe44d;
   --cat-spacing-md: 12px;
 }
 ```

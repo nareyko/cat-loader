@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Media query support:
   - `prefers-reduced-motion` - Slows animations
   - `prefers-contrast` - Increases contrast
-  - `prefers-reduced-transparency` - Reduces halo blur
+  - `prefers-reduced-transparency` - Reduces collar blur
 - Comprehensive test suite with 90%+ coverage
 - Accessibility features:
   - ARIA roles and attributes
@@ -45,8 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Features
 
-- Animated cat loader with rotating paw
-- Soft halo glow effect
+- Animated cat loader with front paw nudge animation
+- Protective collar with rotation and wobble effects
 - Multiple size options (80px, 120px, 160px)
 - Customizable animation speed
 - Label text support
@@ -62,6 +62,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Performance optimized (60fps animations)
 
 ## [Unreleased]
+
+### Breaking Changes
+
+- **Design Refactoring (v2.0.0 planned):** Replaced halo design with protective collar design
+  - Removed: `--cat-color-halo-glow` CSS token
+  - Added: `--cat-color-collar-base` and `--cat-color-collar-highlight` CSS tokens
+  - Changed: Animation from hind paw scratching to front paw nudge with collar rotation
+  - Migration: Update any custom CSS that references `--cat-color-halo-glow` to use `--cat-color-collar-base` and `--cat-color-collar-highlight`
 
 ### Planned
 
