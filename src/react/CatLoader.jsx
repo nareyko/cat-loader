@@ -140,4 +140,3 @@ export const CatLoaderComponent = forwardRef((props, ref) => {
 CatLoaderComponent.displayName = 'CatLoader';
 
 export default CatLoaderComponent;
-

@@ -6,6 +6,29 @@
 
 ---
 
+## Zero-Tolerance Rule
+
+**This project follows a zero-tolerance policy for fails, errors, and warnings:**
+
+- All tests must pass with zero failures
+- No lint errors or warnings allowed
+- No formatting issues allowed
+- No build/compile errors or warnings allowed
+- CI pipeline must fail on any error or warning
+- All issues must be fixed before proceeding
+
+## Testing Strategy
+
+**As part of the testing strategy, we must:**
+
+- Compile/build the frontend and fix all errors and warnings
+- Verify build process completes successfully
+- Ensure no build-time errors or warnings
+- Include build verification in CI pipeline
+- Document build testing in Quality Testing Actions
+
+---
+
 ## Notes from Subplan 0.3 (Design Tokens & CSS Contracts)
 
 ### Token Gaps
@@ -264,40 +287,47 @@ And subsequent announcements must occur only when the label text changes
 
 ## Quality Testing Actions
 
-1. **Functional Testing:**
+1. **Build/Compile Testing:**
+   - Compile/build the frontend and fix all errors and warnings
+   - Verify build process completes successfully
+   - Ensure no build-time errors or warnings
+   - Test build output is correct and usable
+   - Verify all build artifacts are generated correctly
+
+2. **Functional Testing:**
    - Test factory function with various container selectors
    - Test web component with all attribute combinations
    - Test all methods (`start()`, `stop()`, `destroy()`, `setLabel()`, `setTheme()`)
    - Test theme switching (auto, light, dark)
    - Test multiple instances on same page
 
-2. **Visual Testing:**
+3. **Visual Testing:**
    - Verify cartoon cat SVG renders correctly
    - Verify halo is visible and pulses
    - Verify paw rotates in circular motion
    - Test at different sizes (80px, 120px, 160px)
    - Test in both light and dark themes
 
-3. **Animation Testing:**
+4. **Animation Testing:**
    - Verify animations run at 60fps (use browser DevTools)
    - Test reduced motion mode
    - Verify animations pause/resume correctly
    - Test animation speed multiplier
 
-4. **Accessibility Testing:**
+5. **Accessibility Testing:**
    - Run axe-core audit
    - Test with screen reader (NVDA, JAWS, VoiceOver)
    - Verify ARIA attributes are correct
    - Test keyboard navigation (if applicable)
    - Verify focus management
 
-5. **Integration Testing:**
+6. **Integration Testing:**
    - Test factory + web component on same page
    - Test multiple instances
    - Test dynamic attribute/property updates
    - Test cleanup (no memory leaks after destroy)
 
-6. **Error Handling:**
+7. **Error Handling:**
    - Test with invalid container selector
    - Test with invalid configuration options
    - Test with missing SVG assets (graceful degradation)

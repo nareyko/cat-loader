@@ -6,6 +6,29 @@
 
 ---
 
+## Zero-Tolerance Rule
+
+**This project follows a zero-tolerance policy for fails, errors, and warnings:**
+
+- All tests must pass with zero failures
+- No lint errors or warnings allowed
+- No formatting issues allowed
+- No build/compile errors or warnings allowed
+- CI pipeline must fail on any error or warning
+- All issues must be fixed before proceeding
+
+## Testing Strategy
+
+**As part of the testing strategy, we must:**
+
+- Compile/build the frontend and fix all errors and warnings
+- Verify build process completes successfully
+- Ensure no build-time errors or warnings
+- Include build verification in CI pipeline
+- Document build testing in Quality Testing Actions
+
+---
+
 ## User Stories
 
 ### Story 0.13.1: As a QA engineer, I need comprehensive test coverage so regressions are caught early.
@@ -160,40 +183,47 @@ And cleanup must work correctly for all instances
 
 ## Quality Testing Actions
 
-1. **Coverage Analysis:**
+1. **Build/Compile Testing:**
+   - Compile/build the frontend and fix all errors and warnings
+   - Verify build process completes successfully
+   - Ensure no build-time errors or warnings
+   - Test build output is correct and usable
+   - Verify all build artifacts are generated correctly
+
+2. **Coverage Analysis:**
    - Run coverage reports and identify gaps
    - Add tests for uncovered code paths
    - Verify coverage thresholds are met
    - Document any intentionally uncovered code
 
-2. **Accessibility Auditing:**
+3. **Accessibility Auditing:**
    - Run axe-core on all loader variants
    - Test with screen readers (NVDA, JAWS, VoiceOver)
    - Test keyboard navigation
    - Verify ARIA attributes are correct
    - Document any known limitations
 
-3. **Performance Benchmarking:**
+4. **Performance Benchmarking:**
    - Measure animation frame rates in browser
    - Track bundle size with bundlesize/size-limit
    - Monitor memory usage over time
    - Run Lighthouse CI
    - Document performance targets and actuals
 
-4. **Integration Testing:**
+5. **Integration Testing:**
    - Test all API combinations
    - Test multiple instances
    - Test framework wrappers together
    - Verify event system integration
    - Test error recovery paths
 
-5. **Snapshot Testing:**
+6. **Snapshot Testing:**
    - Create snapshots for all variants
    - Verify snapshots catch changes
    - Update snapshots when intentional changes occur
    - Document snapshot update process
 
-6. **CI Integration:**
+7. **CI Integration:**
    - Verify all tests run in CI
    - Test failure scenarios in CI
    - Verify coverage reports are generated

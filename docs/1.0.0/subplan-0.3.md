@@ -6,6 +6,29 @@
 
 ---
 
+## Zero-Tolerance Rule
+
+**This project follows a zero-tolerance policy for fails, errors, and warnings:**
+
+- All tests must pass with zero failures
+- No lint errors or warnings allowed
+- No formatting issues allowed
+- No build/compile errors or warnings allowed
+- CI pipeline must fail on any error or warning
+- All issues must be fixed before proceeding
+
+## Testing Strategy
+
+**As part of the testing strategy, we must:**
+
+- Compile/build the frontend and fix all errors and warnings
+- Verify build process completes successfully
+- Ensure no build-time errors or warnings
+- Include build verification in CI pipeline
+- Document build testing in Quality Testing Actions
+
+---
+
 ## Environment Notes from Subplan 0.1
 
 ### Node.js Requirements
@@ -222,32 +245,39 @@ And the loader must not apply the invalid tokens
 
 ## Quality Testing Actions
 
-1. **Token Validation:**
+1. **Build/Compile Testing:**
+   - Compile/build the frontend and fix all errors and warnings
+   - Verify build process completes successfully
+   - Ensure no build-time errors or warnings
+   - Test build output is correct and usable
+   - Verify all build artifacts are generated correctly
+
+2. **Token Validation:**
    - Test `applyCatLoaderTheme()` with valid token objects
    - Test with invalid token structures (missing keys, wrong types)
    - Test with partial token overrides (only colors, only spacing)
    - Verify error messages are helpful and actionable
 
-2. **CSS Custom Properties:**
+3. **CSS Custom Properties:**
    - Inspect DOM to verify CSS variables are set correctly
    - Test theme switching (light → dark) and verify variables update
    - Verify all tokens are accessible via CSS custom properties
    - Test override precedence (runtime > theme class > defaults)
 
-3. **Shadow DOM Testing:**
+4. **Shadow DOM Testing:**
    - Create test page with conflicting global styles
    - Mount loader with Shadow DOM enabled
    - Verify loader styles are isolated
    - Test slot behavior (if implemented)
    - Measure performance impact with 50+ instances
 
-4. **Documentation Review:**
+5. **Documentation Review:**
    - Verify token structure is clearly documented
    - Check that integration examples work as documented
    - Ensure Shadow DOM trade-offs are explained
    - Validate that CSS override contract is complete
 
-5. **Visual Testing:**
+6. **Visual Testing:**
    - Manually test theme switching in browser
    - Verify light/dark mode colors meet contrast requirements
    - Test token overrides visually (custom colors, spacing)

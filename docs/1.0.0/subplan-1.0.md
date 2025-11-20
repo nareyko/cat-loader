@@ -6,6 +6,29 @@
 
 ---
 
+## Zero-Tolerance Rule
+
+**This project follows a zero-tolerance policy for fails, errors, and warnings:**
+
+- All tests must pass with zero failures
+- No lint errors or warnings allowed
+- No formatting issues allowed
+- No build/compile errors or warnings allowed
+- CI pipeline must fail on any error or warning
+- All issues must be fixed before proceeding
+
+## Testing Strategy
+
+**As part of the testing strategy, we must:**
+
+- Compile/build the frontend and fix all errors and warnings
+- Verify build process completes successfully
+- Ensure no build-time errors or warnings
+- Include build verification in CI pipeline
+- Document build testing in Quality Testing Actions
+
+---
+
 ## User Stories
 
 ### Story 1.0.1: As an operations lead, I need the release quality checklist satisfied so every publish meets standards (Story 10).
@@ -179,46 +202,53 @@ And tree-shaking must work correctly
 
 ## Quality Testing Actions
 
-1. **Release Checklist Verification:**
+1. **Build/Compile Testing:**
+   - Compile/build the frontend and fix all errors and warnings
+   - Verify build process completes successfully
+   - Ensure no build-time errors or warnings
+   - Test build output is correct and usable
+   - Verify all build artifacts are generated correctly
+
+2. **Release Checklist Verification:**
    - Execute each checklist item individually
    - Document evidence for each item
    - Verify all items are completed
    - Get sign-off from relevant stakeholders
 
-2. **Package Testing:**
+3. **Package Testing:**
    - Test `npm pack` output
    - Verify package contents are correct
    - Test installation in fresh project
    - Verify all files are included
    - Test CDN availability
 
-3. **Integration Testing:**
+4. **Integration Testing:**
    - Test in sample React app
    - Test in sample Vue app
    - Test in sample Angular app
    - Test in vanilla JavaScript
    - Verify all APIs work
 
-4. **Browser Testing:**
+5. **Browser Testing:**
    - Test in Chrome (latest)
    - Test in Firefox (latest)
    - Test in Safari (latest)
    - Test in Edge (latest)
    - Verify cross-browser compatibility
 
-5. **TypeScript Testing:**
+6. **TypeScript Testing:**
    - Verify TypeScript definitions compile
    - Test with strict mode
    - Verify IntelliSense works
    - Test with different TypeScript versions
 
-6. **Performance Verification:**
+7. **Performance Verification:**
    - Verify bundle size is within limits
    - Test animation performance (60fps)
    - Verify no memory leaks
    - Check Lighthouse scores
 
-7. **Documentation Final Review:**
+8. **Documentation Final Review:**
    - Review all documentation one final time
    - Verify all examples work
    - Check for any last-minute updates needed

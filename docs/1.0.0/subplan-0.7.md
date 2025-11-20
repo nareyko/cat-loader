@@ -6,6 +6,31 @@
 **Dependencies:** Subplan 0.5 (core component must exist)  
 **Deliverables:** Event system, analytics hooks, comprehensive error handling, performance marks
 
+---
+
+## Zero-Tolerance Rule
+
+**This project follows a zero-tolerance policy for fails, errors, and warnings:**
+
+- All tests must pass with zero failures
+- No lint errors or warnings allowed
+- No formatting issues allowed
+- No build/compile errors or warnings allowed
+- CI pipeline must fail on any error or warning
+- All issues must be fixed before proceeding
+
+## Testing Strategy
+
+**As part of the testing strategy, we must:**
+
+- Compile/build the frontend and fix all errors and warnings
+- Verify build process completes successfully
+- Ensure no build-time errors or warnings
+- Include build verification in CI pipeline
+- Document build testing in Quality Testing Actions
+
+---
+
 **Completion Summary:**
 
 - ✅ All event types implemented and tested (start, stop, theme-changed, error)
@@ -195,39 +220,46 @@ And the loader must continue to function (albeit without animation)
 
 ## Quality Testing Actions
 
-1. **Event System Testing:**
+1. **Build/Compile Testing:**
+   - Compile/build the frontend and fix all errors and warnings
+   - Verify build process completes successfully
+   - Ensure no build-time errors or warnings
+   - Test build output is correct and usable
+   - Verify all build artifacts are generated correctly
+
+2. **Event System Testing:**
    - Test all event types are emitted correctly
    - Verify event payloads contain all required fields
    - Test event subscription/unsubscription
    - Test multiple listeners per event
    - Verify events bubble correctly (if applicable)
 
-2. **Analytics Integration Testing:**
+3. **Analytics Integration Testing:**
    - Test `onEvent` callback with sample analytics code
    - Verify events are forwarded to external platforms (mock)
    - Test performance marks integration
    - Verify PII redaction works (if implemented)
 
-3. **Error Handling Testing:**
+4. **Error Handling Testing:**
    - Test missing container selector (with and without `silent: true`)
    - Test duplicate mount detection
    - Test asset loading failures (simulate network errors)
    - Test invalid configuration options
    - Verify error events are emitted for all failures
 
-4. **Performance Testing:**
+5. **Performance Testing:**
    - Measure event system overhead
    - Verify performance marks don't impact loader performance
    - Test with high event frequency
    - Verify no memory leaks from event listeners
 
-5. **Integration Testing:**
+6. **Integration Testing:**
    - Test event system with multiple instances
    - Test error recovery paths
    - Verify cleanup removes all event listeners
    - Test analytics integration in real scenarios
 
-6. **Documentation Review:**
+7. **Documentation Review:**
    - Verify analytics examples work as documented
    - Check that event payload structure is clear
    - Ensure error handling is well-documented

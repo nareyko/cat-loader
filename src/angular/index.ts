@@ -5,4 +5,3 @@
  */
 
 export { CatLoaderComponent } from './cat-loader.component';
-

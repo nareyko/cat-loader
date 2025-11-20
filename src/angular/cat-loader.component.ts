@@ -157,4 +157,3 @@ export class CatLoaderComponent implements OnInit, OnDestroy, OnChanges {
     return this.loaderInstance;
   }
 }
-

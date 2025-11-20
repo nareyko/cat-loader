@@ -6,6 +6,29 @@
 
 ---
 
+## Zero-Tolerance Rule
+
+**This project follows a zero-tolerance policy for fails, errors, and warnings:**
+
+- All tests must pass with zero failures
+- No lint errors or warnings allowed
+- No formatting issues allowed
+- No build/compile errors or warnings allowed
+- CI pipeline must fail on any error or warning
+- All issues must be fixed before proceeding
+
+## Testing Strategy
+
+**As part of the testing strategy, we must:**
+
+- Compile/build the frontend and fix all errors and warnings
+- Verify build process completes successfully
+- Ensure no build-time errors or warnings
+- Include build verification in CI pipeline
+- Document build testing in Quality Testing Actions
+
+---
+
 ## User Stories
 
 ### Story 0.9.1: As a front-end platform engineer, I need React wrapper so our team can use the loader without manual glue code (Story 4).
@@ -164,32 +187,39 @@ And no memory leaks must occur
 
 ## Quality Testing Actions
 
-1. **Framework-Specific Testing:**
+1. **Build/Compile Testing:**
+   - Compile/build the frontend and fix all errors and warnings
+   - Verify build process completes successfully
+   - Ensure no build-time errors or warnings
+   - Test build output is correct and usable
+   - Verify all build artifacts are generated correctly
+
+2. **Framework-Specific Testing:**
    - Test React wrapper with React Testing Library
    - Test Vue wrapper with Vue Test Utils
    - Test Angular wrapper with Angular TestBed
    - Verify all props work correctly
    - Test event handling in each framework
 
-2. **Cleanup Testing:**
+3. **Cleanup Testing:**
    - Test unmount/destroy for all wrappers
    - Verify no memory leaks (use DevTools)
    - Test multiple mount/unmount cycles
    - Verify event listeners are cleaned up
 
-3. **TypeScript Testing:**
+4. **TypeScript Testing:**
    - Verify TypeScript definitions compile
    - Test type checking with strict mode
    - Verify IntelliSense works in IDEs
    - Test with different TypeScript versions
 
-4. **Integration Testing:**
+5. **Integration Testing:**
    - Test wrappers in sample apps (React, Vue, Angular)
    - Verify tree-shaking works
    - Test with framework-specific build tools
    - Verify bundle sizes are reasonable
 
-5. **Documentation Review:**
+6. **Documentation Review:**
    - Verify installation instructions work
    - Check that usage examples are accurate
    - Ensure props/events are documented

@@ -6,6 +6,29 @@
 
 ---
 
+## Zero-Tolerance Rule
+
+**This project follows a zero-tolerance policy for fails, errors, and warnings:**
+
+- All tests must pass with zero failures
+- No lint errors or warnings allowed
+- No formatting issues allowed
+- No build/compile errors or warnings allowed
+- CI pipeline must fail on any error or warning
+- All issues must be fixed before proceeding
+
+## Testing Strategy
+
+**As part of the testing strategy, we must:**
+
+- Compile/build the frontend and fix all errors and warnings
+- Verify build process completes successfully
+- Ensure no build-time errors or warnings
+- Include build verification in CI pipeline
+- Document build testing in Quality Testing Actions
+
+---
+
 ## User Stories
 
 ### Story 0.11.1: As a UX designer, I need print-safe behavior so the loader doesn't clutter printed pages (Story 8).
@@ -153,34 +176,41 @@ And the loader must remain visible
 
 ## Quality Testing Actions
 
-1. **Print Testing:**
+1. **Build/Compile Testing:**
+   - Compile/build the frontend and fix all errors and warnings
+   - Verify build process completes successfully
+   - Ensure no build-time errors or warnings
+   - Test build output is correct and usable
+   - Verify all build artifacts are generated correctly
+
+2. **Print Testing:**
    - Test print preview in Chrome, Firefox, Safari
    - Verify loader is hidden in print
    - Test with different page layouts
    - Verify print layout isn't disrupted
    - Test optional placeholder text
 
-2. **Fallback Testing:**
+3. **Fallback Testing:**
    - Disable JavaScript and test fallback
    - Test in CSP-restricted environment (email)
    - Verify fallback assets load correctly
    - Test fallback in different browsers
    - Verify fallback is accessible
 
-3. **Media Query Testing:**
+4. **Media Query Testing:**
    - Test `prefers-contrast` with browser DevTools
    - Test `prefers-reduced-transparency` with browser DevTools
    - Verify contrast ratios meet WCAG standards
    - Test visual appearance with different preferences
    - Verify media queries work across browsers
 
-4. **Documentation Review:**
+5. **Documentation Review:**
    - Verify print guidance is clear
    - Check that fallback instructions work
    - Ensure media query behavior is explained
    - Validate examples are accurate
 
-5. **Visual Testing:**
+6. **Visual Testing:**
    - Manually test print preview
    - Verify fallback looks correct
    - Test media query visual changes

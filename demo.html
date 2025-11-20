@@ -272,11 +272,9 @@
       </div>
       <div class="loader-container" id="event-demo-container"></div>
       <div class="code-block" id="event-code">
-        const loader = CatLoader('#event-demo-container');
-        loader.on('cat-loader-start', (payload) => console.log('Started:', payload));
-        loader.on('cat-loader-stop', (payload) => console.log('Stopped:', payload));
-        loader.on('cat-loader-theme-changed', (payload) => console.log('Theme changed:', payload));
-        loader.start();
+        const loader = CatLoader('#event-demo-container'); loader.on('cat-loader-start', (payload) =>
+        console.log('Started:', payload)); loader.on('cat-loader-stop', (payload) => console.log('Stopped:', payload));
+        loader.on('cat-loader-theme-changed', (payload) => console.log('Theme changed:', payload)); loader.start();
       </div>
     </div>
 
@@ -289,13 +287,8 @@
       </div>
       <div class="loader-container" id="onevent-demo-container"></div>
       <div class="code-block" id="onevent-code">
-        const loader = CatLoader('#onevent-demo-container', {
-          onEvent: (eventName, payload) => {
-            console.log('Event:', eventName, payload);
-            // Send to analytics platform
-          }
-        });
-        loader.start();
+        const loader = CatLoader('#onevent-demo-container', { onEvent: (eventName, payload) => { console.log('Event:',
+        eventName, payload); // Send to analytics platform } }); loader.start();
       </div>
     </div>
 
@@ -308,15 +301,15 @@
         <button onclick="showPerformanceMeasure()" id="show-perf-btn" disabled>Show Measure</button>
       </div>
       <div class="loader-container" id="performance-demo-container"></div>
-      <div id="performance-output" style="margin-top: 1rem; padding: 1rem; background: #f8f8f8; border-radius: 4px;"></div>
+      <div
+        id="performance-output"
+        style="margin-top: 1rem; padding: 1rem; background: #f8f8f8; border-radius: 4px"
+      ></div>
       <div class="code-block" id="perf-code">
-        const loader = CatLoader('#performance-demo-container');
-        loader.start();
-        // Performance mark created: loader-instanceId-start
-        loader.stop();
-        // Performance measure created: loader-instanceId-dwell
-        const measures = performance.getEntriesByName('loader-instanceId-dwell', 'measure');
-        console.log('Dwell time:', measures[0]?.duration, 'ms');
+        const loader = CatLoader('#performance-demo-container'); loader.start(); // Performance mark created:
+        loader-instanceId-start loader.stop(); // Performance measure created: loader-instanceId-dwell const measures =
+        performance.getEntriesByName('loader-instanceId-dwell', 'measure'); console.log('Dwell time:',
+        measures[0]?.duration, 'ms');
       </div>
     </div>
 
@@ -328,11 +321,8 @@
         <button onclick="testErrorSilent()">Test Error (Silent Mode)</button>
       </div>
       <div class="code-block" id="error-code">
-        // Normal mode - shows console warning
-        const loader1 = CatLoader('#nonexistent');
-        
-        // Silent mode - no console warning, returns null
-        const loader2 = CatLoader('#nonexistent', { silent: true });
+        // Normal mode - shows console warning const loader1 = CatLoader('#nonexistent'); // Silent mode - no console
+        warning, returns null const loader2 = CatLoader('#nonexistent', { silent: true });
       </div>
     </div>
 
@@ -678,7 +668,8 @@
           if (measures.length > 0) {
             output.innerHTML = `<strong>Performance Measure:</strong><br>Instance ID: ${state.instanceId}<br>Dwell time: ${Math.round(measures[0].duration)}ms`;
           } else {
-            output.innerHTML = '<strong>No performance measure found.</strong> Make sure the loader has been started and stopped.';
+            output.innerHTML =
+              '<strong>No performance measure found.</strong> Make sure the loader has been started and stopped.';
           }
         }
       };

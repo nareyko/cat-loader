@@ -6,6 +6,31 @@
 
 ---
 
+## Zero-Tolerance Rule
+
+**This project follows a zero-tolerance policy for fails, errors, and warnings:**
+
+- All tests must pass with zero failures
+- No lint errors or warnings allowed
+- No formatting issues allowed
+- No build/compile errors or warnings allowed
+- CI pipeline must fail on any error or warning
+- All issues must be fixed before proceeding
+
+## Testing Strategy
+
+**As part of the testing strategy, we must:**
+
+- Compile/build the frontend and fix all errors and warnings
+- Verify build process completes successfully
+- Ensure no build-time errors or warnings
+- Include build verification in CI pipeline
+- Document build testing in Quality Testing Actions
+
+**Note:** Build implementation may be deferred to later subplans, but build/compile testing should be part of the testing strategy from the start.
+
+---
+
 ## User Stories
 
 ### Story 0.1.1: As a developer, I need consistent tooling so future code contributions stay clean and reviewable.
@@ -133,13 +158,20 @@ And coverage collection must be configured (even if no coverage yet)
 
 ## Quality Testing Actions
 
-1. **Local Verification:**
+1. **Build/Compile Testing:**
+   - Compile/build the frontend and fix all errors and warnings
+   - Verify build process completes successfully
+   - Ensure no build-time errors or warnings
+   - Test build output is correct and usable
+   - Verify all build artifacts are generated correctly
+
+2. **Local Verification:**
    - Run `npm install` and verify all dependencies install correctly
    - Execute each npm script individually (`lint`, `format:check`, `test`)
    - Test pre-commit hook by attempting to commit code with lint errors
    - Test pre-push hook by attempting to push with failing tests
 
-2. **CI Verification (Local Testing):**
+3. **CI Verification (Local Testing):**
    - Run `npm run ci:test` to execute CI workflow commands locally
    - Verify lint and test commands run successfully
    - Check that all CI commands pass on clean codebase
@@ -147,13 +179,13 @@ And coverage collection must be configured (even if no coverage yet)
    - Test CI workflow during commit (pre-commit hook runs lint/format checks)
    - Test CI workflow manually using `npm run ci:test`
 
-3. **Documentation Review:**
+4. **Documentation Review:**
    - Review README for clarity and completeness
    - Review CONTRIBUTING.md for accuracy
    - Verify all npm scripts are documented
    - Check that setup instructions work for a fresh clone
 
-4. **Tooling Validation:**
+5. **Tooling Validation:**
    - Verify ESLint rules are appropriate for ES2020+ modules
    - Verify Prettier configuration matches project standards (120 chars, etc.)
    - Verify EditorConfig works in multiple editors (VS Code, Vim, etc.)
@@ -339,6 +371,28 @@ After completing this subplan, update `subplan-0.3.md` with:
    - Updated subplan-0.3.md to reflect local CI testing
    - Updated acceptance criteria to reflect current test status
 
+### Issues Found and Fixed
+
+1. **Coverage Threshold Mismatch** ✅ FIXED
+   - Issue: vitest.config.js had thresholds set to 90% statements, 85% branches, but subplan specified 80% statements, 70% branches
+   - Fix: Updated vitest.config.js to match original plan (80% statements, 70% branches)
+   - Current coverage: 90% statements, 82.58% branches (exceeds thresholds)
+
+2. **Formatting Issues** ✅ FIXED
+   - Issue: 11 files had formatting issues (format:check was failing)
+   - Fix: Ran `npm run format` to fix all formatting issues
+   - All files now pass format:check
+
+3. **Build/Compile Testing Missing** ⚠️ TO BE ADDED
+   - Issue: Build script is placeholder, no build/compile testing in strategy
+   - Action: Add build/compile testing to testing strategy in all subplans
+   - Note: Build implementation is deferred to later subplans, but testing strategy should include it
+
+4. **Zero-Tolerance Rule Missing** ⚠️ TO BE ADDED
+   - Issue: No explicit zero-tolerance rule for fails, errors, warnings
+   - Action: Add zero-tolerance rule to all subplans
+   - Rule: All tests must pass, no lint errors, no format issues, no build errors/warnings
+
 ### Final Status
 
 **All tasks complete ✅**
@@ -348,4 +402,32 @@ After completing this subplan, update `subplan-0.3.md` with:
 - All acceptance criteria met
 - All issues fixed
 - Documentation updated
+- Coverage thresholds aligned with plan
+- Formatting issues resolved
 - Ready to proceed to next subplan
+
+### Remaining Actions
+
+1. **Add Zero-Tolerance Rule to All Subplans** ✅ COMPLETED
+   - ✅ Added explicit rule to all subplans: Zero tolerance for fails, errors, and warnings
+   - ✅ All tests must pass, no lint errors, no format issues, no build errors/warnings
+   - ✅ CI must fail on any error or warning
+
+2. **Add Build/Compile Testing Strategy to All Subplans** ✅ COMPLETED
+   - ✅ Added to testing strategy: Compile/build frontend and fix all errors and warnings
+   - ✅ Included build verification in CI pipeline documentation
+   - ✅ Documented build testing in Quality Testing Actions for all subplans
+
+### Final Verification
+
+**All issues resolved ✅**
+
+- ✅ Coverage thresholds aligned (80% statements, 70% branches) - Current: 90% statements, 82.58% branches
+- ✅ Formatting issues fixed (all files formatted)
+- ✅ Zero-tolerance rule added to all 10 subplans
+- ✅ Build/compile testing strategy added to all 10 subplans
+- ✅ All tests passing (156 tests)
+- ✅ Lint passes with zero errors
+- ✅ Format check passes with zero issues
+- ✅ Coverage check passes (exceeds thresholds)
+- ✅ CI test script passes completely

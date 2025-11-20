@@ -6,6 +6,29 @@
 
 ---
 
+## Zero-Tolerance Rule
+
+**This project follows a zero-tolerance policy for fails, errors, and warnings:**
+
+- All tests must pass with zero failures
+- No lint errors or warnings allowed
+- No formatting issues allowed
+- No build/compile errors or warnings allowed
+- CI pipeline must fail on any error or warning
+- All issues must be fixed before proceeding
+
+## Testing Strategy
+
+**As part of the testing strategy, we must:**
+
+- Compile/build the frontend and fix all errors and warnings
+- Verify build process completes successfully
+- Ensure no build-time errors or warnings
+- Include build verification in CI pipeline
+- Document build testing in Quality Testing Actions
+
+---
+
 ## User Stories
 
 ### Story 0.17.1: As a developer, I need comprehensive API documentation so I can integrate the loader easily.
@@ -152,37 +175,44 @@ And migration guide must be provided if needed
 
 ## Quality Testing Actions
 
-1. **Documentation Accuracy:**
+1. **Build/Compile Testing:**
+   - Compile/build the frontend and fix all errors and warnings
+   - Verify build process completes successfully
+   - Ensure no build-time errors or warnings
+   - Test build output is correct and usable
+   - Verify all build artifacts are generated correctly
+
+2. **Documentation Accuracy:**
    - Test all code examples
    - Verify API signatures match implementation
    - Check that TypeScript definitions are correct
    - Test installation instructions
 
-2. **Accessibility Report Review:**
+3. **Accessibility Report Review:**
    - Verify all WCAG criteria are addressed
    - Check that test results are documented
    - Ensure known limitations are clear
    - Review with accessibility specialist
 
-3. **Example Testing:**
+4. **Example Testing:**
    - Run all code examples in sample apps
    - Verify framework examples work
    - Test design token examples
    - Verify Shadow DOM examples
 
-4. **Link Verification:**
+5. **Link Verification:**
    - Check all internal links work
    - Verify external links are valid
    - Test navigation between docs
    - Ensure no broken links
 
-5. **Content Review:**
+6. **Content Review:**
    - Review for clarity and completeness
    - Check for typos and grammar
    - Ensure consistency in terminology
    - Verify diagrams/charts are accurate
 
-6. **User Testing:**
+7. **User Testing:**
    - Have new users try to integrate using only docs
    - Collect feedback on clarity
    - Identify confusing sections

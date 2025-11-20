@@ -6,6 +6,29 @@
 
 ---
 
+## Zero-Tolerance Rule
+
+**This project follows a zero-tolerance policy for fails, errors, and warnings:**
+
+- All tests must pass with zero failures
+- No lint errors or warnings allowed
+- No formatting issues allowed
+- No build/compile errors or warnings allowed
+- CI pipeline must fail on any error or warning
+- All issues must be fixed before proceeding
+
+## Testing Strategy
+
+**As part of the testing strategy, we must:**
+
+- Compile/build the frontend and fix all errors and warnings
+- Verify build process completes successfully
+- Ensure no build-time errors or warnings
+- Include build verification in CI pipeline
+- Document build testing in Quality Testing Actions
+
+---
+
 ## User Stories
 
 ### Story 0.15.1: As a QA engineer, I need Playwright visual regression tests to catch animation/theming regressions (Story 9).
@@ -168,40 +191,47 @@ And the PR must be blocked until bundle size is reduced
 
 ## Quality Testing Actions
 
-1. **Visual Regression Testing:**
+1. **Build/Compile Testing:**
+   - Compile/build the frontend and fix all errors and warnings
+   - Verify build process completes successfully
+   - Ensure no build-time errors or warnings
+   - Test build output is correct and usable
+   - Verify all build artifacts are generated correctly
+
+2. **Visual Regression Testing:**
    - Run Playwright tests locally
    - Verify screenshots are captured correctly
    - Test diff detection with intentional changes
    - Verify baseline update process works
    - Test in CI environment
 
-2. **CI Pipeline Testing:**
+3. **CI Pipeline Testing:**
    - Test all CI jobs individually
    - Verify job dependencies work correctly
    - Test failure scenarios (introduce errors)
    - Verify artifacts are uploaded
    - Test matrix testing across Node versions
 
-3. **Static Analysis Testing:**
+4. **Static Analysis Testing:**
    - Test jscpd with duplicate code
    - Test depcheck with unused dependencies
    - Test ESLint complexity rules
    - Verify plato/escomplex reports generate
    - Test threshold enforcement
 
-4. **Bundle Size Testing:**
+5. **Bundle Size Testing:**
    - Test bundlesize/size-limit configuration
    - Verify size limits are enforced
    - Test with intentional size increases
    - Verify size tracking works
 
-5. **Publishing Testing:**
+6. **Publishing Testing:**
    - Test semantic-release or manual publish
    - Verify version tagging works
    - Test npm publish (dry-run first)
    - Verify published packages are correct
 
-6. **Documentation Review:**
+7. **Documentation Review:**
    - Verify CI/CD process is documented
    - Check that visual regression workflow is clear
    - Ensure static analysis thresholds are explained
