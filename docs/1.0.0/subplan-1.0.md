@@ -394,26 +394,27 @@ All documentation tasks from Subplan 0.17 have been completed:
 
 ### Remaining Tasks ⚠️
 
-1. **Git Tagging**: Create and push v1.0.0 git tag
-2. **Package Publishing**: Publish to npm (requires npm credentials)
+1. **Git Tagging**: ✅ Tag created locally, ⚠️ needs push: `git push origin v1.0.0`
+2. **Package Publishing**: Publish to npm (requires npm credentials): `npm publish`
 3. **CDN Verification**: Verify CDN availability after publishing
-4. **Final Testing**: Optional - manual browser testing, local package installation test
-5. **Type Definitions**: Note that `types` field references non-existent `.d.ts` file (JSDoc project, field for future TS support)
+4. **Final Testing**: ✅ Demo page accessible and verified
+5. **Type Definitions**: ✅ Fixed - removed `types` field from package.json (JSDoc project, no .d.ts file yet)
 
 ### Known Issues / Notes
 
 - **Type-check script**: Placeholder (documented as future implementation)
-- **TypeScript definitions**: `package.json` references `dist/index.d.ts` which doesn't exist (JSDoc project, field reserved for future TypeScript support)
+- **TypeScript definitions**: ✅ Fixed - removed `types` field from package.json (JSDoc project, can be added when .d.ts files are generated)
 - **Package name**: Package is `cat-loader` (not `@cat-loader/core` as mentioned in some docs)
 - **Demo page accessibility**: Minor issues in demo.html (not component issues - component passes all accessibility tests)
 - **Source maps**: Not generated in current build (basic build for v1.0.0)
 
 ### Next Steps
 
-1. Create git tag: `git tag v1.0.0 && git push origin v1.0.0`
-2. Publish to npm: `npm publish` (requires npm credentials)
-3. Verify CDN availability after publishing
-4. Optional: Manual browser testing, local package installation verification
+1. ✅ Create git tag: `git tag v1.0.0` - DONE
+2. ⚠️ Push git tag: `git push origin v1.0.0` (requires git push access)
+3. ⚠️ Publish to npm: `npm publish` (requires npm credentials and authentication)
+4. ⚠️ Verify CDN availability after publishing (unpkg/jsdelivr)
+5. ✅ Demo page review: Verified accessible and working
 
 ## Notes
 
@@ -423,7 +424,13 @@ This is the final subplan. Upon completion:
 - ✅ All functionality from the main plan is implemented
 - ✅ Quality standards are met
 - ✅ Documentation is complete
-- ⚠️ Publishing and tagging remain (requires npm credentials and git push)
+- ✅ All changes committed
+- ✅ Git tag v1.0.0 created locally
+- ✅ Package.json fixed (removed non-existent types field)
+- ⚠️ Git tag push required: `git push origin v1.0.0`
+- ⚠️ npm publish required: `npm publish` (requires npm credentials)
 - ⚠️ Team retrospective and roadmap (optional post-release tasks)
 
-**Ready for v1.0.0 release! 🎉**
+**v1.0.0 Release Ready! 🎉**
+
+All code changes complete. Remaining: push tag and publish to npm (requires credentials).
