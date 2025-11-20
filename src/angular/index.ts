@@ -5,3 +5,4 @@
  */
 
 export { CatLoaderComponent } from './cat-loader.component';
+export { redactPII, createRedactedEventHandler } from '../pii-redaction.js';

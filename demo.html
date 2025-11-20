@@ -693,5 +693,71 @@
       // Initial display
       displayTokens();
     </script>
+
+    <div class="demo-section">
+      <h2>17. Framework Wrappers - React</h2>
+      <p>React component with optional features:</p>
+      <div class="code-block">
+        import { CatLoader } from 'cat-loader/react'; function App() { return ( &lt;CatLoader size={120} theme="auto"
+        label="Loading..." timeout={5000} enablePerformanceObserver={true} onStart={(e) => console.log('Started:',
+        e.detail)} onStop={(e) => console.log('Stopped:', e.detail)} onTimeout={(e) => console.log('Timeout:',
+        e.detail)} onPerformanceMeasure={(e) => console.log('Performance:', e.detail)} /&gt; ); }
+      </div>
+      <p>React Hook usage:</p>
+      <div class="code-block">
+        import { useCatLoader } from 'cat-loader/react'; import { useRef } from 'react'; function App() { const
+        containerRef = useRef(null); const { start, stop } = useCatLoader(containerRef, { size: 120, theme: 'auto',
+        timeout: 5000, enablePerformanceObserver: true, onEvent: (eventName, payload) => { console.log('Event:',
+        eventName, payload); }, }); return &lt;div ref={containerRef} /&gt;; }
+      </div>
+      <p>PII Redaction:</p>
+      <div class="code-block">
+        import { redactPII, createRedactedEventHandler } from 'cat-loader/react'; const redacted = redactPII(payload, {
+        hashInstanceId: true, fieldsToRedact: ['userId', 'sessionId'], });
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>18. Framework Wrappers - Vue 3</h2>
+      <p>Vue component with optional features:</p>
+      <div class="code-block">
+        &lt;template&gt; &lt;CatLoader :size="120" theme="auto" label="Loading..." :timeout="5000"
+        :enable-performance-observer="true" @start="handleStart" @stop="handleStop" @timeout="handleTimeout"
+        @performance-measure="handlePerformance" /&gt; &lt;/template&gt; &lt;script setup&gt; import { CatLoader } from
+        'cat-loader/vue'; const handleStart = (e) => console.log('Started:', e); const handleStop = (e) =>
+        console.log('Stopped:', e); const handleTimeout = (e) => console.log('Timeout:', e); const handlePerformance =
+        (e) => console.log('Performance:', e); &lt;/script&gt;
+      </div>
+      <p>Vue Composable usage:</p>
+      <div class="code-block">
+        &lt;template&gt; &lt;div ref="containerRef"&gt;&lt;/div&gt; &lt;/template&gt; &lt;script setup&gt; import { ref
+        } from 'vue'; import { useCatLoader } from 'cat-loader/vue'; const containerRef = ref(null); const { start, stop
+        } = useCatLoader( { size: 120, theme: 'auto', timeout: 5000, enablePerformanceObserver: true, onEvent:
+        (eventName, payload) => { console.log('Event:', eventName, payload); }, }, containerRef ); &lt;/script&gt;
+      </div>
+      <p>PII Redaction:</p>
+      <div class="code-block">
+        import { redactPII, createRedactedEventHandler } from 'cat-loader/vue'; const redacted = redactPII(payload, {
+        hashInstanceId: true, fieldsToRedact: ['userId', 'sessionId'], });
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>19. Framework Wrappers - Angular</h2>
+      <p>Angular component with optional features:</p>
+      <div class="code-block">
+        import { CatLoaderComponent } from 'cat-loader/angular'; @Component({ template: ` &lt;cat-loader [size]="120"
+        theme="auto" label="Loading..." [timeout]="5000" [enablePerformanceObserver]="true" (start)="handleStart()"
+        (stop)="handleStop()" (timeoutEvent)="handleTimeout($event)" (performanceMeasure)="handlePerformance($event)"
+        &gt;&lt;/cat-loader&gt; `, imports: [CatLoaderComponent], }) export class AppComponent { handleStart() {
+        console.log('Started'); } handleStop() { console.log('Stopped'); } handleTimeout(event: any) {
+        console.log('Timeout:', event); } handlePerformance(event: any) { console.log('Performance:', event); } }
+      </div>
+      <p>PII Redaction:</p>
+      <div class="code-block">
+        import { redactPII, createRedactedEventHandler } from 'cat-loader/angular'; const redacted = redactPII(payload,
+        { hashInstanceId: true, fieldsToRedact: ['userId', 'sessionId'], });
+      </div>
+    </div>
   </body>
 </html>

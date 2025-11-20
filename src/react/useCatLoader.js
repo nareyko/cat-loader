@@ -17,11 +17,23 @@ import '../tokens.css';
  * @param {number} [options.animationSpeed=1.0] - Animation speed multiplier
  * @param {string} [options.label=''] - Label text
  * @param {string} [options.ariaLabel='Loading'] - Accessibility label
+ * @param {number|null} [options.timeout=null] - Timeout in milliseconds (null = no timeout)
+ * @param {boolean} [options.enablePerformanceObserver=false] - Enable Performance Observer integration
+ * @param {Function} [options.onEvent] - Callback function for all events (eventName, payload)
  * @returns {Object} Loader control methods
  */
 export function useCatLoader(containerRef, options = {}) {
   const loaderInstanceRef = useRef(null);
-  const { size = 120, theme = 'auto', animationSpeed = 1.0, label = '', ariaLabel = 'Loading' } = options;
+  const {
+    size = 120,
+    theme = 'auto',
+    animationSpeed = 1.0,
+    label = '',
+    ariaLabel = 'Loading',
+    timeout = null,
+    enablePerformanceObserver = false,
+    onEvent,
+  } = options;
 
   // Create loader instance
   useEffect(() => {
@@ -42,6 +54,9 @@ export function useCatLoader(containerRef, options = {}) {
       animationSpeed,
       label,
       ariaLabel,
+      timeout,
+      enablePerformanceObserver,
+      onEvent,
     });
 
     loaderInstanceRef.current = loader;
@@ -53,7 +68,7 @@ export function useCatLoader(containerRef, options = {}) {
         loaderInstanceRef.current = null;
       }
     };
-  }, [containerRef, size, theme, animationSpeed, label, ariaLabel]);
+  }, [containerRef, size, theme, animationSpeed, label, ariaLabel, timeout, enablePerformanceObserver, onEvent]);
 
   const start = useCallback(() => {
     loaderInstanceRef.current?.start();

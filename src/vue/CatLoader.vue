@@ -37,11 +37,21 @@ export default {
       type: String,
       default: 'Loading',
     },
+    timeout: {
+      type: Number,
+      default: null,
+      validator: (value) => value === null || value > 0,
+    },
+    enablePerformanceObserver: {
+      type: Boolean,
+      default: false,
+    },
   },
-  emits: ['start', 'stop', 'theme-changed', 'error'],
+  emits: ['start', 'stop', 'theme-changed', 'error', 'timeout', 'performance-measure'],
   setup(props, { emit }) {
     const containerRef = ref(null);
     let loaderInstance = null;
+    const eventHandlers = [];
 
     const createLoader = () => {
       if (!containerRef.value) {
@@ -61,22 +71,48 @@ export default {
         animationSpeed: props.animationSpeed,
         label: props.label,
         ariaLabel: props.ariaLabel,
+        timeout: props.timeout,
+        enablePerformanceObserver: props.enablePerformanceObserver,
+        onEvent: props.onEvent,
       });
 
-      // Set up event listeners
+      // Set up event listeners with stored handlers for proper cleanup
       if (containerRef.value) {
-        containerRef.value.addEventListener('cat-loader-start', () => {
+        const handleStart = () => {
           emit('start');
-        });
-        containerRef.value.addEventListener('cat-loader-stop', () => {
+        };
+        const handleStop = () => {
           emit('stop');
-        });
-        containerRef.value.addEventListener('cat-loader-theme-changed', (e) => {
+        };
+        const handleThemeChanged = (e) => {
           emit('theme-changed', e.detail);
-        });
-        containerRef.value.addEventListener('cat-loader-error', (e) => {
+        };
+        const handleError = (e) => {
           emit('error', e.detail);
-        });
+        };
+        const handleTimeout = (e) => {
+          emit('timeout', e.detail);
+        };
+        const handlePerformanceMeasure = (e) => {
+          emit('performance-measure', e.detail);
+        };
+
+        containerRef.value.addEventListener('cat-loader-start', handleStart);
+        containerRef.value.addEventListener('cat-loader-stop', handleStop);
+        containerRef.value.addEventListener('cat-loader-theme-changed', handleThemeChanged);
+        containerRef.value.addEventListener('cat-loader-error', handleError);
+        containerRef.value.addEventListener('cat-loader-timeout', handleTimeout);
+        containerRef.value.addEventListener('cat-loader-performance-measure', handlePerformanceMeasure);
+
+        // Store handlers for cleanup
+        eventHandlers.push(
+          { element: containerRef.value, event: 'cat-loader-start', handler: handleStart },
+          { element: containerRef.value, event: 'cat-loader-stop', handler: handleStop },
+          { element: containerRef.value, event: 'cat-loader-theme-changed', handler: handleThemeChanged },
+          { element: containerRef.value, event: 'cat-loader-error', handler: handleError },
+          { element: containerRef.value, event: 'cat-loader-timeout', handler: handleTimeout },
+          { element: containerRef.value, event: 'cat-loader-performance-measure', handler: handlePerformanceMeasure }
+        );
       }
 
       // Start the loader
@@ -84,23 +120,15 @@ export default {
     };
 
     const destroyLoader = () => {
+      // Remove all event listeners
+      eventHandlers.forEach(({ element, event, handler }) => {
+        element.removeEventListener(event, handler);
+      });
+      eventHandlers.length = 0;
+
       if (loaderInstance) {
         loaderInstance.destroy();
         loaderInstance = null;
-      }
-      if (containerRef.value) {
-        containerRef.value.removeEventListener('cat-loader-start', () => {
-          emit('start');
-        });
-        containerRef.value.removeEventListener('cat-loader-stop', () => {
-          emit('stop');
-        });
-        containerRef.value.removeEventListener('cat-loader-theme-changed', (e) => {
-          emit('theme-changed', e.detail);
-        });
-        containerRef.value.removeEventListener('cat-loader-error', (e) => {
-          emit('error', e.detail);
-        });
       }
     };
 
@@ -114,7 +142,16 @@ export default {
 
     // Watch for prop changes
     watch(
-      () => [props.size, props.theme, props.animationSpeed, props.label, props.ariaLabel],
+      () => [
+        props.size,
+        props.theme,
+        props.animationSpeed,
+        props.label,
+        props.ariaLabel,
+        props.timeout,
+        props.enablePerformanceObserver,
+        props.onEvent,
+      ],
       () => {
         createLoader();
       }

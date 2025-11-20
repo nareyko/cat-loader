@@ -34,11 +34,26 @@ export class CatLoaderComponent implements OnInit, OnDestroy, OnChanges {
   @Input() animationSpeed: number = 1.0;
   @Input() label: string = '';
   @Input() ariaLabel: string = 'Loading';
+  @Input() timeout: number | null = null;
+  @Input() enablePerformanceObserver: boolean = false;
+  @Input() onEvent?: (eventName: string, payload: any) => void;
 
   @Output() start = new EventEmitter<void>();
   @Output() stop = new EventEmitter<void>();
   @Output() themeChanged = new EventEmitter<{ theme: string }>();
   @Output() error = new EventEmitter<{ error: Error }>();
+  @Output() timeoutEvent = new EventEmitter<{
+    instanceId: string;
+    timestamp: number;
+    duration: number;
+    timeout: number;
+  }>();
+  @Output() performanceMeasure = new EventEmitter<{
+    instanceId: string;
+    timestamp: number;
+    duration: number;
+    startTime: number;
+  }>();
 
   private loaderInstance: any = null;
   private eventListeners: Array<{ element: HTMLElement; event: string; handler: EventListener }> = [];
@@ -60,8 +75,15 @@ export class CatLoaderComponent implements OnInit, OnDestroy, OnChanges {
       if (changes['theme'] && !changes['theme'].firstChange) {
         this.loaderInstance.setTheme(this.theme);
       }
-      // If size or animationSpeed changed, recreate loader
-      if (changes['size'] || changes['animationSpeed'] || changes['ariaLabel']) {
+      // If size, animationSpeed, ariaLabel, timeout, or enablePerformanceObserver changed, recreate loader
+      if (
+        changes['size'] ||
+        changes['animationSpeed'] ||
+        changes['ariaLabel'] ||
+        changes['timeout'] ||
+        changes['enablePerformanceObserver'] ||
+        changes['onEvent']
+      ) {
         this.destroyLoader();
         this.createLoader();
       }
@@ -89,6 +111,9 @@ export class CatLoaderComponent implements OnInit, OnDestroy, OnChanges {
         animationSpeed: this.animationSpeed,
         label: this.label,
         ariaLabel: this.ariaLabel,
+        timeout: this.timeout,
+        enablePerformanceObserver: this.enablePerformanceObserver,
+        onEvent: this.onEvent,
       });
 
       // Set up event listeners
@@ -104,17 +129,31 @@ export class CatLoaderComponent implements OnInit, OnDestroy, OnChanges {
       const handleError = (e: CustomEvent) => {
         this.ngZone.run(() => this.error.emit(e.detail));
       };
+      const handleTimeout = (e: CustomEvent) => {
+        this.ngZone.run(() => this.timeoutEvent.emit(e.detail));
+      };
+      const handlePerformanceMeasure = (e: CustomEvent) => {
+        this.ngZone.run(() => this.performanceMeasure.emit(e.detail));
+      };
 
       container.addEventListener('cat-loader-start', handleStart);
       container.addEventListener('cat-loader-stop', handleStop);
       container.addEventListener('cat-loader-theme-changed', handleThemeChanged as EventListener);
       container.addEventListener('cat-loader-error', handleError as EventListener);
+      container.addEventListener('cat-loader-timeout', handleTimeout as EventListener);
+      container.addEventListener('cat-loader-performance-measure', handlePerformanceMeasure as EventListener);
 
       this.eventListeners = [
         { element: container, event: 'cat-loader-start', handler: handleStart },
         { element: container, event: 'cat-loader-stop', handler: handleStop },
         { element: container, event: 'cat-loader-theme-changed', handler: handleThemeChanged as EventListener },
         { element: container, event: 'cat-loader-error', handler: handleError as EventListener },
+        { element: container, event: 'cat-loader-timeout', handler: handleTimeout as EventListener },
+        {
+          element: container,
+          event: 'cat-loader-performance-measure',
+          handler: handlePerformanceMeasure as EventListener,
+        },
       ];
 
       // Start the loader

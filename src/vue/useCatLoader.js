@@ -16,6 +16,9 @@ import '../tokens.css';
  * @param {number} [options.animationSpeed=1.0] - Animation speed multiplier
  * @param {string} [options.label=''] - Label text
  * @param {string} [options.ariaLabel='Loading'] - Accessibility label
+ * @param {number|null} [options.timeout=null] - Timeout in milliseconds (null = no timeout)
+ * @param {boolean} [options.enablePerformanceObserver=false] - Enable Performance Observer integration
+ * @param {Function} [options.onEvent] - Callback function for all events (eventName, payload)
  * @param {HTMLElement|Ref<HTMLElement>} container - Container element or ref
  * @returns {Object} Reactive loader state and control methods
  */
@@ -23,7 +26,16 @@ export function useCatLoader(options = {}, container = null) {
   const loaderInstance = ref(null);
   const isRunning = ref(false);
 
-  const { size = 120, theme = 'auto', animationSpeed = 1.0, label = '', ariaLabel = 'Loading' } = options;
+  const {
+    size = 120,
+    theme = 'auto',
+    animationSpeed = 1.0,
+    label = '',
+    ariaLabel = 'Loading',
+    timeout = null,
+    enablePerformanceObserver = false,
+    onEvent,
+  } = options;
 
   const containerRef = container || ref(null);
 
@@ -46,6 +58,9 @@ export function useCatLoader(options = {}, container = null) {
       animationSpeed,
       label,
       ariaLabel,
+      timeout,
+      enablePerformanceObserver,
+      onEvent,
     });
 
     isRunning.value = true;
@@ -82,7 +97,7 @@ export function useCatLoader(options = {}, container = null) {
 
   // Watch for option changes
   watch(
-    () => [size, theme, animationSpeed, label, ariaLabel],
+    () => [size, theme, animationSpeed, label, ariaLabel, timeout, enablePerformanceObserver, onEvent],
     () => {
       if (loaderInstance.value) {
         createLoader();

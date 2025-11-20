@@ -40,6 +40,25 @@ function App() {
 }
 ```
 
+**React Hook:**
+
+```jsx
+import { useCatLoader } from 'cat-loader/react';
+import { useRef } from 'react';
+
+function App() {
+  const containerRef = useRef(null);
+  const { start, stop } = useCatLoader(containerRef, {
+    size: 120,
+    theme: 'auto',
+    timeout: 5000,
+    enablePerformanceObserver: true,
+  });
+
+  return <div ref={containerRef} />;
+}
+```
+
 ### Vue 3
 
 ```vue
@@ -49,6 +68,30 @@ function App() {
 
 <script setup>
 import { CatLoader } from 'cat-loader/vue';
+</script>
+```
+
+**Vue Composable:**
+
+```vue
+<template>
+  <div ref="containerRef"></div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+import { useCatLoader } from 'cat-loader/vue';
+
+const containerRef = ref(null);
+const { start, stop } = useCatLoader(
+  {
+    size: 120,
+    theme: 'auto',
+    timeout: 5000,
+    enablePerformanceObserver: true,
+  },
+  containerRef
+);
 </script>
 ```
 
@@ -62,6 +105,154 @@ import { CatLoaderComponent } from 'cat-loader/angular';
   imports: [CatLoaderComponent],
 })
 export class AppComponent {}
+```
+
+**Angular with Optional Features:**
+
+```typescript
+import { CatLoaderComponent } from 'cat-loader/angular';
+
+@Component({
+  template: `
+    <cat-loader
+      [size]="120"
+      theme="auto"
+      [timeout]="5000"
+      [enablePerformanceObserver]="true"
+      (timeoutEvent)="handleTimeout($event)"
+      (performanceMeasure)="handlePerformance($event)"
+    ></cat-loader>
+  `,
+  imports: [CatLoaderComponent],
+})
+export class AppComponent {
+  handleTimeout(event: any) {
+    console.log('Timeout:', event);
+  }
+  handlePerformance(event: any) {
+    console.log('Performance:', event);
+  }
+}
+```
+
+## Optional Features
+
+### Timeout
+
+Configure a timeout to detect when the loader runs longer than expected:
+
+```javascript
+const loader = CatLoader('#container', {
+  size: 120,
+  timeout: 5000, // 5 seconds
+});
+
+loader.on('cat-loader-timeout', (payload) => {
+  console.warn('Loader timeout:', payload.duration, 'ms');
+});
+```
+
+**React:**
+
+```jsx
+<CatLoader size={120} timeout={5000} onTimeout={(e) => console.log('Timeout:', e.detail)} />
+```
+
+**Vue:**
+
+```vue
+<CatLoader :size="120" :timeout="5000" @timeout="handleTimeout" />
+```
+
+### Performance Observer
+
+Enable automatic performance tracking:
+
+```javascript
+const loader = CatLoader('#container', {
+  size: 120,
+  enablePerformanceObserver: true,
+});
+
+loader.on('cat-loader-performance-measure', (payload) => {
+  console.log('Performance measure:', payload.duration, 'ms');
+});
+```
+
+**React:**
+
+```jsx
+<CatLoader
+  size={120}
+  enablePerformanceObserver={true}
+  onPerformanceMeasure={(e) => console.log('Performance:', e.detail)}
+/>
+```
+
+### Event Callback
+
+Use `onEvent` for analytics integration:
+
+```javascript
+const loader = CatLoader('#container', {
+  size: 120,
+  onEvent: (eventName, payload) => {
+    // Send to analytics platform
+    analytics.track(`cat-loader-${eventName}`, payload);
+  },
+});
+```
+
+**React:**
+
+```jsx
+<CatLoader
+  size={120}
+  onEvent={(eventName, payload) => {
+    analytics.track(`cat-loader-${eventName}`, payload);
+  }}
+/>
+```
+
+### PII Redaction
+
+Redact sensitive information before sending events to analytics:
+
+```javascript
+import { redactPII, createRedactedEventHandler } from 'cat-loader/react';
+
+// Option 1: Manual redaction
+const redacted = redactPII(payload, {
+  hashInstanceId: true,
+  fieldsToRedact: ['userId', 'sessionId'],
+});
+
+// Option 2: Create event handler with redaction
+const redactedHandler = createRedactedEventHandler({
+  hashInstanceId: true,
+  fieldsToRedact: ['userId'],
+});
+
+const loader = CatLoader('#container', {
+  size: 120,
+  onEvent: (eventName, payload) => {
+    const { payload: redacted } = redactedHandler(eventName, payload);
+    analytics.track(`cat-loader-${eventName}`, redacted);
+  },
+});
+```
+
+**Available in all frameworks:**
+
+```javascript
+// React
+import { redactPII } from 'cat-loader/react';
+
+// Vue
+import { redactPII } from 'cat-loader/vue';
+
+// Angular
+import { redactPII } from 'cat-loader/angular';
 ```
 
 ## Documentation
