@@ -46,6 +46,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    onEvent: {
+      type: Function,
+      default: null,
+    },
   },
   emits: ['start', 'stop', 'theme-changed', 'error', 'timeout', 'performance-measure'],
   setup(props, { emit }) {
