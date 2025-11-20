@@ -2,6 +2,7 @@ node_modules/
 dist/
 build/
 coverage/
+report/
 *.min.js
 package-lock.json
 yarn.lock

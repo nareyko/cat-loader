@@ -24,7 +24,7 @@
     "check:duplicates": "jscpd src/",
     "check:deps": "depcheck",
     "check:size": "size-limit",
-    "build": "echo 'Build script to be implemented in later subplan'",
+    "build": "node scripts/build.js",
     "type-check": "echo 'Type checking to be implemented in later subplan'",
     "serve": "npx http-server . -p 3000",
     "prepare": "husky"
