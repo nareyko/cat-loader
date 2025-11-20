@@ -95,13 +95,13 @@ function createCatSVG(size) {
       <!-- Cat Body -->
       <g class="cat-loader__body">
         <!-- Head -->
-        <circle cx="60" cy="40" r="25" fill="var(--cat-color-cat-fur-primary, #F4A460)"/>
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"/>
         <!-- Ears -->
-        <path d="M 45 25 L 50 15 L 55 25 Z" fill="var(--cat-color-cat-fur-primary, #F4A460)"/>
-        <path d="M 65 25 L 70 15 L 75 25 Z" fill="var(--cat-color-cat-fur-primary, #F4A460)"/>
+        <path d="M 45 25 L 50 15 L 55 25 Z" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <path d="M 65 25 L 70 15 L 75 25 Z" fill="var(--cat-color-fur-primary, #F4A460)"/>
         <!-- Inner ears -->
-        <path d="M 47 22 L 50 17 L 53 22 Z" fill="var(--cat-color-cat-fur-shadow, #D2691E)"/>
-        <path d="M 67 22 L 70 17 L 73 22 Z" fill="var(--cat-color-cat-fur-shadow, #D2691E)"/>
+        <path d="M 47 22 L 50 17 L 53 22 Z" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <path d="M 67 22 L 70 17 L 73 22 Z" fill="var(--cat-color-fur-shadow, #D2691E)"/>
         <!-- Eyes -->
         <circle cx="55" cy="38" r="3" fill="#000"/>
         <circle cx="65" cy="38" r="3" fill="#000"/>
@@ -111,20 +111,20 @@ function createCatSVG(size) {
         <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
         <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
         <!-- Body -->
-        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-cat-fur-primary, #F4A460)"/>
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"/>
         <!-- Tail -->
-        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-cat-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         <!-- Front paws -->
-        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-cat-fur-primary, #F4A460)"/>
-        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-cat-fur-primary, #F4A460)"/>
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"/>
       </g>
       
       <!-- Hind Paw (animated) -->
       <g class="cat-loader__paw" transform-origin="60 90">
-        <ellipse cx="60" cy="90" rx="8" ry="10" fill="var(--cat-color-cat-fur-primary, #F4A460)"/>
-        <circle cx="57" cy="92" r="2" fill="var(--cat-color-cat-fur-shadow, #D2691E)"/>
-        <circle cx="60" cy="94" r="2" fill="var(--cat-color-cat-fur-shadow, #D2691E)"/>
-        <circle cx="63" cy="92" r="2" fill="var(--cat-color-cat-fur-shadow, #D2691E)"/>
+        <ellipse cx="60" cy="90" rx="8" ry="10" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <circle cx="57" cy="92" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <circle cx="60" cy="94" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <circle cx="63" cy="92" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
       </g>
     </svg>
   `;
@@ -180,11 +180,11 @@ function createAnimationCSS(animationSpeed) {
     }
     
     .cat-loader__halo {
-      animation: halo-pulse ${duration * 1.5}ms var(--cat-motion-easing-easeInOut, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+      animation: halo-pulse ${duration * 1.5}ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
     
     .cat-loader__body {
-      animation: body-bob ${duration * 2}ms var(--cat-motion-easing-easeInOut, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+      animation: body-bob ${duration * 2}ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
     
     @media (prefers-reduced-motion: reduce) {
