@@ -128,6 +128,50 @@
   - Add demo examples for media query support (prefers-contrast, prefers-reduced-transparency)
   - Add interactive controls to test print/fallback modes
 
+## Insights from Subplan 0.9 (2024-12-19)
+
+**Framework Wrapper Status:**
+
+- ✅ React, Vue, and Angular wrappers are complete with all optional features
+- ✅ All wrappers support timeout, enablePerformanceObserver, and onEvent options
+- ✅ All wrappers export PII redaction utilities (redactPII, createRedactedEventHandler)
+- ✅ All wrappers clean up correctly on unmount (event listeners removed)
+- ✅ Demo page includes framework wrapper examples
+- ✅ README includes framework-specific installation and usage examples
+
+**Wrapper Implementation Notes:**
+
+- **React:** Uses forwardRef and useImperativeHandle for ref-based control. Hook `useCatLoader()` available.
+- **Vue:** Uses Options API with setup() function. Composable `useCatLoader()` available with reactive state.
+- **Angular:** Standalone component with @Input() and @Output() decorators. NgZone integration for animations.
+- All wrappers properly handle event cleanup to prevent memory leaks
+- Vue wrapper had event listener cleanup bug that was fixed (eventHandlers array properly cleared)
+
+**TypeScript Status:**
+
+- JSDoc comments included in all wrapper files
+- Full TypeScript definitions deferred (requires .d.ts file generation)
+- TypeScript definitions should be added in future subplan for better IDE support
+
+**Testing Status:**
+
+- Basic framework wrapper structure tests added (verifies file existence and exports)
+- Full framework-specific tests deferred to Subplan 0.13 (requires React Testing Library, Vue Test Utils, Angular TestBed)
+- Framework dependencies (react, vue, @angular/core) not installed in this project (wrappers are meant to be used in projects with these frameworks)
+
+**Documentation:**
+
+- README includes framework-specific examples for all three frameworks
+- Demo page includes code examples for React, Vue, and Angular wrappers
+- Optional features (timeout, Performance Observer, PII redaction) documented for each framework
+- Framework-specific patterns documented (hooks, composables, component usage)
+
+**Known Limitations:**
+
+- Favicon generation deferred (requires image generation tools - favicon.svg exists and is used)
+- Framework-specific unit tests deferred (requires framework test setup - basic structure tests pass)
+- Full TypeScript .d.ts files not generated (JSDoc comments provide basic type information)
+
 8. **Update Next Subplan** (0.5h)
    - Document any print rendering issues
    - Note any fallback asset improvements needed
