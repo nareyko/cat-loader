@@ -1,6 +1,6 @@
 {
   "statistics": {
-    "detectionDate": "2025-11-20T20:41:06.046Z",
+    "detectionDate": "2025-11-20T21:29:54.790Z",
     "formats": {
       "javascript": {
         "sources": {
@@ -113,26 +113,26 @@
             "newClones": 0
           },
           "src/cat-loader-core.js": {
-            "lines": 842,
-            "tokens": 4959,
+            "lines": 912,
+            "tokens": 4961,
             "sources": 1,
             "clones": 2,
             "duplicatedLines": 20,
             "duplicatedTokens": 190,
-            "percentage": 2.38,
+            "percentage": 2.19,
             "percentageTokens": 3.83,
             "newDuplicatedLines": 0,
             "newClones": 0
           }
         },
         "total": {
-          "lines": 2103,
-          "tokens": 12446,
+          "lines": 2173,
+          "tokens": 12448,
           "sources": 10,
           "clones": 1,
           "duplicatedLines": 10,
           "duplicatedTokens": 95,
-          "percentage": 0.48,
+          "percentage": 0.46,
           "percentageTokens": 0.76,
           "newDuplicatedLines": 0,
           "newClones": 0
@@ -140,13 +140,13 @@
       }
     },
     "total": {
-      "lines": 2103,
-      "tokens": 12446,
+      "lines": 2173,
+      "tokens": 12448,
       "sources": 10,
       "clones": 1,
       "duplicatedLines": 10,
       "duplicatedTokens": 95,
-      "percentage": 0.48,
+      "percentage": 0.46,
       "percentageTokens": 0.76,
       "newDuplicatedLines": 0,
       "newClones": 0
@@ -160,32 +160,32 @@
       "tokens": 0,
       "firstFile": {
         "name": "src/cat-loader-core.js",
-        "start": 680,
-        "end": 690,
+        "start": 750,
+        "end": 760,
         "startLoc": {
-          "line": 680,
+          "line": 750,
           "column": 7,
-          "position": 3764
+          "position": 3766
         },
         "endLoc": {
-          "line": 690,
+          "line": 760,
           "column": 5,
-          "position": 3859
+          "position": 3861
         }
       },
       "secondFile": {
         "name": "src/cat-loader-core.js",
-        "start": 661,
-        "end": 671,
+        "start": 731,
+        "end": 741,
         "startLoc": {
-          "line": 661,
+          "line": 731,
           "column": 7,
-          "position": 3590
+          "position": 3592
         },
         "endLoc": {
-          "line": 671,
+          "line": 741,
           "column": 30,
-          "position": 3685
+          "position": 3687
         }
       }
     }

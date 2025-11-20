@@ -184,16 +184,11 @@ function createCatSVG(size) {
 }
 
 /**
- * Creates animation CSS
- * @param {number} animationSpeed - Animation speed multiplier
- * @param {string} instanceId - Unique instance ID for scoping
- * @returns {string} CSS string
+ * Creates keyframe animation for paw nudge
+ * @param {string} instanceId - Unique instance ID
+ * @returns {string} CSS keyframes
  */
-function createAnimationCSS(animationSpeed, instanceId) {
-  const baseDuration = 1200; // Base duration in ms
-  const duration = baseDuration / animationSpeed;
-  const scopeId = instanceId ? `[data-instance-id="${instanceId}"]` : '';
-
+function createPawNudgeKeyframes(instanceId) {
   return `
     @keyframes paw-nudge-${instanceId} {
       0%, 100% {
@@ -214,8 +209,16 @@ function createAnimationCSS(animationSpeed, instanceId) {
       80% {
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
-    }
-    
+    }`;
+}
+
+/**
+ * Creates keyframe animation for collar rotation
+ * @param {string} instanceId - Unique instance ID
+ * @returns {string} CSS keyframes
+ */
+function createCollarRotateKeyframes(instanceId) {
+  return `
     @keyframes collar-rotate-${instanceId} {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -286,8 +289,16 @@ function createAnimationCSS(animationSpeed, instanceId) {
       100% {
         transform: rotate(720deg);
       }
-    }
-    
+    }`;
+}
+
+/**
+ * Creates keyframe animations for wobble and bob
+ * @param {string} instanceId - Unique instance ID
+ * @returns {string} CSS keyframes
+ */
+function createWobbleAndBobKeyframes(instanceId) {
+  return `
     @keyframes collar-wobble-${instanceId} {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -313,8 +324,18 @@ function createAnimationCSS(animationSpeed, instanceId) {
       50% {
         transform: translateY(-2px);
       }
-    }
-    
+    }`;
+}
+
+/**
+ * Creates animation application rules
+ * @param {string} scopeId - CSS scope selector
+ * @param {string} instanceId - Unique instance ID
+ * @param {number} duration - Animation duration in ms
+ * @returns {string} CSS rules
+ */
+function createAnimationRules(scopeId, instanceId, duration) {
+  return `
     ${scopeId}.cat-loader .cat-loader__paw {
       animation: paw-nudge-${instanceId} ${duration}ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -331,8 +352,18 @@ function createAnimationCSS(animationSpeed, instanceId) {
     
     ${scopeId}.cat-loader .cat-loader__body {
       animation: body-bob-${instanceId} ${duration * 2}ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
-    }
-    
+    }`;
+}
+
+/**
+ * Creates media query rules for reduced motion, print, contrast, and transparency
+ * @param {string} scopeId - CSS scope selector
+ * @param {string} instanceId - Unique instance ID
+ * @param {number} duration - Animation duration in ms
+ * @returns {string} CSS media query rules
+ */
+function createMediaQueryRules(scopeId, instanceId, duration) {
+  return `
     @media (prefers-reduced-motion: reduce) {
       ${scopeId}.cat-loader .cat-loader__paw {
         animation-duration: ${duration * 3}ms;
@@ -381,8 +412,27 @@ function createAnimationCSS(animationSpeed, instanceId) {
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  `;
+    }`;
+}
+
+/**
+ * Creates animation CSS
+ * @param {number} animationSpeed - Animation speed multiplier
+ * @param {string} instanceId - Unique instance ID for scoping
+ * @returns {string} CSS string
+ */
+function createAnimationCSS(animationSpeed, instanceId) {
+  const baseDuration = 1200; // Base duration in ms
+  const duration = baseDuration / animationSpeed;
+  const scopeId = instanceId ? `[data-instance-id="${instanceId}"]` : '';
+
+  return (
+    createPawNudgeKeyframes(instanceId) +
+    createCollarRotateKeyframes(instanceId) +
+    createWobbleAndBobKeyframes(instanceId) +
+    createAnimationRules(scopeId, instanceId, duration) +
+    createMediaQueryRules(scopeId, instanceId, duration)
+  );
 }
 
 /**

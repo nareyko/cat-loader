@@ -104,7 +104,6 @@ exports[`Snapshot Tests > Factory API - Combined Configurations > should match s
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -176,7 +175,6 @@ exports[`Snapshot Tests > Factory API - Combined Configurations > should match s
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -203,7 +201,6 @@ exports[`Snapshot Tests > Factory API - Combined Configurations > should match s
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -221,7 +218,6 @@ exports[`Snapshot Tests > Factory API - Combined Configurations > should match s
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -270,8 +266,7 @@ exports[`Snapshot Tests > Factory API - Combined Configurations > should match s
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Combined Configurations > should match snapshot for light theme with label and size 160 1`] = `
@@ -378,7 +373,6 @@ exports[`Snapshot Tests > Factory API - Combined Configurations > should match s
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -450,7 +444,6 @@ exports[`Snapshot Tests > Factory API - Combined Configurations > should match s
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -477,7 +470,6 @@ exports[`Snapshot Tests > Factory API - Combined Configurations > should match s
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -495,7 +487,6 @@ exports[`Snapshot Tests > Factory API - Combined Configurations > should match s
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -544,8 +535,7 @@ exports[`Snapshot Tests > Factory API - Combined Configurations > should match s
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot with both label and aria-label 1`] = `
@@ -652,7 +642,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -724,7 +713,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -751,7 +739,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -769,7 +756,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -818,8 +804,7 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot with custom aria-label 1`] = `
@@ -926,7 +911,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -998,7 +982,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -1025,7 +1008,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -1043,7 +1025,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -1092,8 +1073,7 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot with label 1`] = `
@@ -1200,7 +1180,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -1272,7 +1251,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -1299,7 +1277,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -1317,7 +1294,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -1366,8 +1342,7 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot without label 1`] = `
@@ -1474,7 +1449,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -1546,7 +1520,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -1573,7 +1546,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -1591,7 +1563,6 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -1640,8 +1611,7 @@ exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot for size 80 1`] = `
@@ -1748,7 +1718,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -1820,7 +1789,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -1847,7 +1815,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -1865,7 +1832,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -1914,8 +1880,7 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot for size 120 (default) 1`] = `
@@ -2022,7 +1987,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -2094,7 +2058,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -2121,7 +2084,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -2139,7 +2101,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -2188,8 +2149,7 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot for size 160 1`] = `
@@ -2296,7 +2256,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -2368,7 +2327,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -2395,7 +2353,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -2413,7 +2370,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -2462,8 +2418,7 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot for size 200 1`] = `
@@ -2570,7 +2525,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -2642,7 +2596,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -2669,7 +2622,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -2687,7 +2639,6 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -2736,8 +2687,7 @@ exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot 
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot for auto theme 1`] = `
@@ -2844,7 +2794,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -2916,7 +2865,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -2943,7 +2891,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -2961,7 +2908,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -3010,8 +2956,7 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot for dark theme 1`] = `
@@ -3118,7 +3063,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -3190,7 +3134,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -3217,7 +3160,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -3235,7 +3177,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -3284,8 +3225,7 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot for light theme 1`] = `
@@ -3392,7 +3332,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -3464,7 +3403,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -3491,7 +3429,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -3509,7 +3446,6 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -3558,8 +3494,7 @@ exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div>"
+    }</style></div>"
 `;
 
 exports[`Snapshot Tests > SVG Structure Snapshots > should match snapshot for SVG structure 1`] = `
@@ -3834,7 +3769,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -3906,7 +3840,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -3933,7 +3866,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -3951,7 +3883,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -4000,8 +3931,7 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div></cat-loader>"
+    }</style></div></cat-loader>"
 `;
 
 exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot for web component with default attributes 1`] = `
@@ -4108,7 +4038,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -4180,7 +4109,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -4207,7 +4135,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -4225,7 +4152,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -4274,8 +4200,7 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div></cat-loader>"
+    }</style></div></cat-loader>"
 `;
 
 exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot for web component with label attribute 1`] = `
@@ -4382,7 +4307,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -4454,7 +4378,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -4481,7 +4404,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -4499,7 +4421,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -4548,8 +4469,7 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div></cat-loader>"
+    }</style></div></cat-loader>"
 `;
 
 exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot for web component with size attribute 1`] = `
@@ -4656,7 +4576,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -4728,7 +4647,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -4755,7 +4673,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -4773,7 +4690,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -4822,8 +4738,7 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div></cat-loader>"
+    }</style></div></cat-loader>"
 `;
 
 exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot for web component with theme attribute 1`] = `
@@ -4930,7 +4845,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
-    
     @keyframes collar-rotate-cat-loader-0000000000000-testid {
       /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
@@ -5002,7 +4916,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: rotate(720deg);
       }
     }
-    
     @keyframes collar-wobble-cat-loader-0000000000000-testid {
       0%, 100% {
         transform: translateX(0) translateY(0);
@@ -5029,7 +4942,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         transform: translateY(-2px);
       }
     }
-    
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
       animation: paw-nudge-cat-loader-0000000000000-testid 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
@@ -5047,7 +4959,6 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
     [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__body {
       animation: body-bob-cat-loader-0000000000000-testid 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
-    
     @media (prefers-reduced-motion: reduce) {
       [data-instance-id="cat-loader-0000000000000-testid"].cat-loader .cat-loader__paw {
         animation-duration: 3600ms;
@@ -5096,6 +5007,5 @@ exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot 
         opacity: 0.8 !important;
         filter: none !important;
       }
-    }
-  </style></div></cat-loader>"
+    }</style></div></cat-loader>"
 `;
