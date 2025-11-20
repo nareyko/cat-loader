@@ -74,26 +74,6 @@
         margin: 1rem 0;
         white-space: pre-wrap;
       }
-      .token-display {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1rem;
-        margin: 1rem 0;
-      }
-      .token-item {
-        padding: 0.5rem;
-        background: #f8f8f8;
-        border-radius: 4px;
-      }
-      .token-name {
-        font-weight: bold;
-        color: #666;
-        font-size: 0.85rem;
-      }
-      .token-value {
-        color: #333;
-        margin-top: 0.25rem;
-      }
       .button-group {
         display: flex;
         flex-wrap: wrap;
@@ -153,7 +133,7 @@
         <div class="loader-container">
           <cat-loader theme="light" label="Light theme" aria-label="Light theme"></cat-loader>
         </div>
-        <div class="loader-container">
+        <div class="loader-container" style="background: #000;">
           <cat-loader theme="dark" label="Dark theme" aria-label="Dark theme"></cat-loader>
         </div>
       </div>
@@ -236,27 +216,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>10. Design Tokens Display</h2>
-      <p>Current CSS custom properties from tokens.css:</p>
-      <div class="token-display" id="token-display"></div>
-    </div>
-
-    <div class="demo-section">
-      <h2>11. Runtime Theme Override</h2>
-      <p>Click buttons to apply custom theme tokens at runtime:</p>
-      <div class="button-group">
-        <button onclick="applyCustomTheme()">Apply Custom Colors</button>
-        <button onclick="applySpacingTheme()">Apply Custom Spacing</button>
-        <button onclick="resetTheme()">Reset to Default</button>
-      </div>
-      <div class="loader-container" id="theme-demo">
-        <cat-loader aria-label="Theme demo"></cat-loader>
-      </div>
-      <div class="code-block" id="theme-code"></div>
-    </div>
-
-    <div class="demo-section">
-      <h2>12. Theme Detection</h2>
+      <h2>10. Theme Detection</h2>
       <p>Current system theme preference: <strong id="current-theme"></strong></p>
       <button onclick="toggleTheme()">Toggle Light/Dark</button>
       <div class="loader-container" id="theme-toggle-demo">
@@ -265,7 +225,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>13. Event System - Event Listeners</h2>
+      <h2>11. Event System - Event Listeners</h2>
       <p>Open browser console to see event logs. Events: start, stop, theme-changed, error</p>
       <div class="button-group">
         <button onclick="startEventDemo()">Start Loader</button>
@@ -281,7 +241,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>14. Event System - onEvent Callback</h2>
+      <h2>12. Event System - onEvent Callback</h2>
       <p>Using onEvent configuration option for analytics integration</p>
       <div class="button-group">
         <button onclick="startOnEventDemo()">Start Loader</button>
@@ -295,7 +255,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>15. Performance Marks</h2>
+      <h2>13. Performance Marks</h2>
       <p>Performance marks are automatically created. Check browser DevTools Performance tab.</p>
       <div class="button-group">
         <button onclick="startPerformanceDemo()">Start Loader</button>
@@ -315,18 +275,6 @@
       </div>
     </div>
 
-    <div class="demo-section">
-      <h2>16. Error Handling - Silent Mode</h2>
-      <p>Silent mode suppresses console warnings. Check console to see the difference.</p>
-      <div class="button-group">
-        <button onclick="testErrorNormal()">Test Error (Normal Mode)</button>
-        <button onclick="testErrorSilent()">Test Error (Silent Mode)</button>
-      </div>
-      <div class="code-block" id="error-code">
-        // Normal mode - shows console warning const loader1 = CatLoader('#nonexistent'); // Silent mode - no console
-        warning, returns null const loader2 = CatLoader('#nonexistent', { silent: true });
-      </div>
-    </div>
 
     <script type="module">
       import { CatLoaderElement, defineCatLoaderElement } from './src/web-component.js';
@@ -342,7 +290,10 @@
       let instanceLoaders = [];
 
       // Display current theme
-      document.getElementById('current-theme').textContent = getCurrentTheme();
+      const currentThemeEl = document.getElementById('current-theme');
+      if (currentThemeEl) {
+        currentThemeEl.textContent = getCurrentTheme();
+      }
 
       // Factory function demo
       window.startFactoryLoader = function () {
@@ -428,108 +379,6 @@
         instanceLoaders.forEach((loader) => loader.start());
       })();
 
-      // Display tokens
-      function displayTokens() {
-        const rootStyles = getComputedStyle(document.documentElement);
-        const tokenNames = [
-          '--cat-color-fur-primary',
-          '--cat-color-fur-shadow',
-          '--cat-color-halo-glow',
-          '--cat-color-label-text',
-          '--cat-spacing-xs',
-          '--cat-spacing-sm',
-          '--cat-spacing-md',
-          '--cat-spacing-lg',
-          '--cat-spacing-xl',
-          '--cat-radius-soft',
-          '--cat-motion-duration-fast',
-          '--cat-font-family-label',
-          '--cat-font-size-label',
-        ];
-
-        const tokenDisplay = document.getElementById('token-display');
-        tokenDisplay.innerHTML = tokenNames
-          .map(
-            (name) => `
-          <div class="token-item">
-            <div class="token-name">${name}</div>
-            <div class="token-value">${rootStyles.getPropertyValue(name).trim() || 'N/A'}</div>
-          </div>
-        `
-          )
-          .join('');
-      }
-
-      // Apply custom theme
-      window.applyCustomTheme = function () {
-        const tokens = {
-          color: {
-            cat: {
-              fur: {
-                primary: { $type: 'color', $value: '#FF5733' },
-                shadow: { $type: 'color', $value: '#C70039' },
-              },
-            },
-            halo: {
-              glow: { $type: 'color', $value: '#FFC300' },
-            },
-          },
-        };
-
-        const container = document.getElementById('theme-demo');
-        applyCatLoaderTheme(tokens, { target: container });
-        displayTokens();
-
-        document.getElementById('theme-code').textContent = `applyCatLoaderTheme({
-  color: {
-    cat: {
-      fur: {
-        primary: { $type: 'color', $value: '#FF5733' },
-        shadow: { $type: 'color', $value: '#C70039' }
-      }
-    },
-    halo: {
-      glow: { $type: 'color', $value: '#FFC300' }
-    }
-  }
-}, { target: container });`;
-      };
-
-      // Apply custom spacing
-      window.applySpacingTheme = function () {
-        const tokens = {
-          spacing: {
-            xs: { $type: 'dimension', $value: '8px' },
-            sm: { $type: 'dimension', $value: '16px' },
-            md: { $type: 'dimension', $value: '24px' },
-            lg: { $type: 'dimension', $value: '32px' },
-            xl: { $type: 'dimension', $value: '48px' },
-          },
-        };
-
-        const container = document.getElementById('theme-demo');
-        applyCatLoaderTheme(tokens, { target: container });
-        displayTokens();
-
-        document.getElementById('theme-code').textContent = `applyCatLoaderTheme({
-  spacing: {
-    xs: { $type: 'dimension', $value: '8px' },
-    sm: { $type: 'dimension', $value: '16px' },
-    md: { $type: 'dimension', $value: '24px' },
-    lg: { $type: 'dimension', $value: '32px' },
-    xl: { $type: 'dimension', $value: '48px' }
-  }
-}, { target: container });`;
-      };
-
-      // Reset theme
-      window.resetTheme = function () {
-        const container = document.getElementById('theme-demo');
-        container.style.cssText = '';
-        displayTokens();
-        document.getElementById('theme-code').textContent = 'Theme reset to defaults';
-      };
-
       // Toggle theme
       window.toggleTheme = function () {
         const container = document.getElementById('theme-toggle-demo');
@@ -548,8 +397,8 @@
                 },
               },
             },
-            halo: {
-              glow: {
+            collar: {
+              base: {
                 $type: 'color',
                 $value: '#FFD700',
                 light: { $type: 'color', $value: '#FFD700' },
@@ -560,8 +409,10 @@
         };
 
         applyCatLoaderTheme(tokens, { target: container, theme: newTheme });
-        document.getElementById('current-theme').textContent = newTheme;
-        displayTokens();
+        const currentThemeEl = document.getElementById('current-theme');
+        if (currentThemeEl) {
+          currentThemeEl.textContent = newTheme;
+        }
       };
 
       // Event system demo
@@ -676,22 +527,6 @@
         }
       };
 
-      // Error handling demo
-      window.testErrorNormal = function () {
-        console.log('Testing error in normal mode (should show warning):');
-        try {
-          CatLoader('#nonexistent-container');
-        } catch (e) {
-          console.log('Error caught:', e.message);
-        }
-      };
-
-      window.testErrorSilent = function () {
-        console.log('Testing error in silent mode (should not show warning):');
-        const loader = CatLoader('#nonexistent-container', { silent: true });
-        console.log('Loader result:', loader); // Should be null
-      };
-
       // Print demo
       let printDemoLoader = null;
       window.startPrintDemo = function () {
@@ -715,12 +550,10 @@
         }
       };
 
-      // Initial display
-      displayTokens();
     </script>
 
     <div class="demo-section">
-      <h2>17. Framework Wrappers - React</h2>
+      <h2>14. Framework Wrappers - React</h2>
       <p>React component with optional features:</p>
       <div class="code-block">
         import { CatLoader } from 'cat-loader/react'; function App() { return ( &lt;CatLoader size={120} theme="auto"
@@ -743,7 +576,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>18. Framework Wrappers - Vue 3</h2>
+      <h2>15. Framework Wrappers - Vue 3</h2>
       <p>Vue component with optional features:</p>
       <div class="code-block">
         &lt;template&gt; &lt;CatLoader :size="120" theme="auto" label="Loading..." :timeout="5000"
@@ -768,7 +601,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>19. Framework Wrappers - Angular</h2>
+      <h2>16. Framework Wrappers - Angular</h2>
       <p>Angular component with optional features:</p>
       <div class="code-block">
         import { CatLoaderComponent } from 'cat-loader/angular'; @Component({ template: ` &lt;cat-loader [size]="120"
@@ -786,7 +619,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>20. Print Styles & Placeholder Text</h2>
+      <h2>17. Print Styles & Placeholder Text</h2>
       <p>Loaders are automatically hidden when printing. Use Ctrl+P (or Cmd+P on Mac) to see print preview.</p>
       <p>Optional placeholder text can be shown in print mode:</p>
       <div class="button-group">
@@ -810,7 +643,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>21. Static Fallback Asset</h2>
+      <h2>18. Static Fallback Asset</h2>
       <p>For no-JavaScript contexts (e.g., CSP-restricted emails), use the static fallback SVG:</p>
       <div class="loader-container" style="background: white">
         <img src="./assets/fallback.svg" alt="Loading..." width="120" height="120" />
@@ -823,11 +656,11 @@
     </div>
 
     <div class="demo-section">
-      <h2>22. Media Query Support</h2>
+      <h2>19. Media Query Support</h2>
       <p>The loader automatically respects user accessibility preferences. Use browser DevTools to test:</p>
       <ul>
         <li><strong>prefers-contrast: more</strong> - Increases contrast ratios and adds stroke outlines</li>
-        <li><strong>prefers-reduced-transparency: reduce</strong> - Reduces halo blur and transparency effects</li>
+        <li><strong>prefers-reduced-transparency: reduce</strong> - Reduces collar blur and transparency effects</li>
         <li><strong>prefers-reduced-motion: reduce</strong> - Slows down or disables animations</li>
       </ul>
       <div class="loader-container" id="media-query-demo">

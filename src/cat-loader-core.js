@@ -122,31 +122,31 @@ function createCatSVG(size) {
       </g>
       
       <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
-      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
-      <g class="cat-loader__collar" transform-origin="60 47">
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=45 -->
+      <g class="cat-loader__collar" transform-origin="60 45">
         <!-- Collar base ring (outer) -->
-        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"/>
+        <circle cx="60" cy="45" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"/>
         <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
         <g class="cat-loader__collar-segments">
           <!-- Segment 1 (0-45deg) - Gold -->
-          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M 60 18 A 27 27 0 0 1 79.1 25.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
           <!-- Segment 2 (45-90deg) - Yellow highlight -->
-          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M 79.1 25.9 A 27 27 0 0 1 87 45" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
           <!-- Segment 3 (90-135deg) - Gold -->
-          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M 87 45 A 27 27 0 0 1 79.1 64.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
           <!-- Segment 4 (135-180deg) - Yellow highlight -->
-          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M 79.1 64.1 A 27 27 0 0 1 60 72" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
           <!-- Segment 5 (180-225deg) - Gold -->
-          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M 60 72 A 27 27 0 0 1 40.9 64.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
           <!-- Segment 6 (225-270deg) - Yellow highlight -->
-          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M 40.9 64.1 A 27 27 0 0 1 33 45" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
           <!-- Segment 7 (270-315deg) - Gold -->
-          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M 33 45 A 27 27 0 0 1 40.9 25.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"/>
           <!-- Segment 8 (315-360deg) - Yellow highlight -->
-          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M 40.9 25.9 A 27 27 0 0 1 60 18" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"/>
         </g>
         <!-- Inner ring for depth -->
-        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"/>
+        <circle cx="60" cy="45" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"/>
       </g>
       
       <!-- Head (rendered last, in front of collar) -->
@@ -171,13 +171,13 @@ function createCatSVG(size) {
         <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
       </g>
       
-      <!-- Front Paw (animated - centered) -->
-      <g class="cat-loader__paw" transform-origin="60 60">
-        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"/>
+      <!-- Front Paw (animated - right side, reaching toward collar) -->
+      <g class="cat-loader__paw" transform-origin="78 68">
+        <ellipse cx="78" cy="68" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"/>
         <!-- Paw pads -->
-        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
-        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
-        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <circle cx="75" cy="70" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <circle cx="78" cy="72" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <circle cx="81" cy="70" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
       </g>
     </svg>
   `;
@@ -186,36 +186,38 @@ function createCatSVG(size) {
 /**
  * Creates animation CSS
  * @param {number} animationSpeed - Animation speed multiplier
+ * @param {string} instanceId - Unique instance ID for scoping
  * @returns {string} CSS string
  */
-function createAnimationCSS(animationSpeed) {
+function createAnimationCSS(animationSpeed, instanceId) {
   const baseDuration = 1200; // Base duration in ms
   const duration = baseDuration / animationSpeed;
   const collarRotationDuration = duration * 3; // Slower rotation for collar (3x slower)
+  const scopeId = instanceId ? `[data-instance-id="${instanceId}"]` : '';
 
   return `
-    @keyframes paw-nudge {
+    @keyframes paw-nudge-${instanceId} {
       0%, 100% {
-        transform: translateX(0) translateY(0) rotate(0deg);
+        transform: translateX(0) translateY(0) rotate(180deg);
       }
       20% {
-        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+        transform: translateX(-8px) translateY(4px) rotate(175deg);
       }
       40% {
-        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+        transform: translateX(-12px) translateY(8px) rotate(172deg);
       }
       50% {
-        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+        transform: translateX(-15px) translateY(10px) rotate(170deg);
       }
       60% {
-        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+        transform: translateX(-12px) translateY(8px) rotate(172deg);
       }
       80% {
-        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+        transform: translateX(-6px) translateY(4px) rotate(176deg);
       }
     }
     
-    @keyframes collar-rotate {
+    @keyframes collar-rotate-${instanceId} {
       0% {
         transform: rotate(0deg);
       }
@@ -224,7 +226,7 @@ function createAnimationCSS(animationSpeed) {
       }
     }
     
-    @keyframes collar-wobble {
+    @keyframes collar-wobble-${instanceId} {
       0%, 100% {
         transform: translateX(0) translateY(0);
       }
@@ -242,7 +244,7 @@ function createAnimationCSS(animationSpeed) {
       }
     }
     
-    @keyframes body-bob {
+    @keyframes body-bob-${instanceId} {
       0%, 100% {
         transform: translateY(0);
       }
@@ -251,41 +253,41 @@ function createAnimationCSS(animationSpeed) {
       }
     }
     
-    .cat-loader__paw {
-      animation: paw-nudge ${duration}ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    ${scopeId}.cat-loader .cat-loader__paw {
+      animation: paw-nudge-${instanceId} ${duration}ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
     
-    .cat-loader__collar {
-      transform-origin: 60px 47px;
-      animation: collar-rotate ${collarRotationDuration}ms linear infinite;
+    ${scopeId}.cat-loader .cat-loader__collar {
+      transform-origin: 60px 45px;
+      animation: collar-rotate-${instanceId} ${collarRotationDuration}ms linear infinite;
     }
     
-    .cat-loader__body {
-      animation: body-bob ${duration * 2}ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    ${scopeId}.cat-loader .cat-loader__body {
+      animation: body-bob-${instanceId} ${duration * 2}ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     }
     
     @media (prefers-reduced-motion: reduce) {
-      .cat-loader__paw {
+      ${scopeId}.cat-loader .cat-loader__paw {
         animation-duration: ${duration * 3}ms;
       }
-      .cat-loader__collar {
-        animation: collar-rotate ${collarRotationDuration * 2}ms linear infinite;
+      ${scopeId}.cat-loader .cat-loader__collar {
+        animation: collar-rotate-${instanceId} ${collarRotationDuration * 2}ms linear infinite;
       }
-      .cat-loader__body {
+      ${scopeId}.cat-loader .cat-loader__body {
         animation: none;
       }
     }
     
-    .cat-loader__print-placeholder {
+    ${scopeId}.cat-loader .cat-loader__print-placeholder {
       display: none;
     }
     
     @media print {
-      .cat-loader {
+      ${scopeId}.cat-loader {
         display: none !important;
       }
       
-      .cat-loader__print-placeholder {
+      ${scopeId}.cat-loader .cat-loader__print-placeholder {
         display: block !important;
         color: #000;
         font-size: 12px;
@@ -294,18 +296,18 @@ function createAnimationCSS(animationSpeed) {
     }
     
     @media (prefers-contrast: more) {
-      .cat-loader__paw,
-      .cat-loader__body circle,
-      .cat-loader__body ellipse,
-      .cat-loader__body path,
-      .cat-loader__collar circle {
+      ${scopeId}.cat-loader .cat-loader__paw,
+      ${scopeId}.cat-loader .cat-loader__body circle,
+      ${scopeId}.cat-loader .cat-loader__body ellipse,
+      ${scopeId}.cat-loader .cat-loader__body path,
+      ${scopeId}.cat-loader .cat-loader__collar circle {
         stroke: currentColor;
         stroke-width: 2;
       }
     }
     
     @media (prefers-reduced-transparency: reduce) {
-      .cat-loader__collar {
+      ${scopeId}.cat-loader .cat-loader__collar {
         opacity: 0.8 !important;
         filter: none !important;
       }
@@ -372,6 +374,7 @@ export class CatLoaderCore {
     this.wrapper.setAttribute('role', 'status');
     this.wrapper.setAttribute('aria-live', 'polite');
     this.wrapper.setAttribute('aria-label', this.config.ariaLabel);
+    this.wrapper.setAttribute('data-instance-id', this.instanceId);
     this.wrapper.style.width = `${this.config.size}px`;
     this.wrapper.style.height = `${this.config.size}px`;
 
@@ -421,7 +424,7 @@ export class CatLoaderCore {
 
     // Create style element for animations
     this.styleElement = document.createElement('style');
-    this.styleElement.textContent = createAnimationCSS(this.config.animationSpeed);
+    this.styleElement.textContent = createAnimationCSS(this.config.animationSpeed, this.instanceId);
     this.wrapper.appendChild(this.styleElement);
   }
 
@@ -667,6 +670,8 @@ export class CatLoaderCore {
       }
       // Remove all event listeners
       this.eventListeners.clear();
+      this.wrapper = null;
+      this.styleElement = null;
       this.container = null;
       this.config = null;
     } catch (error) {
@@ -683,6 +688,8 @@ export class CatLoaderCore {
         this._domEventHandlers.clear();
       }
       this.eventListeners.clear();
+      this.wrapper = null;
+      this.styleElement = null;
       this.container = null;
       this.config = null;
     }

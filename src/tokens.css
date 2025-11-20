@@ -60,8 +60,8 @@
 
 /* Dark Theme Overrides */
 .cat-loader--dark {
-  --cat-color-fur-primary: #e8956f;
-  --cat-color-fur-shadow: #cd853f;
+  --cat-color-fur-primary: #cd853f;
+  --cat-color-fur-shadow: #8b4513;
   --cat-color-collar-base: #ffa500;
   --cat-color-collar-highlight: #ffb84d;
   --cat-color-background-overlay: rgba(255, 255, 255, 0.1);

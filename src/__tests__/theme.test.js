@@ -453,4 +453,54 @@ describe('applyCatLoaderTheme edge cases', () => {
     const style = container.style.getPropertyValue('--cat-color-fur-primary');
     expect(style.trim()).toBe('#FF0000');
   });
+
+  it('should use light fallback when themeMode is light and token.light exists but token[themeMode] does not', () => {
+    const tokens = {
+      color: {
+        fur: {
+          primary: {
+            $type: 'color',
+            $value: '#000000',
+            light: { $type: 'color', $value: '#FFFFFF' },
+            // No 'light' property at root level, only in light sub-object
+          },
+        },
+      },
+    };
+    applyCatLoaderTheme(tokens, { target: container, theme: 'light' });
+    const style = container.style.getPropertyValue('--cat-color-fur-primary');
+    expect(style.trim()).toBe('#FFFFFF');
+  });
+
+  it('should use dark fallback when themeMode is dark and token.dark exists but token[themeMode] does not', () => {
+    const tokens = {
+      color: {
+        fur: {
+          primary: {
+            $type: 'color',
+            $value: '#000000',
+            dark: { $type: 'color', $value: '#FF0000' },
+            // No 'dark' property at root level, only in dark sub-object
+          },
+        },
+      },
+    };
+    applyCatLoaderTheme(tokens, { target: container, theme: 'dark' });
+    const style = container.style.getPropertyValue('--cat-color-fur-primary');
+    expect(style.trim()).toBe('#FF0000');
+  });
+
+  it('should handle token with missing $value in validation', () => {
+    const tokens = {
+      color: {
+        fur: {
+          primary: {
+            $type: 'color',
+            // Missing $value - should trigger validation error
+          },
+        },
+      },
+    };
+    expect(() => applyCatLoaderTheme(tokens, { target: container })).toThrow('missing $value property');
+  });
 });
