@@ -575,23 +575,78 @@ The loader design has been updated to feature a **protective collar interaction*
 ### Required Changes
 
 1. **SVG Refactoring:**
-   - Replace halo element with protective collar element (donut-shaped ring around neck)
-   - Update cat body to show front paws prominently (instead of hind paw focus)
-   - Design collar with plush, padded appearance (soft texture, slightly oversized)
+   - ⚠️ **NOT DONE:** Replace halo element with protective collar element (donut-shaped ring around neck)
+   - ⚠️ **NOT DONE:** Update cat body SVG to show front paws prominently (instead of hind paw focus)
+   - ⚠️ **NOT DONE:** Design collar with plush, padded appearance (soft texture, slightly oversized)
+   - ⚠️ **NOT DONE:** Update `createCatSVG()` function in `src/cat-loader-core.js` to generate collar instead of halo
+   - ⚠️ **NOT DONE:** Update static fallback SVG (`assets/fallback.svg`) to show collar instead of halo
+   - ⚠️ **NOT DONE:** Ensure collar is properly positioned around cat's neck (slightly oversized, resting on shoulders)
 
 2. **Animation Refactoring:**
-   - Replace `@keyframes paw-scratch` (hind paw rotation) with `@keyframes paw-nudge` (front paw raise, nudge, relax)
-   - Add `@keyframes collar-wobble` for collar bounce/wobble after being nudged
-   - Update animation loop: paw raises → nudges collar → collar wobbles → paw relaxes → repeat
+   - ⚠️ **NOT DONE:** Replace `@keyframes paw-scratch` (hind paw rotation) with `@keyframes paw-nudge` (front paw raise, nudge, relax)
+   - ⚠️ **NOT DONE:** Add `@keyframes collar-wobble` for collar bounce/wobble after being nudged
+   - ⚠️ **NOT DONE:** Update animation loop timing: paw raises → nudges collar → collar wobbles → paw relaxes → repeat
+   - ⚠️ **NOT DONE:** Update `createAnimationCSS()` function in `src/cat-loader-core.js` with new keyframes
+   - ⚠️ **NOT DONE:** Update animation classes: `.cat-loader__paw` should use `paw-nudge` instead of `paw-scratch`
+   - ⚠️ **NOT DONE:** Add `.cat-loader__collar` class with `collar-wobble` animation
+   - ⚠️ **NOT DONE:** Ensure animations are properly synced (paw nudge triggers collar wobble)
+   - ⚠️ **NOT DONE:** Update `prefers-reduced-motion` handling for new animations
 
 3. **CSS Token Updates:**
-   - Replace halo color tokens with collar color tokens (`--cat-color-collar`, `--cat-color-collar-highlight`)
-   - Update theme values for collar colors in light/dark modes
+   - ⚠️ **NOT DONE:** Replace halo color tokens with collar color tokens in `src/tokens.json`
+   - ⚠️ **NOT DONE:** Add `--cat-color-collar` and `--cat-color-collar-highlight` CSS custom properties
+   - ⚠️ **NOT DONE:** Update `src/tokens.css` to include collar color variables
+   - ⚠️ **NOT DONE:** Update theme values for collar colors in light/dark modes
+   - ⚠️ **NOT DONE:** Update `prefers-contrast` media query to include collar color adjustments
+   - ⚠️ **NOT DONE:** Remove or deprecate halo-related tokens (`--cat-color-halo-glow`)
 
-4. **Implementation Priority:**
-   - This refactoring should be implemented in a dedicated subplan after core functionality is stable
-   - Maintain backward compatibility or provide migration path for existing users
-   - Update all documentation, demos, and tests to reflect new design
+4. **Code Updates:**
+   - ⚠️ **NOT DONE:** Update `src/cat-loader-core.js` - replace halo references with collar
+   - ⚠️ **NOT DONE:** Update DOM structure creation to include collar element instead of halo
+   - ⚠️ **NOT DONE:** Update CSS class names: `.cat-loader__halo` → `.cat-loader__collar`
+   - ⚠️ **NOT DONE:** Update `prefers-reduced-transparency` media query for collar (if needed)
+   - ⚠️ **NOT DONE:** Verify all references to "halo" are updated to "collar" in codebase
+
+5. **Testing Updates:**
+   - ⚠️ **NOT DONE:** Update unit tests in `src/__tests__/cat-loader-core.test.js` for collar element
+   - ⚠️ **NOT DONE:** Update animation tests to verify `paw-nudge` and `collar-wobble` keyframes
+   - ⚠️ **NOT DONE:** Update integration tests for new DOM structure
+   - ⚠️ **NOT DONE:** Add tests for collar wobble animation timing
+   - ⚠️ **NOT DONE:** Update visual regression test baselines (when implemented)
+   - ⚠️ **NOT DONE:** Verify all 195+ tests still pass after refactoring
+
+6. **Documentation Updates:**
+   - ⚠️ **NOT DONE:** Update README.md to describe collar interaction instead of halo
+   - ⚠️ **NOT DONE:** Update API documentation to reflect collar design
+   - ⚠️ **NOT DONE:** Update demo.html to showcase collar interaction
+   - ⚠️ **NOT DONE:** Update design tokens guide with collar color tokens
+   - ⚠️ **NOT DONE:** Update accessibility report if collar affects a11y
+   - ⚠️ **NOT DONE:** Update all code examples in documentation
+
+7. **Asset Updates:**
+   - ⚠️ **NOT DONE:** Update static fallback SVG (`assets/fallback.svg`) with collar design
+   - ⚠️ **NOT DONE:** Create new collar design assets if needed
+   - ⚠️ **NOT DONE:** Update any image assets used in documentation
+
+8. **Migration & Compatibility:**
+   - ⚠️ **NOT DONE:** Decide on backward compatibility strategy (breaking change vs. migration path)
+   - ⚠️ **NOT DONE:** If maintaining compatibility, add feature flag or version check
+   - ⚠️ **NOT DONE:** Update CHANGELOG.md with breaking changes or migration guide
+   - ⚠️ **NOT DONE:** Version bump strategy (major version for breaking change)
+
+9. **Quality Assurance:**
+   - ⚠️ **NOT DONE:** Visual testing of collar interaction in multiple browsers
+   - ⚠️ **NOT DONE:** Performance testing (ensure animations are smooth)
+   - ⚠️ **NOT DONE:** Accessibility testing with new design
+   - ⚠️ **NOT DONE:** Cross-browser compatibility testing
+   - ⚠️ **NOT DONE:** Test print styles with collar (should still hide correctly)
+   - ⚠️ **NOT DONE:** Test media queries (prefers-contrast, prefers-reduced-transparency) with collar
+
+10. **Implementation Priority:**
+
+- This refactoring should be implemented in a dedicated subplan after core functionality is stable
+- Maintain backward compatibility or provide migration path for existing users
+- Update all documentation, demos, and tests to reflect new design
 
 ### Animation Details
 
@@ -599,6 +654,107 @@ The loader design has been updated to feature a **protective collar interaction*
 - **Collar Response:** After nudge, collar shifts, bounces, or wobbles gently due to plush texture (elastic easing, soft bounce)
 - **Cycle Duration:** ~1.2-1.5 seconds per complete cycle
 - **Feel:** Cute, slightly clumsy, endearing - cat trying to understand/reposition the collar
+
+### Implementation Checklist - What Needs to Be Done
+
+**Total Tasks: 40+ items across 10 categories**
+
+#### Category 1: SVG Refactoring (6 tasks)
+
+- [ ] Replace halo element with protective collar element in `createCatSVG()` function
+- [ ] Update cat body SVG to show front paws prominently (instead of hind paw focus)
+- [ ] Design collar with plush, padded appearance (soft texture, slightly oversized)
+- [ ] Position collar around cat's neck (slightly oversized, resting on shoulders)
+- [ ] Update static fallback SVG (`assets/fallback.svg`) to show collar instead of halo
+- [ ] Test SVG rendering at all sizes (80px, 120px, 160px, etc.)
+
+#### Category 2: Animation Refactoring (8 tasks)
+
+- [ ] Remove `@keyframes paw-scratch` animation
+- [ ] Create `@keyframes paw-nudge` (front paw raise, nudge, relax sequence)
+- [ ] Create `@keyframes collar-wobble` for collar bounce/wobble after nudge
+- [ ] Update `createAnimationCSS()` function with new keyframes
+- [ ] Update `.cat-loader__paw` class to use `paw-nudge` instead of `paw-scratch`
+- [ ] Add `.cat-loader__collar` class with `collar-wobble` animation
+- [ ] Sync animations (paw nudge triggers collar wobble with proper timing)
+- [ ] Update `prefers-reduced-motion` handling for new animations
+
+#### Category 3: CSS Token Updates (6 tasks)
+
+- [ ] Remove halo color tokens from `src/tokens.json` (`color.halo.glow`)
+- [ ] Add collar color tokens to `src/tokens.json` (`color.collar.base`, `color.collar.highlight`)
+- [ ] Update `src/tokens.css` - replace `--cat-color-halo-glow` with `--cat-color-collar` and `--cat-color-collar-highlight`
+- [ ] Update light theme collar colors
+- [ ] Update dark theme collar colors
+- [ ] Update `prefers-contrast` media query to include collar color adjustments
+
+#### Category 4: Code Updates (5 tasks)
+
+- [ ] Update `src/cat-loader-core.js` - replace all "halo" references with "collar"
+- [ ] Update DOM structure creation - replace `.cat-loader__halo` with `.cat-loader__collar`
+- [ ] Update CSS class names throughout codebase
+- [ ] Update `prefers-reduced-transparency` media query for collar (if needed)
+- [ ] Search and replace all "halo" references in codebase (grep for halo, Halo, HALO)
+
+#### Category 5: Testing Updates (6 tasks)
+
+- [ ] Update unit tests in `src/__tests__/cat-loader-core.test.js` for collar element
+- [ ] Update animation tests to verify `paw-nudge` and `collar-wobble` keyframes exist
+- [ ] Update integration tests for new DOM structure
+- [ ] Add tests for collar wobble animation timing and synchronization
+- [ ] Update visual regression test baselines (when Playwright tests are added)
+- [ ] Verify all 195+ existing tests still pass after refactoring
+
+#### Category 6: Documentation Updates (6 tasks)
+
+- [ ] Update README.md - replace halo descriptions with collar descriptions
+- [ ] Update API documentation to reflect collar design
+- [ ] Update `demo.html` to showcase collar interaction
+- [ ] Update `docs/1.0.0/tokens-guide.md` with collar color tokens
+- [ ] Update `docs/ACCESSIBILITY_REPORT.md` if collar affects accessibility
+- [ ] Update all code examples in documentation files
+
+#### Category 7: Asset Updates (3 tasks)
+
+- [ ] Update static fallback SVG (`assets/fallback.svg`) with collar design
+- [ ] Create new collar design assets if needed (for documentation)
+- [ ] Update any image assets used in documentation
+
+#### Category 8: Migration & Compatibility (4 tasks)
+
+- [ ] Decide on backward compatibility strategy (breaking change vs. migration path)
+- [ ] If maintaining compatibility, add feature flag or version check mechanism
+- [ ] Update CHANGELOG.md with breaking changes or migration guide
+- [ ] Plan version bump strategy (major version bump for breaking change)
+
+#### Category 9: Quality Assurance (6 tasks)
+
+- [ ] Visual testing of collar interaction in Chrome, Firefox, Safari, Edge
+- [ ] Performance testing - ensure animations are smooth (60fps)
+- [ ] Accessibility testing with new design (screen readers, keyboard navigation)
+- [ ] Cross-browser compatibility testing
+- [ ] Test print styles with collar (should still hide correctly)
+- [ ] Test media queries (`prefers-contrast`, `prefers-reduced-transparency`) with collar
+
+#### Category 10: Build & Distribution (2 tasks)
+
+- [ ] Verify build process works with new SVG/animation code
+- [ ] Test distribution package includes all updated assets
+
+**Estimated Total Effort:** 16-24 hours (2-3 days)
+
+**Recommended Implementation Order:**
+
+1. SVG refactoring (Category 1)
+2. Animation refactoring (Category 2)
+3. CSS token updates (Category 3)
+4. Code updates (Category 4)
+5. Testing updates (Category 5)
+6. Documentation updates (Category 6)
+7. Asset updates (Category 7)
+8. Quality assurance (Category 9)
+9. Migration & compatibility (Category 8)
+10. Build & distribution (Category 10)
 
 ---
 
