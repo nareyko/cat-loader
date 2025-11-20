@@ -1,0 +1,213 @@
+# Subplan 0.9 – Framework Wrappers (React, Vue, Angular)
+
+**Estimated Duration:** 8 hours  
+**Dependencies:** Subplan 0.5 (core component), Subplan 0.7 (events)  
+**Deliverables:** React, Vue 3, and Angular wrapper components with TypeScript definitions
+
+---
+
+## User Stories
+
+### Story 0.9.1: As a front-end platform engineer, I need React wrapper so our team can use the loader without manual glue code (Story 4).
+
+- **Acceptance Criteria:**
+  - React component `<CatLoader />` exposes all core props
+  - Component uses factory API or web component internally
+  - Proper cleanup on unmount (no memory leaks)
+  - TypeScript definitions included
+  - Hook `useCatLoader()` available for ref-based control
+
+### Story 0.9.2: As a Vue developer, I need Vue 3 wrapper with composable API.
+
+- **Acceptance Criteria:**
+  - Vue component `<CatLoader />` with prop validation
+  - Composable `useCatLoader()` with reactive state
+  - Auto-cleanup on `onUnmounted`
+  - TypeScript definitions included
+  - Event emission works correctly
+
+### Story 0.9.3: As an Angular developer, I need Angular standalone component wrapper.
+
+- **Acceptance Criteria:**
+  - Standalone Angular component with `@Input()` and `@Output()`
+  - Proper `NgZone` integration for animations
+  - TypeScript definitions included
+  - Cleanup on component destroy
+
+---
+
+## Tasks
+
+1. **React Wrapper Implementation** (2.5h)
+   - Create `@cat-loader/react` package or `src/react/` directory
+   - Implement `CatLoader.tsx` functional component
+   - Implement `useCatLoader(ref, options)` hook
+   - Add proper ref forwarding
+   - Add cleanup in `useEffect`
+   - Create TypeScript definitions
+
+2. **Vue 3 Wrapper Implementation** (2.5h)
+   - Create `@cat-loader/vue` package or `src/vue/` directory
+   - Implement `CatLoader.vue` component
+   - Implement `useCatLoader(options)` composable
+   - Add prop validation
+   - Add event emission
+   - Auto-cleanup via `onUnmounted`
+   - Create TypeScript definitions
+
+3. **Angular Wrapper Implementation** (2h)
+   - Create `@cat-loader/angular` package or `src/angular/` directory
+   - Implement standalone component with `@Input()` and `@Output()`
+   - Integrate with `NgZone` for animations
+   - Add proper lifecycle hooks
+   - Create TypeScript definitions
+
+4. **Documentation & Examples** (0.5h)
+   - Update README with framework-specific installation
+   - Add usage examples for each framework
+   - Document props/events mapping
+   - Include TypeScript usage examples
+
+5. **Testing** (0.5h)
+   - Unit tests for React wrapper (React Testing Library)
+   - Unit tests for Vue wrapper (Vue Test Utils)
+   - Unit tests for Angular wrapper (Angular TestBed)
+   - Test cleanup on unmount for all wrappers
+
+6. **Update Next Subplan** (0.5h)
+   - Document any wrapper-specific issues discovered
+   - Note any framework version compatibility concerns
+   - Record any performance implications
+
+---
+
+## Refactoring Focus
+
+- **Deduplicate Wrapper Logic:** Extract common patterns (cleanup, event handling) into shared utilities
+- **Tree Shaking:** Ensure wrappers are tree-shakeable (isolate side effects)
+- **Type Safety:** Align TypeScript definitions across all wrappers
+- **Code Organization:** Separate wrapper code from core implementation
+
+---
+
+## Acceptance Criteria
+
+- ✅ React wrapper works with all core props
+- ✅ Vue wrapper works with all core props
+- ✅ Angular wrapper works with all core props
+- ✅ All wrappers clean up correctly on unmount
+- ✅ TypeScript definitions are complete and accurate
+- ✅ Event emission works in all wrappers
+- ✅ Documentation includes framework-specific examples
+- ✅ Unit tests pass for all wrappers
+
+---
+
+## Gherkin Scenarios
+
+### Scenario 0.9.1: React wrapper lifecycle
+
+```
+Given a React app renders <CatLoader size={160} theme="auto" />
+When the component mounts
+Then the underlying CatLoader instance must be created
+And the loader must render correctly
+When the component unmounts
+Then the underlying CatLoader instance must be destroyed
+And no orphaned DOM nodes must remain
+```
+
+### Scenario 0.9.2: Vue wrapper reactive state
+
+```
+Given a Vue app uses useCatLoader composable
+When the loader options change reactively
+Then the loader must update to reflect the new options
+And the loader must continue to function correctly
+```
+
+### Scenario 0.9.3: Angular wrapper input/output
+
+```
+Given an Angular app uses the CatLoader component
+When @Input() properties change
+Then the loader must update accordingly
+When loader events occur
+Then @Output() events must be emitted correctly
+```
+
+### Scenario 0.9.4: Framework wrapper cleanup
+
+```
+Given a framework wrapper is used in an app
+When the wrapper component is destroyed/unmounted
+Then all event listeners must be removed
+And the underlying CatLoader instance must be destroyed
+And no memory leaks must occur
+```
+
+---
+
+## Quality Testing Actions
+
+1. **Framework-Specific Testing:**
+   - Test React wrapper with React Testing Library
+   - Test Vue wrapper with Vue Test Utils
+   - Test Angular wrapper with Angular TestBed
+   - Verify all props work correctly
+   - Test event handling in each framework
+
+2. **Cleanup Testing:**
+   - Test unmount/destroy for all wrappers
+   - Verify no memory leaks (use DevTools)
+   - Test multiple mount/unmount cycles
+   - Verify event listeners are cleaned up
+
+3. **TypeScript Testing:**
+   - Verify TypeScript definitions compile
+   - Test type checking with strict mode
+   - Verify IntelliSense works in IDEs
+   - Test with different TypeScript versions
+
+4. **Integration Testing:**
+   - Test wrappers in sample apps (React, Vue, Angular)
+   - Verify tree-shaking works
+   - Test with framework-specific build tools
+   - Verify bundle sizes are reasonable
+
+5. **Documentation Review:**
+   - Verify installation instructions work
+   - Check that usage examples are accurate
+   - Ensure props/events are documented
+   - Validate TypeScript examples compile
+
+---
+
+## Update Next Subplan (0.11) Tasks
+
+After completing this subplan, update `subplan-0.11.md` with:
+
+1. **Wrapper Issues:**
+   - Document any framework-specific bugs
+   - Note any performance concerns
+   - Record any compatibility issues
+
+2. **TypeScript Feedback:**
+   - Document any type definition improvements needed
+   - Note any missing type exports
+   - Record any strict mode issues
+
+3. **Documentation Gaps:**
+   - Note any missing framework examples
+   - Document any integration challenges
+   - Record any build tool issues
+
+---
+
+## Success Metrics
+
+- All framework wrappers work correctly
+- Cleanup prevents memory leaks
+- TypeScript definitions are complete
+- Documentation is clear and accurate
+- All tests pass

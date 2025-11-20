@@ -1,0 +1,245 @@
+# Subplan 0.7 – Telemetry, Analytics & Error Handling
+
+**Estimated Duration:** 8 hours  
+**Dependencies:** Subplan 0.5 (core component must exist)  
+**Deliverables:** Event system, analytics hooks, comprehensive error handling, performance marks
+
+---
+
+## User Stories
+
+### Story 0.7.1: As a platform reliability engineer, I need analytics hooks to observe loader performance (Story 7).
+
+- **Acceptance Criteria:**
+  - Lifecycle events (`cat-loader-start`, `cat-loader-stop`, `cat-loader-error`) are emitted
+  - Event payloads include instance ID, timestamp, duration, theme, size
+  - Optional `onEvent` callback in configuration works
+  - Performance marks (`performance.mark/measure`) are integrated
+  - Documentation includes examples for analytics platforms
+
+### Story 0.7.2: As a developer, I need robust error handling so the loader fails gracefully.
+
+- **Acceptance Criteria:**
+  - Missing container selectors generate descriptive errors (or warnings with `silent: true`)
+  - Duplicate mounts are detected and prevented
+  - Asset load failures fall back to static icon/text
+  - Configuration validation provides helpful error messages
+  - All errors emit telemetry events for monitoring
+
+---
+
+## Tasks
+
+1. **Event System Implementation** (2h)
+   - Implement custom event emission (`cat-loader-start`, `cat-loader-stop`, `cat-loader-theme-changed`, `cat-loader-error`, `cat-loader-timeout`)
+   - Add event payload structure (instance ID, timestamp, duration, theme, size)
+   - Implement `loader.on(eventName, callback)` and `loader.off(eventName, callback)` helpers
+   - Add event delegation support
+   - Document event bubbling behavior
+
+2. **Instrumentation API** (1.5h)
+   - Implement `onEvent(eventName, payload)` configuration option
+   - Add convenience methods for event subscription
+   - Support multiple event listeners per event type
+   - Ensure proper cleanup on destroy
+
+3. **Performance Marks Integration** (1h)
+   - Integrate `performance.mark()` for loader start
+   - Integrate `performance.measure()` for dwell time tracking
+   - Document how to forward metrics to RUM platforms
+   - Add optional performance observer integration
+
+4. **Error Handling Implementation** (2h)
+   - Handle missing container selectors (throw error or warn with `silent: true`)
+   - Detect duplicate mounts (reuse existing instance or warn)
+   - Handle asset loading failures (SVG/CSS fallback)
+   - Validate configuration options (size, theme, tokens)
+   - Wrap lifecycle methods in try/catch
+   - Always attempt cleanup on failure
+
+5. **Analytics Documentation** (1h)
+   - Create examples for Google Analytics integration
+   - Create examples for Segment integration
+   - Document event payload structure
+   - Provide guidance on PII redaction
+   - Document correlation with backend request IDs
+
+6. **Testing** (1h)
+   - Unit tests for event emission
+   - Unit tests for error handling scenarios
+   - Integration tests for analytics callbacks
+   - Test performance marks in browser
+   - Test error recovery paths
+
+7. **Update Next Subplan** (0.5h)
+   - Document any event system gaps discovered
+   - Note any performance monitoring needs for Subplan 0.9
+   - Record any error handling edge cases
+
+---
+
+## Refactoring Focus
+
+- **Centralize Event Logic:** Extract event emission into reusable utility
+- **Error Handling Consistency:** Ensure all error paths follow same pattern
+- **Performance Optimization:** Minimize overhead of event system
+- **Code Organization:** Separate telemetry code from core component logic
+
+---
+
+## Acceptance Criteria
+
+- ✅ All lifecycle events are emitted with correct payloads
+- ✅ `onEvent` callback receives events correctly
+- ✅ `loader.on/off` helpers work for event subscription
+- ✅ Performance marks are created and measured correctly
+- ✅ Missing container errors are handled gracefully
+- ✅ Duplicate mounts are detected and prevented
+- ✅ Asset failures fall back to static content
+- ✅ Configuration validation provides helpful errors
+- ✅ All errors emit telemetry events
+- ✅ Documentation includes analytics integration examples
+
+---
+
+## Gherkin Scenarios
+
+### Scenario 0.7.1: Lifecycle events are emitted correctly
+
+```
+Given a CatLoader instance is created
+When start() is called
+Then cat-loader-start event must be emitted
+And the event detail must include instance ID, timestamp, theme, and size
+When stop() is called
+Then cat-loader-stop event must be emitted
+And the event detail must include duration calculated from start time
+```
+
+### Scenario 0.7.2: Error events are emitted on failure
+
+```
+Given a CatLoader is instantiated with an invalid container selector
+When the factory function executes
+Then cat-loader-error event must be emitted
+And the event detail must include error type and message
+And the error must be logged to console (unless silent: true)
+```
+
+### Scenario 0.7.3: Analytics callback receives events
+
+```
+Given a CatLoader is configured with onEvent callback
+When any lifecycle event occurs
+Then the onEvent callback must be invoked
+And the callback must receive event name and payload
+And the callback must not throw errors that break the loader
+```
+
+### Scenario 0.7.4: Performance marks track dwell time
+
+```
+Given a CatLoader instance is started
+When performance.measure is called for the loader
+Then the measure must include the duration from start to current time
+And the measure must be accessible via Performance API
+```
+
+### Scenario 0.7.5: Duplicate mounts are prevented
+
+```
+Given a CatLoader instance already exists on a container
+When another CatLoader is created for the same container
+Then the system must detect the duplicate
+And either reuse the existing instance or warn the developer
+And no duplicate DOM nodes must be created
+```
+
+### Scenario 0.7.6: Asset failures degrade gracefully
+
+```
+Given the loader SVG asset fails to load
+When the loader attempts to render
+Then a fallback static icon or text must be displayed
+And cat-loader-error event must be emitted
+And the loader must continue to function (albeit without animation)
+```
+
+---
+
+## Quality Testing Actions
+
+1. **Event System Testing:**
+   - Test all event types are emitted correctly
+   - Verify event payloads contain all required fields
+   - Test event subscription/unsubscription
+   - Test multiple listeners per event
+   - Verify events bubble correctly (if applicable)
+
+2. **Analytics Integration Testing:**
+   - Test `onEvent` callback with sample analytics code
+   - Verify events are forwarded to external platforms (mock)
+   - Test performance marks integration
+   - Verify PII redaction works (if implemented)
+
+3. **Error Handling Testing:**
+   - Test missing container selector (with and without `silent: true`)
+   - Test duplicate mount detection
+   - Test asset loading failures (simulate network errors)
+   - Test invalid configuration options
+   - Verify error events are emitted for all failures
+
+4. **Performance Testing:**
+   - Measure event system overhead
+   - Verify performance marks don't impact loader performance
+   - Test with high event frequency
+   - Verify no memory leaks from event listeners
+
+5. **Integration Testing:**
+   - Test event system with multiple instances
+   - Test error recovery paths
+   - Verify cleanup removes all event listeners
+   - Test analytics integration in real scenarios
+
+6. **Documentation Review:**
+   - Verify analytics examples work as documented
+   - Check that event payload structure is clear
+   - Ensure error handling is well-documented
+   - Validate performance marks usage is explained
+
+---
+
+## Update Next Subplan (0.9) Tasks
+
+After completing this subplan, update `subplan-0.9.md` with:
+
+1. **Event System Gaps:**
+   - Document any missing event types needed
+   - Note any event payload structure improvements
+   - Record any performance concerns with event system
+
+2. **Analytics Feedback:**
+   - Document any integration challenges discovered
+   - Note any missing analytics features
+   - Record any platform-specific issues
+
+3. **Error Handling Edge Cases:**
+   - Document any unhandled error scenarios
+   - Note any error message improvements needed
+   - Record any recovery path issues
+
+4. **Performance Monitoring:**
+   - Document any performance marks issues
+   - Note any RUM integration challenges
+   - Record any overhead concerns
+
+---
+
+## Success Metrics
+
+- All events are emitted correctly with proper payloads
+- Analytics integration works with common platforms
+- Error handling is comprehensive and graceful
+- Performance marks track loader usage correctly
+- Documentation is complete with working examples
+- All tests pass

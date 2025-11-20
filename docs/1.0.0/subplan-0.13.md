@@ -1,0 +1,226 @@
+# Subplan 0.13 – Comprehensive Testing & Quality Assurance
+
+**Estimated Duration:** 8 hours  
+**Dependencies:** Subplan 0.5 (core), Subplan 0.9 (wrappers), Subplan 0.11 (fallbacks)  
+**Deliverables:** Full test suite, coverage reports, accessibility audits, performance benchmarks
+
+---
+
+## User Stories
+
+### Story 0.13.1: As a QA engineer, I need comprehensive test coverage so regressions are caught early.
+
+- **Acceptance Criteria:**
+  - Unit tests cover all core functionality (90%+ statements, 85%+ branches)
+  - Integration tests cover all API combinations
+  - Framework wrapper tests cover all props/events
+  - Snapshot tests catch unintended markup changes
+  - All tests run in CI automatically
+
+### Story 0.13.2: As an accessibility specialist, I need automated a11y audits so WCAG compliance is maintained.
+
+- **Acceptance Criteria:**
+  - axe-core audits run automatically in CI
+  - All WCAG 2.1 Level AA criteria are tested
+  - Screen reader testing is documented
+  - Keyboard navigation is tested
+  - Accessibility issues block releases
+
+### Story 0.13.3: As a performance engineer, I need performance benchmarks so the loader stays fast.
+
+- **Acceptance Criteria:**
+  - Animation performance is measured (60fps target)
+  - Bundle size is tracked (<15KB gzipped)
+  - Memory usage is monitored (no leaks)
+  - Lighthouse scores are maintained (accessibility 90+, performance 85+)
+
+---
+
+## Tasks
+
+1. **Expand Unit Test Suite** (2h)
+   - Add tests for all core methods (`start()`, `stop()`, `destroy()`, `setLabel()`, `setTheme()`)
+   - Test all configuration options
+   - Test error handling paths
+   - Test theme detection and switching
+   - Test reduced motion handling
+   - Achieve 90%+ statement coverage, 85%+ branch coverage
+
+2. **Integration Test Suite** (1.5h)
+   - Test multiple instances on same page
+   - Test factory + web component together
+   - Test dynamic attribute/property updates
+   - Test memory cleanup (no leaks)
+   - Test event system integration
+
+3. **Framework Wrapper Tests** (1.5h)
+   - React wrapper tests (React Testing Library)
+   - Vue wrapper tests (Vue Test Utils)
+   - Angular wrapper tests (Angular TestBed)
+   - Test cleanup on unmount for all wrappers
+   - Test props/events in each framework
+
+4. **Accessibility Testing** (1.5h)
+   - Integrate axe-core into test suite
+   - Run automated a11y audits on all variants
+   - Test keyboard navigation
+   - Document screen reader testing process
+   - Create accessibility test report
+
+5. **Performance Testing** (1h)
+   - Measure animation frame rates
+   - Track bundle size (bundlesize/size-limit)
+   - Monitor memory usage (no leaks)
+   - Run Lighthouse CI
+   - Create performance benchmarks
+
+6. **Snapshot Testing** (0.5h)
+   - Create snapshots for all size/theme combinations
+   - Test generated HTML/SVG markup
+   - Catch unintended markup changes
+   - Update snapshot process documented
+
+7. **Update Next Subplan** (0.5h)
+   - Document any test gaps discovered
+   - Note any performance concerns
+   - Record any accessibility improvements needed
+
+---
+
+## Refactoring Focus
+
+- **Test Organization:** Group tests by feature/component
+- **Test Utilities:** Extract common test helpers
+- **Mock Management:** Centralize mocks and fixtures
+- **Coverage Optimization:** Remove redundant tests, add missing coverage
+
+---
+
+## Acceptance Criteria
+
+- ✅ Unit test coverage meets targets (90%+ statements, 85%+ branches)
+- ✅ Integration tests cover all API combinations
+- ✅ Framework wrapper tests pass
+- ✅ Accessibility audits pass (axe-core)
+- ✅ Performance benchmarks meet targets
+- ✅ Snapshot tests catch markup changes
+- ✅ All tests run in CI automatically
+
+---
+
+## Gherkin Scenarios
+
+### Scenario 0.13.1: Unit tests cover all core functionality
+
+```
+Given the unit test suite is executed
+When coverage reports are generated
+Then statement coverage must be >= 90%
+And branch coverage must be >= 85%
+And all core methods must have test coverage
+```
+
+### Scenario 0.13.2: Accessibility audits pass
+
+```
+Given the loader is rendered in all variants
+When axe-core audit is executed
+Then zero accessibility violations must be found
+And WCAG 2.1 Level AA criteria must be met
+And keyboard navigation must work correctly
+```
+
+### Scenario 0.13.3: Performance benchmarks are met
+
+```
+Given the loader is running
+When performance is measured
+Then animation frame rate must be >= 60fps
+And bundle size must be < 15KB gzipped
+And memory usage must not increase over time (no leaks)
+```
+
+### Scenario 0.13.4: Integration tests verify multiple instances
+
+```
+Given multiple CatLoader instances are created on the same page
+When integration tests run
+Then all instances must work independently
+And no conflicts must occur
+And cleanup must work correctly for all instances
+```
+
+---
+
+## Quality Testing Actions
+
+1. **Coverage Analysis:**
+   - Run coverage reports and identify gaps
+   - Add tests for uncovered code paths
+   - Verify coverage thresholds are met
+   - Document any intentionally uncovered code
+
+2. **Accessibility Auditing:**
+   - Run axe-core on all loader variants
+   - Test with screen readers (NVDA, JAWS, VoiceOver)
+   - Test keyboard navigation
+   - Verify ARIA attributes are correct
+   - Document any known limitations
+
+3. **Performance Benchmarking:**
+   - Measure animation frame rates in browser
+   - Track bundle size with bundlesize/size-limit
+   - Monitor memory usage over time
+   - Run Lighthouse CI
+   - Document performance targets and actuals
+
+4. **Integration Testing:**
+   - Test all API combinations
+   - Test multiple instances
+   - Test framework wrappers together
+   - Verify event system integration
+   - Test error recovery paths
+
+5. **Snapshot Testing:**
+   - Create snapshots for all variants
+   - Verify snapshots catch changes
+   - Update snapshots when intentional changes occur
+   - Document snapshot update process
+
+6. **CI Integration:**
+   - Verify all tests run in CI
+   - Test failure scenarios in CI
+   - Verify coverage reports are generated
+   - Check that CI blocks on test failures
+
+---
+
+## Update Next Subplan (0.15) Tasks
+
+After completing this subplan, update `subplan-0.15.md` with:
+
+1. **Test Gaps:**
+   - Document any missing test scenarios
+   - Note any hard-to-test code paths
+   - Record any test infrastructure improvements needed
+
+2. **Performance Findings:**
+   - Document any performance issues discovered
+   - Note any optimization opportunities
+   - Record any bundle size concerns
+
+3. **Accessibility Issues:**
+   - Document any accessibility violations found
+   - Note any improvements needed
+   - Record any browser-specific a11y issues
+
+---
+
+## Success Metrics
+
+- Test coverage meets all targets
+- All tests pass consistently
+- Accessibility audits pass
+- Performance benchmarks are met
+- CI integration works correctly
+- Test documentation is complete

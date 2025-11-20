@@ -1,0 +1,234 @@
+# Subplan 0.15 – CI/CD Pipeline & Visual Regression Testing
+
+**Estimated Duration:** 8 hours  
+**Dependencies:** Subplan 0.1 (CI setup), Subplan 0.13 (testing), Subplan 0.5 (core component)  
+**Deliverables:** Complete CI/CD pipeline, Playwright visual regression tests, automated quality gates
+
+---
+
+## User Stories
+
+### Story 0.15.1: As a QA engineer, I need Playwright visual regression tests to catch animation/theming regressions (Story 9).
+
+- **Acceptance Criteria:**
+  - Playwright screenshot tests cover all key loader states (themes, sizes, reduced motion)
+  - Visual diffs are detected automatically in CI
+  - Baseline update process is documented
+  - PRs surface diff artifacts for review
+
+### Story 0.15.2: As a DevOps engineer, I need a complete CI/CD pipeline with quality gates.
+
+- **Acceptance Criteria:**
+  - CI runs lint, test, visual regression, build, bundle size, static analysis
+  - All quality gates must pass before merge
+  - Automated npm publish on version tags
+  - Matrix testing across Node.js versions and browsers
+
+### Story 0.15.3: As a developer, I need static analysis to catch code quality issues.
+
+- **Acceptance Criteria:**
+  - jscpd detects duplicate code (>5% threshold)
+  - depcheck identifies unused dependencies
+  - ESLint complexity rules enforce code quality
+  - plato/escomplex reports track maintainability
+  - All static analysis runs in CI
+
+---
+
+## Tasks
+
+1. **Playwright Visual Regression Setup** (2.5h)
+   - Install and configure Playwright
+   - Create screenshot tests for all key states:
+     - Light/dark themes
+     - Different sizes (80px, 120px, 160px)
+     - Reduced motion mode
+     - Shadow DOM mode
+   - Set up baseline images
+   - Configure diff threshold
+   - Document baseline update process
+
+2. **CI/CD Pipeline Enhancement** (2h)
+   - Expand GitHub Actions workflow:
+     - Lint job
+     - Type check job
+     - Test job with coverage
+     - Visual regression job (Playwright)
+     - Build job
+     - Bundle size job
+     - Static analysis job
+   - Configure job dependencies
+   - Add matrix testing (Node.js 18.x, 20.x)
+   - Configure artifact uploads
+
+3. **Static Analysis Integration** (1.5h)
+   - Configure jscpd for duplicate detection
+   - Configure depcheck for unused dependencies
+   - Enable ESLint complexity rules
+   - Set up plato/escomplex reports
+   - Configure CI to fail on threshold violations
+   - Document static analysis process
+
+4. **Bundle Size Enforcement** (1h)
+   - Configure bundlesize or size-limit
+   - Set bundle size limits (<15KB gzipped)
+   - Configure CI to fail on size violations
+   - Document bundle size tracking
+
+5. **Automated Publishing** (0.5h)
+   - Configure semantic-release or manual publish
+   - Set up npm publish on version tags
+   - Configure version bumping
+   - Test publish process (dry-run)
+
+6. **Documentation** (0.5h)
+   - Document CI/CD process
+   - Document visual regression workflow
+   - Document static analysis thresholds
+   - Create troubleshooting guide
+
+7. **Update Next Subplan** (0.5h)
+   - Document any CI/CD issues discovered
+   - Note any visual regression improvements needed
+   - Record any static analysis threshold adjustments
+
+---
+
+## Refactoring Focus
+
+- **CI Workflow Optimization:** Minimize CI run time (parallel jobs, caching)
+- **Test Organization:** Group visual regression tests logically
+- **Static Analysis Configuration:** Fine-tune thresholds based on findings
+- **Documentation Clarity:** Ensure CI/CD process is well-documented
+
+---
+
+## Acceptance Criteria
+
+- ✅ Playwright visual regression tests cover all key states
+- ✅ Visual diffs are detected and block merges
+- ✅ CI pipeline runs all quality gates
+- ✅ Static analysis enforces code quality thresholds
+- ✅ Bundle size is tracked and enforced
+- ✅ Automated publishing works correctly
+- ✅ Documentation is complete
+
+---
+
+## Gherkin Scenarios
+
+### Scenario 0.15.1: Visual regression catches changes
+
+```
+Given visual baselines exist for all loader variants
+When a pull request changes the halo color token
+Then Playwright must detect screenshot differences
+And the CI status must fail
+And diff artifacts must be available for review
+And the PR must be blocked until baselines are updated or changes are approved
+```
+
+### Scenario 0.15.2: CI quality gates pass
+
+```
+Given a pull request is opened
+When the CI pipeline runs
+Then all jobs (lint, test, visual regression, build, bundle size, static analysis) must pass
+And the PR must be mergeable only if all gates pass
+And artifacts (coverage, screenshots, reports) must be available
+```
+
+### Scenario 0.15.3: Static analysis enforces thresholds
+
+```
+Given code is committed with >5% duplication
+When CI runs jscpd
+Then the build must fail
+And the developer must see which files have duplication
+And the PR must be blocked until duplication is reduced
+```
+
+### Scenario 0.15.4: Bundle size is enforced
+
+```
+Given a pull request increases bundle size beyond 15KB gzipped
+When CI runs bundle size check
+Then the build must fail
+And the developer must see the size increase
+And the PR must be blocked until bundle size is reduced
+```
+
+---
+
+## Quality Testing Actions
+
+1. **Visual Regression Testing:**
+   - Run Playwright tests locally
+   - Verify screenshots are captured correctly
+   - Test diff detection with intentional changes
+   - Verify baseline update process works
+   - Test in CI environment
+
+2. **CI Pipeline Testing:**
+   - Test all CI jobs individually
+   - Verify job dependencies work correctly
+   - Test failure scenarios (introduce errors)
+   - Verify artifacts are uploaded
+   - Test matrix testing across Node versions
+
+3. **Static Analysis Testing:**
+   - Test jscpd with duplicate code
+   - Test depcheck with unused dependencies
+   - Test ESLint complexity rules
+   - Verify plato/escomplex reports generate
+   - Test threshold enforcement
+
+4. **Bundle Size Testing:**
+   - Test bundlesize/size-limit configuration
+   - Verify size limits are enforced
+   - Test with intentional size increases
+   - Verify size tracking works
+
+5. **Publishing Testing:**
+   - Test semantic-release or manual publish
+   - Verify version tagging works
+   - Test npm publish (dry-run first)
+   - Verify published packages are correct
+
+6. **Documentation Review:**
+   - Verify CI/CD process is documented
+   - Check that visual regression workflow is clear
+   - Ensure static analysis thresholds are explained
+   - Validate troubleshooting guide is helpful
+
+---
+
+## Update Next Subplan (0.17) Tasks
+
+After completing this subplan, update `subplan-0.17.md` with:
+
+1. **CI/CD Issues:**
+   - Document any CI pipeline problems
+   - Note any performance concerns (CI run time)
+   - Record any flaky test issues
+
+2. **Visual Regression Feedback:**
+   - Document any false positives
+   - Note any missing test scenarios
+   - Record any baseline management issues
+
+3. **Static Analysis Findings:**
+   - Document any threshold adjustments made
+   - Note any code quality issues discovered
+   - Record any tooling improvements needed
+
+---
+
+## Success Metrics
+
+- Visual regression tests catch all visual changes
+- CI pipeline runs successfully on all PRs
+- Static analysis enforces code quality
+- Bundle size is tracked and controlled
+- Automated publishing works correctly
+- Documentation is complete and accurate

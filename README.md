@@ -1,0 +1,68 @@
+# Cat Loader
+
+A lightweight, accessible loading indicator component.
+
+## Installation
+
+```bash
+npm install cat-loader
+```
+
+## Development Setup
+
+### Prerequisites
+
+- Node.js >= 18.0.0
+- npm
+
+### Setup
+
+1. Clone the repository:
+
+```bash
+git clone <repository-url>
+cd cat-loader
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Run linting:
+
+```bash
+npm run lint
+```
+
+4. Run tests:
+
+```bash
+npm run test
+```
+
+## Available Scripts
+
+- `npm run lint` - Run ESLint to check for code issues
+- `npm run lint:fix` - Run ESLint and automatically fix issues
+- `npm run format` - Format code with Prettier
+- `npm run format:check` - Check if code is formatted correctly
+- `npm run test` - Run tests once
+- `npm run test:watch` - Run tests in watch mode
+- `npm run test:coverage` - Run tests with coverage report
+
+## CI/CD
+
+The project uses GitHub Actions for continuous integration. The CI pipeline runs on every pull request and push to main/master branches:
+
+- **Lint job**: Runs ESLint and Prettier checks
+- **Test job**: Runs the test suite and generates coverage reports
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on contributing to this project.
+
+## License
+
+MIT
