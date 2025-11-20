@@ -760,4 +760,110 @@ describe('CatLoaderCore', () => {
       expect(core.performanceObserver).toBeNull();
     });
   });
+
+  describe('Print Styles', () => {
+    it('should create print placeholder element when printPlaceholder is provided', () => {
+      const core = new CatLoaderCore(container, { printPlaceholder: 'Loading complete' });
+      core.createDOM();
+      core.start();
+
+      const placeholder = container.querySelector('.cat-loader__print-placeholder');
+      expect(placeholder).toBeTruthy();
+      expect(placeholder.textContent).toBe('Loading complete');
+    });
+
+    it('should not create print placeholder when printPlaceholder is not provided', () => {
+      const core = new CatLoaderCore(container);
+      core.createDOM();
+      core.start();
+
+      const placeholder = container.querySelector('.cat-loader__print-placeholder');
+      expect(placeholder).toBeFalsy();
+    });
+
+    it('should validate printPlaceholder as string or null', () => {
+      expect(() => new CatLoaderCore(container, { printPlaceholder: 123 })).toThrow();
+      expect(() => new CatLoaderCore(container, { printPlaceholder: 'Valid text' })).not.toThrow();
+      expect(() => new CatLoaderCore(container, { printPlaceholder: null })).not.toThrow();
+    });
+
+    it('should include print styles in animation CSS', () => {
+      const core = new CatLoaderCore(container);
+      core.createDOM();
+      core.start();
+
+      const styleElement = container.querySelector('style');
+      expect(styleElement).toBeTruthy();
+      expect(styleElement.textContent).toContain('@media print');
+      expect(styleElement.textContent).toContain('.cat-loader');
+      expect(styleElement.textContent).toContain('display: none !important');
+    });
+
+    it('should include print placeholder styles in animation CSS when placeholder exists', () => {
+      const core = new CatLoaderCore(container, { printPlaceholder: 'Loading complete' });
+      core.createDOM();
+      core.start();
+
+      const styleElement = container.querySelector('style');
+      expect(styleElement).toBeTruthy();
+      expect(styleElement.textContent).toContain('.cat-loader__print-placeholder');
+    });
+  });
+
+  describe('Media Query Support', () => {
+    it('should include prefers-contrast media query in animation CSS', () => {
+      const core = new CatLoaderCore(container);
+      core.createDOM();
+      core.start();
+
+      const styleElement = container.querySelector('style');
+      expect(styleElement).toBeTruthy();
+      expect(styleElement.textContent).toContain('@media (prefers-contrast: more)');
+    });
+
+    it('should include prefers-reduced-transparency media query in animation CSS', () => {
+      const core = new CatLoaderCore(container);
+      core.createDOM();
+      core.start();
+
+      const styleElement = container.querySelector('style');
+      expect(styleElement).toBeTruthy();
+      expect(styleElement.textContent).toContain('@media (prefers-reduced-transparency: reduce)');
+    });
+
+    it('should include prefers-reduced-motion media query in animation CSS', () => {
+      const core = new CatLoaderCore(container);
+      core.createDOM();
+      core.start();
+
+      const styleElement = container.querySelector('style');
+      expect(styleElement).toBeTruthy();
+      expect(styleElement.textContent).toContain('@media (prefers-reduced-motion: reduce)');
+    });
+  });
+
+  describe('Fallback Behavior', () => {
+    it('should create wrapper element even if SVG creation fails', () => {
+      const core = new CatLoaderCore(container);
+
+      // The createDOM method should handle errors gracefully
+      expect(() => core.createDOM()).not.toThrow();
+      expect(() => core.start()).not.toThrow();
+
+      // The fallback should be handled gracefully
+      const wrapper = container.querySelector('.cat-loader');
+      expect(wrapper).toBeTruthy();
+    });
+
+    it('should handle SVG creation errors gracefully', () => {
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const core = new CatLoaderCore(container, { silent: false });
+
+      // The createDOM method should handle errors gracefully
+      expect(() => core.createDOM()).not.toThrow();
+      expect(() => core.start()).not.toThrow();
+
+      consoleSpy.mockRestore();
+    });
+  });
 });

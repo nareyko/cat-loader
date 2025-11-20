@@ -6,7 +6,8 @@
  * @module web-component
  */
 
-import './tokens.css';
+// Note: tokens.css should be loaded via <link> tag in HTML, not imported here
+// This allows the demo to work without a build step
 import { CatLoaderCore } from './cat-loader-core.js';
 
 /**

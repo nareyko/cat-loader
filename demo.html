@@ -692,6 +692,29 @@
         console.log('Loader result:', loader); // Should be null
       };
 
+      // Print demo
+      let printDemoLoader = null;
+      window.startPrintDemo = function () {
+        if (printDemoLoader) {
+          printDemoLoader.destroy();
+        }
+        printDemoLoader = CatLoader('#print-demo-container', {
+          size: 120,
+          theme: 'auto',
+          label: 'Loading data',
+          printPlaceholder: 'Loading complete...',
+        });
+        printDemoLoader.start();
+        document.getElementById('stop-print-btn').disabled = false;
+      };
+
+      window.stopPrintDemo = function () {
+        if (printDemoLoader) {
+          printDemoLoader.stop();
+          document.getElementById('stop-print-btn').disabled = true;
+        }
+      };
+
       // Initial display
       displayTokens();
     </script>
@@ -760,6 +783,63 @@
         import { redactPII, createRedactedEventHandler } from 'cat-loader/angular'; const redacted = redactPII(payload,
         { hashInstanceId: true, fieldsToRedact: ['userId', 'sessionId'], });
       </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>20. Print Styles & Placeholder Text</h2>
+      <p>Loaders are automatically hidden when printing. Use Ctrl+P (or Cmd+P on Mac) to see print preview.</p>
+      <p>Optional placeholder text can be shown in print mode:</p>
+      <div class="button-group">
+        <button onclick="startPrintDemo()">Start Loader with Print Placeholder</button>
+        <button onclick="stopPrintDemo()" id="stop-print-btn" disabled>Stop Loader</button>
+        <button onclick="window.print()">Open Print Preview</button>
+      </div>
+      <div class="loader-container" id="print-demo-container"></div>
+      <div class="code-block" id="print-code">
+        const loader = CatLoader('#print-demo-container', { size: 120, printPlaceholder: 'Loading complete...', label:
+        'Loading data' }); loader.start();
+      </div>
+      <p>
+        <strong>Note:</strong> In print preview, the animated loader will be hidden and the placeholder text will be
+        shown.
+      </p>
+    </div>
+
+    <div class="demo-section">
+      <h2>21. Static Fallback Asset</h2>
+      <p>For no-JavaScript contexts (e.g., CSP-restricted emails), use the static fallback SVG:</p>
+      <div class="loader-container" style="background: white">
+        <img src="./assets/fallback.svg" alt="Loading..." width="120" height="120" />
+      </div>
+      <div class="code-block">
+        &lt;!-- Static fallback (no JavaScript required) --&gt; &lt;img src="./assets/fallback.svg" alt="Loading..."
+        width="120" height="120" /&gt;
+      </div>
+      <p><strong>Usage:</strong> The fallback SVG works in environments where JavaScript is disabled or blocked.</p>
+    </div>
+
+    <div class="demo-section">
+      <h2>22. Media Query Support</h2>
+      <p>The loader automatically respects user accessibility preferences. Use browser DevTools to test:</p>
+      <ul>
+        <li><strong>prefers-contrast: more</strong> - Increases contrast ratios and adds stroke outlines</li>
+        <li><strong>prefers-reduced-transparency: reduce</strong> - Reduces halo blur and transparency effects</li>
+        <li><strong>prefers-reduced-motion: reduce</strong> - Slows down or disables animations</li>
+      </ul>
+      <div class="loader-container" id="media-query-demo">
+        <cat-loader size="120" label="Media query demo" aria-label="Media query demo"></cat-loader>
+      </div>
+      <div class="code-block">
+        &lt;cat-loader size="120" label="Media query demo"&gt;&lt;/cat-loader&gt; &lt;!-- Media queries are
+        automatically applied based on user preferences --&gt;
+      </div>
+      <p><strong>How to test:</strong></p>
+      <ol>
+        <li>Open browser DevTools (F12)</li>
+        <li>Open Rendering tab (or Emulation tab in some browsers)</li>
+        <li>Enable "prefers-contrast: more" or "prefers-reduced-transparency: reduce"</li>
+        <li>Observe the visual changes in the loader above</li>
+      </ol>
     </div>
   </body>
 </html>

@@ -255,6 +255,91 @@ import { redactPII } from 'cat-loader/vue';
 import { redactPII } from 'cat-loader/angular';
 ```
 
+## Print Styles & Static Fallbacks
+
+### Print Styles
+
+The loader automatically hides when printing pages. You can optionally show placeholder text in print mode:
+
+```javascript
+const loader = CatLoader('#container', {
+  size: 120,
+  printPlaceholder: 'Loading complete', // Optional text shown in print mode
+});
+```
+
+**React:**
+
+```jsx
+<CatLoader size={120} printPlaceholder="Loading complete" />
+```
+
+**Vue:**
+
+```vue
+<CatLoader :size="120" print-placeholder="Loading complete" />
+```
+
+**Angular:**
+
+```typescript
+<cat-loader [size]="120" printPlaceholder="Loading complete"></cat-loader>
+```
+
+**Toggling Loader Before Printing:**
+
+If you need to stop the loader before printing, you can listen to the `beforeprint` event:
+
+```javascript
+const loader = CatLoader('#container', { size: 120 });
+
+window.addEventListener('beforeprint', () => {
+  loader.stop();
+});
+
+window.addEventListener('afterprint', () => {
+  loader.start();
+});
+```
+
+**React:**
+
+```jsx
+useEffect(() => {
+  const handleBeforePrint = () => loaderRef.current?.stop();
+  const handleAfterPrint = () => loaderRef.current?.start();
+
+  window.addEventListener('beforeprint', handleBeforePrint);
+  window.addEventListener('afterprint', handleAfterPrint);
+
+  return () => {
+    window.removeEventListener('beforeprint', handleBeforePrint);
+    window.removeEventListener('afterprint', handleAfterPrint);
+  };
+}, []);
+```
+
+### Static Fallback Assets
+
+For no-JavaScript contexts (e.g., CSP-restricted emails), use the static fallback SVG:
+
+```html
+<!-- Static fallback (no JavaScript required) -->
+<img src="./assets/fallback.svg" alt="Loading..." width="120" height="120" />
+```
+
+The fallback SVG is located at `assets/fallback.svg` and can be used in environments where JavaScript is disabled or blocked.
+
+### Media Query Support
+
+The loader respects user accessibility preferences:
+
+- **`prefers-contrast: more`** - Increases contrast ratios and adds stroke outlines for better visibility
+- **`prefers-reduced-transparency: reduce`** - Reduces halo blur and transparency effects
+- **`prefers-reduced-motion: reduce`** - Slows down or disables animations
+
+These preferences are automatically detected and applied. No configuration needed.
+
 ## Documentation
 
 - [API Reference](docs/API.md)

@@ -21,6 +21,7 @@ const DEFAULT_CONFIG = {
   silent: false,
   timeout: null, // Timeout in milliseconds (null = no timeout)
   enablePerformanceObserver: false, // Enable Performance Observer integration
+  printPlaceholder: null, // Optional text to show in print mode (null = no placeholder)
 };
 
 /**
@@ -73,6 +74,14 @@ function validateConfig(config) {
 
   if (config.enablePerformanceObserver !== undefined && typeof config.enablePerformanceObserver !== 'boolean') {
     errors.push('enablePerformanceObserver must be a boolean');
+  }
+
+  if (
+    config.printPlaceholder !== undefined &&
+    config.printPlaceholder !== null &&
+    typeof config.printPlaceholder !== 'string'
+  ) {
+    errors.push('printPlaceholder must be a string or null');
   }
 
   return {
@@ -212,9 +221,20 @@ function createAnimationCSS(animationSpeed) {
       }
     }
     
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
     @media print {
       .cat-loader {
         display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
       }
     }
     
@@ -333,6 +353,14 @@ export class CatLoaderCore {
       label.className = 'cat-loader__label';
       label.textContent = this.config.label;
       this.wrapper.appendChild(label);
+    }
+
+    // Create print placeholder if provided
+    if (this.config.printPlaceholder) {
+      const printPlaceholder = document.createElement('div');
+      printPlaceholder.className = 'cat-loader__print-placeholder';
+      printPlaceholder.textContent = this.config.printPlaceholder;
+      this.wrapper.appendChild(printPlaceholder);
     }
 
     // Create style element for animations

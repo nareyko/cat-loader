@@ -66,13 +66,17 @@
 }
 
 /* Print Styles */
+.cat-loader__print-placeholder {
+  display: none;
+}
+
 @media print {
   .cat-loader {
     display: none !important;
   }
 
   .cat-loader__print-placeholder {
-    display: block;
+    display: block !important;
     color: #000;
     font-size: 12px;
     text-align: center;
