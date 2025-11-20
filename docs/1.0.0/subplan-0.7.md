@@ -71,7 +71,13 @@
    - Test performance marks in browser
    - Test error recovery paths
 
-7. **Update Next Subplan** (0.5h)
+7. **Update Demo Page** (0.5h)
+   - Add demo examples for event system (event listeners, onEvent callback)
+   - Add demo examples for error handling scenarios
+   - Add demo examples for performance marks integration
+   - Add demo examples for analytics integration patterns
+
+8. **Update Next Subplan** (0.5h)
    - Document any event system gaps discovered
    - Note any performance monitoring needs for Subplan 0.9
    - Record any error handling edge cases

@@ -65,23 +65,31 @@
    - Expand Storybook stories (if using Storybook)
    - Add interactive controls for all props
    - Add accessibility audit addon
-   - Create demo page showcasing all features
    - Add theme switcher to demo
 
-5. **Release Documentation** (1h)
+5. **Update Demo Page** (0.5h)
+   - Review and finalize all demo examples
+   - Ensure demo page showcases all features comprehensively
+   - Add demo examples for all documented APIs
+   - Add demo examples for framework wrappers
+   - Add demo examples for all advanced features
+   - Verify all demo examples work correctly
+   - Add navigation/index for easy access to all demos
+
+6. **Release Documentation** (1h)
    - Create/update CHANGELOG.md
    - Prepare v1.0.0 release notes
    - Document breaking changes (if any)
    - Create migration guide (if needed)
    - Document versioning strategy
 
-6. **Documentation Review** (0.5h)
+7. **Documentation Review** (0.5h)
    - Review all documentation for accuracy
    - Check that all examples work
    - Verify links are correct
    - Ensure consistency across docs
 
-7. **Update Next Subplan** (0.5h)
+8. **Update Next Subplan** (0.5h)
    - Document any documentation gaps
    - Note any missing examples
    - Record any user feedback needed

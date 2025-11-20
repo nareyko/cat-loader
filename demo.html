@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cat Loader - Complete Demo</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        background: #f5f5f5;
+      }
+      h1 {
+        color: #333;
+      }
+      .demo-section {
+        background: white;
+        padding: 2rem;
+        margin: 2rem 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .demo-section h2 {
+        margin-top: 0;
+        color: #555;
+      }
+      .loader-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+        margin: 1rem 0;
+      }
+      .loader-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+      .loader-grid .loader-container {
+        min-height: 150px;
+      }
+      button {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 0.25rem;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+      button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+      .code-block {
+        background: #f8f8f8;
+        padding: 1rem;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        margin: 1rem 0;
+        white-space: pre-wrap;
+      }
+      .token-display {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+      .token-item {
+        padding: 0.5rem;
+        background: #f8f8f8;
+        border-radius: 4px;
+      }
+      .token-name {
+        font-weight: bold;
+        color: #666;
+        font-size: 0.85rem;
+      }
+      .token-value {
+        color: #333;
+        margin-top: 0.25rem;
+      }
+      .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+    </style>
+    <!-- Import tokens CSS -->
+    <link rel="stylesheet" href="./src/tokens.css" />
+  </head>
+  <body>
+    <h1>🐱 Cat Loader - Complete Demo</h1>
+
+    <div class="demo-section">
+      <h2>1. Web Component - Basic Usage</h2>
+      <div class="loader-container">
+        <cat-loader aria-label="Loading content"></cat-loader>
+      </div>
+      <div class="code-block">&lt;cat-loader aria-label="Loading content"&gt;&lt;/cat-loader&gt;</div>
+    </div>
+
+    <div class="demo-section">
+      <h2>2. Web Component - Different Sizes</h2>
+      <div class="loader-grid">
+        <div class="loader-container">
+          <cat-loader size="80" aria-label="Small loader"></cat-loader>
+        </div>
+        <div class="loader-container">
+          <cat-loader size="120" aria-label="Medium loader"></cat-loader>
+        </div>
+        <div class="loader-container">
+          <cat-loader size="160" aria-label="Large loader"></cat-loader>
+        </div>
+      </div>
+      <div class="code-block">&lt;cat-loader size="80"&gt;&lt;/cat-loader&gt;
+&lt;cat-loader size="120"&gt;&lt;/cat-loader&gt;
+&lt;cat-loader size="160"&gt;&lt;/cat-loader&gt;</div>
+    </div>
+
+    <div class="demo-section">
+      <h2>3. Web Component - With Labels</h2>
+      <div class="loader-container">
+        <cat-loader label="Loading data..." aria-label="Loading data"></cat-loader>
+      </div>
+      <div class="code-block">&lt;cat-loader label="Loading data..." aria-label="Loading data"&gt;&lt;/cat-loader&gt;</div>
+    </div>
+
+    <div class="demo-section">
+      <h2>4. Web Component - Themes</h2>
+      <div class="loader-grid">
+        <div class="loader-container">
+          <cat-loader theme="auto" label="Auto theme" aria-label="Auto theme"></cat-loader>
+        </div>
+        <div class="loader-container">
+          <cat-loader theme="light" label="Light theme" aria-label="Light theme"></cat-loader>
+        </div>
+        <div class="loader-container">
+          <cat-loader theme="dark" label="Dark theme" aria-label="Dark theme"></cat-loader>
+        </div>
+      </div>
+      <div class="code-block">&lt;cat-loader theme="auto"&gt;&lt;/cat-loader&gt;
+&lt;cat-loader theme="light"&gt;&lt;/cat-loader&gt;
+&lt;cat-loader theme="dark"&gt;&lt;/cat-loader&gt;</div>
+    </div>
+
+    <div class="demo-section">
+      <h2>5. Web Component - Animation Speed</h2>
+      <div class="loader-grid">
+        <div class="loader-container">
+          <cat-loader animation-speed="0.5" label="Slow (0.5x)" aria-label="Slow animation"></cat-loader>
+        </div>
+        <div class="loader-container">
+          <cat-loader animation-speed="1.0" label="Normal (1.0x)" aria-label="Normal animation"></cat-loader>
+        </div>
+        <div class="loader-container">
+          <cat-loader animation-speed="2.0" label="Fast (2.0x)" aria-label="Fast animation"></cat-loader>
+        </div>
+      </div>
+      <div class="code-block">&lt;cat-loader animation-speed="0.5"&gt;&lt;/cat-loader&gt;
+&lt;cat-loader animation-speed="1.0"&gt;&lt;/cat-loader&gt;
+&lt;cat-loader animation-speed="2.0"&gt;&lt;/cat-loader&gt;</div>
+    </div>
+
+    <div class="demo-section">
+      <h2>6. Web Component - Shadow DOM</h2>
+      <div class="loader-container">
+        <cat-loader use-shadow-dom aria-label="Loading with Shadow DOM"></cat-loader>
+      </div>
+      <div class="code-block">&lt;cat-loader use-shadow-dom aria-label="Loading with Shadow DOM"&gt;&lt;/cat-loader&gt;</div>
+    </div>
+
+    <div class="demo-section">
+      <h2>7. Factory Function API - Basic Usage</h2>
+      <div class="button-group">
+        <button onclick="startFactoryLoader()">Start Loader</button>
+        <button onclick="stopFactoryLoader()" id="stop-factory-btn" disabled>Stop Loader</button>
+        <button onclick="destroyFactoryLoader()" id="destroy-factory-btn" disabled>Destroy Loader</button>
+      </div>
+      <div class="loader-container" id="factory-container"></div>
+      <div class="code-block" id="factory-code">const loader = CatLoader('#factory-container', {
+  size: 120,
+  theme: 'auto',
+  label: 'Loading...'
+});
+loader.start();</div>
+    </div>
+
+    <div class="demo-section">
+      <h2>8. Factory Function API - Methods</h2>
+      <div class="button-group">
+        <button onclick="startMethodDemo()">Start</button>
+        <button onclick="updateLabel()" id="update-label-btn" disabled>Update Label</button>
+        <button onclick="changeTheme()" id="change-theme-btn" disabled>Change Theme</button>
+        <button onclick="stopMethodDemo()" id="stop-method-btn" disabled>Stop</button>
+      </div>
+      <div class="loader-container" id="method-demo-container"></div>
+      <div class="code-block" id="method-code">const loader = CatLoader('#method-demo-container');
+loader.start();
+loader.setLabel('New label');
+loader.setTheme('dark');
+loader.stop();</div>
+    </div>
+
+    <div class="demo-section">
+      <h2>9. Multiple Instances</h2>
+      <div class="loader-grid">
+        <div class="loader-container" id="instance-1"></div>
+        <div class="loader-container" id="instance-2"></div>
+        <div class="loader-container" id="instance-3"></div>
+      </div>
+      <div class="code-block">const loader1 = CatLoader('#instance-1', { size: 100, label: 'Instance 1' });
+const loader2 = CatLoader('#instance-2', { size: 120, label: 'Instance 2' });
+const loader3 = CatLoader('#instance-3', { size: 140, label: 'Instance 3' });
+
+loader1.start();
+loader2.start();
+loader3.start();</div>
+    </div>
+
+    <div class="demo-section">
+      <h2>10. Design Tokens Display</h2>
+      <p>Current CSS custom properties from tokens.css:</p>
+      <div class="token-display" id="token-display"></div>
+    </div>
+
+    <div class="demo-section">
+      <h2>11. Runtime Theme Override</h2>
+      <p>Click buttons to apply custom theme tokens at runtime:</p>
+      <div class="button-group">
+        <button onclick="applyCustomTheme()">Apply Custom Colors</button>
+        <button onclick="applySpacingTheme()">Apply Custom Spacing</button>
+        <button onclick="resetTheme()">Reset to Default</button>
+      </div>
+      <div class="loader-container" id="theme-demo">
+        <cat-loader aria-label="Theme demo"></cat-loader>
+      </div>
+      <div class="code-block" id="theme-code"></div>
+    </div>
+
+    <div class="demo-section">
+      <h2>12. Theme Detection</h2>
+      <p>Current system theme preference: <strong id="current-theme"></strong></p>
+      <button onclick="toggleTheme()">Toggle Light/Dark</button>
+      <div class="loader-container" id="theme-toggle-demo">
+        <cat-loader aria-label="Theme toggle demo"></cat-loader>
+      </div>
+    </div>
+
+    <script type="module">
+      import { CatLoaderElement, defineCatLoaderElement } from './src/web-component.js';
+      import { CatLoader } from './src/cat-loader-factory.js';
+      import { applyCatLoaderTheme, getCurrentTheme } from './src/theme.js';
+
+      // Register the custom element
+      defineCatLoaderElement('cat-loader');
+
+      // Store loader instances
+      let factoryLoader = null;
+      let methodDemoLoader = null;
+      let instanceLoaders = [];
+
+      // Display current theme
+      document.getElementById('current-theme').textContent = getCurrentTheme();
+
+      // Factory function demo
+      window.startFactoryLoader = function () {
+        if (factoryLoader) {
+          factoryLoader.destroy();
+        }
+        factoryLoader = CatLoader('#factory-container', {
+          size: 120,
+          theme: 'auto',
+          label: 'Loading with factory function...',
+        });
+        factoryLoader.start();
+        document.getElementById('stop-factory-btn').disabled = false;
+        document.getElementById('destroy-factory-btn').disabled = false;
+      };
+
+      window.stopFactoryLoader = function () {
+        if (factoryLoader) {
+          factoryLoader.stop();
+          document.getElementById('stop-factory-btn').disabled = true;
+          document.getElementById('destroy-factory-btn').disabled = true;
+        }
+      };
+
+      window.destroyFactoryLoader = function () {
+        if (factoryLoader) {
+          factoryLoader.destroy();
+          factoryLoader = null;
+          document.getElementById('stop-factory-btn').disabled = true;
+          document.getElementById('destroy-factory-btn').disabled = true;
+        }
+      };
+
+      // Method demo
+      window.startMethodDemo = function () {
+        if (methodDemoLoader) {
+          methodDemoLoader.destroy();
+        }
+        methodDemoLoader = CatLoader('#method-demo-container', {
+          size: 140,
+          theme: 'light',
+          label: 'Initial label',
+        });
+        methodDemoLoader.start();
+        document.getElementById('update-label-btn').disabled = false;
+        document.getElementById('change-theme-btn').disabled = false;
+        document.getElementById('stop-method-btn').disabled = false;
+      };
+
+      window.updateLabel = function () {
+        if (methodDemoLoader) {
+          const labels = ['Loading data...', 'Processing...', 'Almost done...', 'Finalizing...'];
+          const randomLabel = labels[Math.floor(Math.random() * labels.length)];
+          methodDemoLoader.setLabel(randomLabel);
+        }
+      };
+
+      window.changeTheme = function () {
+        if (methodDemoLoader) {
+          const themes = ['light', 'dark', 'auto'];
+          const currentTheme = methodDemoLoader.getState().theme;
+          const nextTheme = themes[(themes.indexOf(currentTheme) + 1) % themes.length];
+          methodDemoLoader.setTheme(nextTheme);
+        }
+      };
+
+      window.stopMethodDemo = function () {
+        if (methodDemoLoader) {
+          methodDemoLoader.stop();
+          document.getElementById('update-label-btn').disabled = true;
+          document.getElementById('change-theme-btn').disabled = true;
+          document.getElementById('stop-method-btn').disabled = true;
+        }
+      };
+
+      // Multiple instances demo
+      (function initMultipleInstances() {
+        instanceLoaders = [
+          CatLoader('#instance-1', { size: 100, label: 'Instance 1', theme: 'light' }),
+          CatLoader('#instance-2', { size: 120, label: 'Instance 2', theme: 'auto' }),
+          CatLoader('#instance-3', { size: 140, label: 'Instance 3', theme: 'dark' }),
+        ];
+        instanceLoaders.forEach((loader) => loader.start());
+      })();
+
+      // Display tokens
+      function displayTokens() {
+        const rootStyles = getComputedStyle(document.documentElement);
+        const tokenNames = [
+          '--cat-color-fur-primary',
+          '--cat-color-fur-shadow',
+          '--cat-color-halo-glow',
+          '--cat-color-label-text',
+          '--cat-spacing-xs',
+          '--cat-spacing-sm',
+          '--cat-spacing-md',
+          '--cat-spacing-lg',
+          '--cat-spacing-xl',
+          '--cat-radius-soft',
+          '--cat-motion-duration-fast',
+          '--cat-font-family-label',
+          '--cat-font-size-label',
+        ];
+
+        const tokenDisplay = document.getElementById('token-display');
+        tokenDisplay.innerHTML = tokenNames
+          .map(
+            (name) => `
+          <div class="token-item">
+            <div class="token-name">${name}</div>
+            <div class="token-value">${rootStyles.getPropertyValue(name).trim() || 'N/A'}</div>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      // Apply custom theme
+      window.applyCustomTheme = function () {
+        const tokens = {
+          color: {
+            cat: {
+              fur: {
+                primary: { $type: 'color', $value: '#FF5733' },
+                shadow: { $type: 'color', $value: '#C70039' },
+              },
+            },
+            halo: {
+              glow: { $type: 'color', $value: '#FFC300' },
+            },
+          },
+        };
+
+        const container = document.getElementById('theme-demo');
+        applyCatLoaderTheme(tokens, { target: container });
+        displayTokens();
+
+        document.getElementById('theme-code').textContent = `applyCatLoaderTheme({
+  color: {
+    cat: {
+      fur: {
+        primary: { $type: 'color', $value: '#FF5733' },
+        shadow: { $type: 'color', $value: '#C70039' }
+      }
+    },
+    halo: {
+      glow: { $type: 'color', $value: '#FFC300' }
+    }
+  }
+}, { target: container });`;
+      };
+
+      // Apply custom spacing
+      window.applySpacingTheme = function () {
+        const tokens = {
+          spacing: {
+            xs: { $type: 'dimension', $value: '8px' },
+            sm: { $type: 'dimension', $value: '16px' },
+            md: { $type: 'dimension', $value: '24px' },
+            lg: { $type: 'dimension', $value: '32px' },
+            xl: { $type: 'dimension', $value: '48px' },
+          },
+        };
+
+        const container = document.getElementById('theme-demo');
+        applyCatLoaderTheme(tokens, { target: container });
+        displayTokens();
+
+        document.getElementById('theme-code').textContent = `applyCatLoaderTheme({
+  spacing: {
+    xs: { $type: 'dimension', $value: '8px' },
+    sm: { $type: 'dimension', $value: '16px' },
+    md: { $type: 'dimension', $value: '24px' },
+    lg: { $type: 'dimension', $value: '32px' },
+    xl: { $type: 'dimension', $value: '48px' }
+  }
+}, { target: container });`;
+      };
+
+      // Reset theme
+      window.resetTheme = function () {
+        const container = document.getElementById('theme-demo');
+        container.style.cssText = '';
+        displayTokens();
+        document.getElementById('theme-code').textContent = 'Theme reset to defaults';
+      };
+
+      // Toggle theme
+      window.toggleTheme = function () {
+        const container = document.getElementById('theme-toggle-demo');
+        const currentTheme = getCurrentTheme();
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+        const tokens = {
+          color: {
+            cat: {
+              fur: {
+                primary: {
+                  $type: 'color',
+                  $value: '#F4A460',
+                  light: { $type: 'color', $value: '#F4A460' },
+                  dark: { $type: 'color', $value: '#E8956F' },
+                },
+              },
+            },
+            halo: {
+              glow: {
+                $type: 'color',
+                $value: '#FFD700',
+                light: { $type: 'color', $value: '#FFD700' },
+                dark: { $type: 'color', $value: '#FFA500' },
+              },
+            },
+          },
+        };
+
+        applyCatLoaderTheme(tokens, { target: container, theme: newTheme });
+        document.getElementById('current-theme').textContent = newTheme;
+        displayTokens();
+      };
+
+      // Initial display
+      displayTokens();
+    </script>
+  </body>
+</html>

@@ -75,19 +75,25 @@
    - Configure CI to fail on size violations
    - Document bundle size tracking
 
-5. **Automated Publishing** (0.5h)
+5. **Update Demo Page** (0.5h)
+   - Add demo examples for visual regression test scenarios
+   - Add demo examples showcasing CI/CD quality gates
+   - Ensure demo page works correctly in CI environment
+   - Add demo examples for bundle size monitoring
+
+6. **Automated Publishing** (0.5h)
    - Configure semantic-release or manual publish
    - Set up npm publish on version tags
    - Configure version bumping
    - Test publish process (dry-run)
 
-6. **Documentation** (0.5h)
+7. **Documentation** (0.5h)
    - Document CI/CD process
    - Document visual regression workflow
    - Document static analysis thresholds
    - Create troubleshooting guide
 
-7. **Update Next Subplan** (0.5h)
+8. **Update Next Subplan** (0.5h)
    - Document any CI/CD issues discovered
    - Note any visual regression improvements needed
    - Record any static analysis threshold adjustments

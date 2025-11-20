@@ -7,6 +7,7 @@
  */
 
 import './tokens.css';
+import { CatLoaderCore } from './cat-loader-core.js';
 
 /**
  * CatLoaderElement - Web component for the cat loader
@@ -18,8 +19,8 @@ export class CatLoaderElement extends HTMLElement {
   constructor() {
     super();
 
-    this._shadowRoot = null;
-    this._container = null;
+    this._core = null;
+    this._useShadowDom = false;
   }
 
   /**
@@ -31,13 +32,81 @@ export class CatLoaderElement extends HTMLElement {
   }
 
   /**
+   * Gets configuration from attributes
+   * @returns {Object} Configuration object
+   */
+  _getConfigFromAttributes() {
+    return {
+      size: this._parseSize(),
+      theme: this.getAttribute('theme') || 'auto',
+      animationSpeed: this._parseAnimationSpeed(),
+      label: this.getAttribute('label') || '',
+      ariaLabel: this.getAttribute('aria-label') || 'Loading',
+    };
+  }
+
+  /**
+   * Parses size attribute
+   * @returns {number} Size in pixels
+   */
+  _parseSize() {
+    const sizeAttr = this.getAttribute('size');
+    if (!sizeAttr) return 120;
+    const size = parseInt(sizeAttr, 10);
+    return isNaN(size) || size <= 0 ? 120 : size;
+  }
+
+  /**
+   * Parses animation-speed attribute
+   * @returns {number} Animation speed multiplier
+   */
+  _parseAnimationSpeed() {
+    const speedAttr = this.getAttribute('animation-speed');
+    if (!speedAttr) return 1.0;
+    const speed = parseFloat(speedAttr);
+    return isNaN(speed) || speed <= 0 ? 1.0 : speed;
+  }
+
+  /**
+   * Gets the container element (shadow root or light DOM)
+   * @returns {HTMLElement} Container element
+   */
+  _getContainer() {
+    if (this._getUseShadowDom()) {
+      if (!this.shadowRoot) {
+        this.attachShadow({ mode: 'open' });
+      }
+      return this.shadowRoot;
+    }
+    return this;
+  }
+
+  /**
+   * Initializes the core instance
+   */
+  _initCore() {
+    if (this._core) {
+      return; // Already initialized
+    }
+
+    const container = this._getContainer();
+    const config = this._getConfigFromAttributes();
+    this._core = new CatLoaderCore(container, config);
+
+    // Auto-start if connected
+    if (this.isConnected) {
+      this._core.start();
+    }
+  }
+
+  /**
    * Connected callback - called when element is added to DOM
    */
   connectedCallback() {
-    if (this._getUseShadowDom()) {
-      this._attachShadow();
-    } else {
-      this._attachLightDom();
+    this._useShadowDom = this._getUseShadowDom();
+    this._initCore();
+    if (this._core && !this._core.isStarted) {
+      this._core.start();
     }
   }
 
@@ -45,110 +114,9 @@ export class CatLoaderElement extends HTMLElement {
    * Disconnected callback - called when element is removed from DOM
    */
   disconnectedCallback() {
-    // Cleanup if needed
-  }
-
-  /**
-   * Attaches Shadow DOM and injects styles
-   */
-  _attachShadow() {
-    // Check if shadow root already exists
-    if (this.shadowRoot) {
-      this._shadowRoot = this.shadowRoot;
-      // If container doesn't exist, create shadow content
-      if (!this._container || !this._shadowRoot.contains(this._container)) {
-        this._createShadowContent();
-      }
-      return; // Already attached
+    if (this._core) {
+      this._core.stop();
     }
-
-    this._shadowRoot = this.attachShadow({ mode: 'open' });
-    this._createShadowContent();
-  }
-
-  /**
-   * Creates shadow DOM content (styles and container)
-   */
-  _createShadowContent() {
-    if (!this._shadowRoot) return;
-
-    // Clear existing content
-    while (this._shadowRoot.firstChild) {
-      this._shadowRoot.removeChild(this._shadowRoot.firstChild);
-    }
-
-    // Create style element with tokens and component styles
-    const style = document.createElement('style');
-    style.textContent = this._getStyles();
-
-    // Create container
-    this._container = document.createElement('div');
-    this._container.className = 'cat-loader';
-    this._container.setAttribute('role', 'status');
-    const ariaLabel = this.getAttribute('aria-label') || 'Loading';
-    this._container.setAttribute('aria-label', ariaLabel);
-
-    // Create slot for label
-    const labelSlot = document.createElement('slot');
-    labelSlot.name = 'label';
-
-    this._container.appendChild(labelSlot);
-
-    this._shadowRoot.appendChild(style);
-    this._shadowRoot.appendChild(this._container);
-  }
-
-  /**
-   * Attaches to Light DOM (default mode)
-   */
-  _attachLightDom() {
-    // Create container
-    this._container = document.createElement('div');
-    this._container.className = 'cat-loader';
-    this._container.setAttribute('role', 'status');
-    const ariaLabel = this.getAttribute('aria-label') || 'Loading';
-    this._container.setAttribute('aria-label', ariaLabel);
-
-    // Create slot for label (using template for light DOM)
-    const labelSlot = document.createElement('slot');
-    labelSlot.name = 'label';
-
-    this._container.appendChild(labelSlot);
-
-    this.appendChild(this._container);
-  }
-
-  /**
-   * Gets CSS styles for Shadow DOM
-   *
-   * Note: CSS custom properties cascade into Shadow DOM, so tokens set on the host
-   * element (via applyCatLoaderTheme or CSS) are available here. Default token
-   * values are defined in tokens.css on :root.
-   *
-   * @returns {string} CSS string
-   */
-  _getStyles() {
-    return `
-      :host {
-        display: inline-block;
-      }
-      
-      .cat-loader {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--cat-spacing-md, 12px);
-        font-family: var(--cat-font-family-label, sans-serif);
-        color: var(--cat-color-label-text, #333333);
-      }
-      
-      ::slotted([slot="label"]) {
-        font-size: var(--cat-font-size-label, 14px);
-        font-weight: var(--cat-font-weight-label, 400);
-        line-height: var(--cat-line-height-label, 1.5);
-        color: var(--cat-color-label-text, #333333);
-      }
-    `;
   }
 
   /**
@@ -177,75 +145,207 @@ export class CatLoaderElement extends HTMLElement {
       this.removeAttribute('use-shadow-dom');
     }
 
-    // Re-render if already connected
-    if (this.isConnected) {
-      if (newValue) {
-        // Switching to shadow DOM
-        if (this.shadowRoot) {
-          // Shadow root already exists - just update content
-          this._shadowRoot = this.shadowRoot;
-          this._createShadowContent();
-        } else {
-          // Remove light DOM container if it exists
-          if (this._container && this._container.parentNode === this) {
-            this.removeChild(this._container);
-            this._container = null;
-          }
-          // Attach shadow DOM
-          this._attachShadow();
-        }
-      } else {
-        // Switching to light DOM
-        // Clear shadow root content (can't remove shadow root, but we can clear it)
-        if (this.shadowRoot) {
-          while (this.shadowRoot.firstChild) {
-            this.shadowRoot.removeChild(this.shadowRoot.firstChild);
-          }
-          this._shadowRoot = null;
-        }
-        // Remove existing container if any
-        if (this._container && this._container.parentNode) {
-          this._container.parentNode.removeChild(this._container);
-        }
-        this._container = null;
-        // Attach light DOM
-        this._attachLightDom();
+    // Re-initialize core with new container
+    if (this._core) {
+      const wasStarted = this._core.isStarted;
+      this._core.destroy();
+      this._core = null;
+      this._useShadowDom = newValue;
+      this._initCore();
+      if (wasStarted && this.isConnected) {
+        this._core.start();
       }
     }
   }
 
   /**
-   * Attribute changed callback
+   * Gets the size attribute
+   * @returns {number}
+   */
+  get size() {
+    return this._parseSize();
+  }
+
+  /**
+   * Sets the size attribute
+   * @param {number} value
+   */
+  set size(value) {
+    this.setAttribute('size', String(value));
+  }
+
+  /**
+   * Gets the theme attribute
+   * @returns {string}
+   */
+  get theme() {
+    return this.getAttribute('theme') || 'auto';
+  }
+
+  /**
+   * Sets the theme attribute
+   * @param {string} value
+   */
+  set theme(value) {
+    this.setAttribute('theme', value);
+  }
+
+  /**
+   * Gets the animation-speed attribute
+   * @returns {number}
+   */
+  get animationSpeed() {
+    return this._parseAnimationSpeed();
+  }
+
+  /**
+   * Sets the animation-speed attribute
+   * @param {number} value
+   */
+  set animationSpeed(value) {
+    this.setAttribute('animation-speed', String(value));
+  }
+
+  /**
+   * Gets the label attribute
+   * @returns {string}
+   */
+  get label() {
+    return this.getAttribute('label') || '';
+  }
+
+  /**
+   * Sets the label attribute
+   * @param {string} value
+   */
+  set label(value) {
+    if (value) {
+      this.setAttribute('label', value);
+    } else {
+      this.removeAttribute('label');
+    }
+  }
+
+  /**
+   * Gets the aria-label attribute
+   * @returns {string}
+   */
+  get ariaLabel() {
+    return this.getAttribute('aria-label') || 'Loading';
+  }
+
+  /**
+   * Sets the aria-label attribute
+   * @param {string} value
+   */
+  set ariaLabel(value) {
+    this.setAttribute('aria-label', value);
+  }
+
+  /**
+   * Starts the loader
+   */
+  start() {
+    this._initCore();
+    if (this._core) {
+      this._core.start();
+    }
+  }
+
+  /**
+   * Stops the loader
+   */
+  stop() {
+    if (this._core) {
+      this._core.stop();
+    }
+  }
+
+  /**
+   * Destroys the loader instance
+   */
+  destroy() {
+    if (this._core) {
+      this._core.destroy();
+      this._core = null;
+    }
+  }
+
+  /**
+   * Sets the label text
+   * @param {string} label - Label text
+   */
+  setLabel(label) {
+    if (this._core) {
+      this._core.setLabel(label);
+    }
+    this.label = label;
+  }
+
+  /**
+   * Sets the theme
+   * @param {string} theme - Theme: 'auto', 'light', or 'dark'
+   */
+  setTheme(theme) {
+    if (this._core) {
+      this._core.setTheme(theme);
+    }
+    this.theme = theme;
+  }
+
+  /**
+   * Gets the current state
+   * @returns {Object} Current state
+   */
+  getState() {
+    if (this._core) {
+      return this._core.getState();
+    }
+    return {
+      isStarted: false,
+      config: this._getConfigFromAttributes(),
+      theme: this._getConfigFromAttributes().theme === 'auto' ? 'light' : this._getConfigFromAttributes().theme,
+      instanceId: null,
+    };
+  }
+
+  /**
+   * Observed attributes
    */
   static get observedAttributes() {
-    return ['use-shadow-dom', 'aria-label'];
+    return ['size', 'theme', 'animation-speed', 'label', 'aria-label', 'use-shadow-dom'];
   }
 
   /**
    * Called when observed attributes change
    */
   attributeChangedCallback(name, oldValue, newValue) {
-    if (name === 'use-shadow-dom' && this.isConnected) {
-      // Re-render if already connected
-      if (this._shadowRoot) {
-        this._shadowRoot = null;
-      }
-      if (this._container && this._container.parentNode) {
-        this._container.parentNode.removeChild(this._container);
-      }
-      this._container = null;
-      this.connectedCallback();
-    } else if (name === 'aria-label' && this._container) {
-      this._container.setAttribute('aria-label', newValue || 'Loading');
+    if (oldValue === newValue) {
+      return; // No change
     }
-  }
 
-  /**
-   * Gets the shadow root (if Shadow DOM is enabled)
-   * @returns {ShadowRoot|null}
-   */
-  get shadowRoot() {
-    return this._shadowRoot;
+    // If core is initialized, update it
+    if (this._core) {
+      if (
+        name === 'size' ||
+        name === 'animation-speed' ||
+        name === 'theme' ||
+        name === 'label' ||
+        name === 'aria-label'
+      ) {
+        // Re-initialize core with new config
+        const wasStarted = this._core.isStarted;
+        this._core.destroy();
+        this._core = null;
+        this._initCore();
+        if (wasStarted && this.isConnected) {
+          this._core.start();
+        }
+      } else if (name === 'use-shadow-dom') {
+        // Handle shadow DOM toggle
+        this.useShadowDom = this._getUseShadowDom();
+      }
+    }
   }
 }
 

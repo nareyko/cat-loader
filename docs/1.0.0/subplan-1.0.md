@@ -89,7 +89,15 @@
    - Announce release (if applicable)
    - Update any external documentation
 
-7. **Retrospective & Roadmap** (1h)
+7. **Final Demo Page Review** (0.5h)
+   - Verify all demo examples work correctly
+   - Test demo page in all supported browsers
+   - Ensure demo page is accessible
+   - Verify demo page showcases all v1.0.0 features
+   - Add any missing demo examples
+   - Test demo page performance
+
+8. **Retrospective & Roadmap** (1h)
    - Conduct team retrospective
    - Document lessons learned
    - Review enhancement backlog (`docs/cat-loader-enhancements.md`)
@@ -97,7 +105,7 @@
    - Create GitHub issues for next phase
    - Document any technical debt
 
-8. **Final Cleanup** (0.5h)
+9. **Final Cleanup** (0.5h)
    - Archive or merge experimental branches
    - Clean up any temporary files
    - Update project status

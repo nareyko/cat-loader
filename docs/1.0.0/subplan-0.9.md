@@ -74,7 +74,13 @@
    - Unit tests for Angular wrapper (Angular TestBed)
    - Test cleanup on unmount for all wrappers
 
-6. **Update Next Subplan** (0.5h)
+6. **Update Demo Page** (0.5h)
+   - Add demo examples for React wrapper usage
+   - Add demo examples for Vue wrapper usage
+   - Add demo examples for Angular wrapper usage
+   - Add demo examples for framework-specific hooks/composables
+
+7. **Update Next Subplan** (0.5h)
    - Document any wrapper-specific issues discovered
    - Note any framework version compatibility concerns
    - Record any performance implications

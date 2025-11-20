@@ -78,9 +78,15 @@
    - Create snapshots for all size/theme combinations
    - Test generated HTML/SVG markup
    - Catch unintended markup changes
+
+7. **Update Demo Page** (0.5h)
+   - Add demo examples showcasing all tested scenarios
+   - Add demo examples for accessibility features
+   - Add demo examples for performance benchmarks
+   - Ensure demo page demonstrates all quality assurance features
    - Update snapshot process documented
 
-7. **Update Next Subplan** (0.5h)
+8. **Update Next Subplan** (0.5h)
    - Document any test gaps discovered
    - Note any performance concerns
    - Record any accessibility improvements needed

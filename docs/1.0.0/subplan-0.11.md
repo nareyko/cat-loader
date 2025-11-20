@@ -71,10 +71,15 @@
 6. **Documentation** (0.5h)
    - Update README with print/fallback information
    - Create dedicated docs section
-   - Add examples to demo page
    - Document media query behavior
 
-7. **Update Next Subplan** (0.5h)
+7. **Update Demo Page** (0.5h)
+   - Add demo examples for print styles (show print preview behavior)
+   - Add demo examples for static fallback assets
+   - Add demo examples for media query support (prefers-contrast, prefers-reduced-transparency)
+   - Add interactive controls to test print/fallback modes
+
+8. **Update Next Subplan** (0.5h)
    - Document any print rendering issues
    - Note any fallback asset improvements needed
    - Record any media query compatibility concerns
