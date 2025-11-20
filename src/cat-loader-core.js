@@ -113,12 +113,12 @@ function createCatSVG(size) {
       <!-- Cat Body (rendered first, behind collar) -->
       <g class="cat-loader__body">
         <!-- Body -->
-        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)" stroke="var(--cat-color-fur-border, #D07A3F)" stroke-width="1.5"/>
         <!-- Tail -->
-        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-border, #D07A3F)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         <!-- Hind paws (static) -->
-        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"/>
-        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)" stroke="var(--cat-color-fur-border, #D07A3F)" stroke-width="1"/>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)" stroke="var(--cat-color-fur-border, #D07A3F)" stroke-width="1"/>
       </g>
       
       <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
@@ -152,15 +152,15 @@ function createCatSVG(size) {
       <!-- Head (rendered last, in front of collar) -->
       <g class="cat-loader__head">
         <!-- Head -->
-        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)" stroke="var(--cat-color-fur-border, #D07A3F)" stroke-width="1.5"/>
         <!-- Ears (bigger, rounded, cat-like - not pointy) -->
-        <!-- Left ear - rounded triangle with wider base -->
-        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"/>
-        <!-- Right ear - rounded triangle with wider base -->
-        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <!-- Left ear - rounded triangle with wider base, moved toward center -->
+        <path d="M 36 32 Q 40 10 46 10 Q 52 10 56 32" fill="var(--cat-color-fur-primary, #F4A460)" stroke="var(--cat-color-fur-border, #D07A3F)" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Right ear - rounded triangle with wider base, moved toward center -->
+        <path d="M 64 32 Q 68 10 74 10 Q 80 10 84 32" fill="var(--cat-color-fur-primary, #F4A460)" stroke="var(--cat-color-fur-border, #D07A3F)" stroke-width="1.5" stroke-linejoin="round"/>
         <!-- Inner ears (rounded, bigger) -->
-        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"/>
-        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <path d="M 38 30 Q 42 16 48 16 Q 50 16 52 30" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <path d="M 66 30 Q 70 16 76 16 Q 78 16 80 30" fill="var(--cat-color-fur-shadow, #D2691E)"/>
         <!-- Eyes -->
         <circle cx="55" cy="38" r="3" fill="#000"/>
         <circle cx="65" cy="38" r="3" fill="#000"/>
@@ -173,7 +173,7 @@ function createCatSVG(size) {
       
       <!-- Front Paw (animated - right side, reaching toward collar) -->
       <g class="cat-loader__paw" transform-origin="78 68">
-        <ellipse cx="78" cy="68" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <ellipse cx="78" cy="68" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)" stroke="var(--cat-color-fur-border, #D07A3F)" stroke-width="1"/>
         <!-- Paw pads -->
         <circle cx="75" cy="70" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
         <circle cx="78" cy="72" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
@@ -192,7 +192,6 @@ function createCatSVG(size) {
 function createAnimationCSS(animationSpeed, instanceId) {
   const baseDuration = 1200; // Base duration in ms
   const duration = baseDuration / animationSpeed;
-  const collarRotationDuration = duration * 3; // Slower rotation for collar (3x slower)
   const scopeId = instanceId ? `[data-instance-id="${instanceId}"]` : '';
 
   return `
@@ -218,11 +217,74 @@ function createAnimationCSS(animationSpeed, instanceId) {
     }
     
     @keyframes collar-rotate-${instanceId} {
+      /* Cycle 1: Paw nudge (0-50% of cycle 1 = 0-8.33%): Rotate 120deg - synchronized with paw */
       0% {
         transform: rotate(0deg);
       }
-      100% {
+      7.5% {
+        transform: rotate(120deg);
+      }
+      8.33% {
+        transform: rotate(120deg);
+      }
+      /* Cycle 1: Paw return (50-100% of cycle 1 = 8.33-16.67%): Pause - synchronized with paw */
+      16.67% {
+        transform: rotate(120deg);
+      }
+      /* Cycle 2: Paw nudge (0-50% of cycle 2 = 16.67-25%): Rotate to 240deg */
+      24.17% {
+        transform: rotate(240deg);
+      }
+      25% {
+        transform: rotate(240deg);
+      }
+      /* Cycle 2: Paw return (50-100% of cycle 2 = 25-33.33%): Pause */
+      33.33% {
+        transform: rotate(240deg);
+      }
+      /* Cycle 3: Paw nudge (0-50% of cycle 3 = 33.33-41.67%): Rotate to 360deg */
+      40.83% {
         transform: rotate(360deg);
+      }
+      41.67% {
+        transform: rotate(360deg);
+      }
+      /* Cycle 3: Paw return (50-100% of cycle 3 = 41.67-50%): Pause */
+      50% {
+        transform: rotate(360deg);
+      }
+      /* Cycle 4: Paw nudge (0-50% of cycle 4 = 50-58.33%): Rotate to 480deg (120deg) */
+      57.5% {
+        transform: rotate(480deg);
+      }
+      58.33% {
+        transform: rotate(480deg);
+      }
+      /* Cycle 4: Paw return (50-100% of cycle 4 = 58.33-66.67%): Pause */
+      66.67% {
+        transform: rotate(480deg);
+      }
+      /* Cycle 5: Paw nudge (0-50% of cycle 5 = 66.67-75%): Rotate to 600deg (240deg) */
+      74.17% {
+        transform: rotate(600deg);
+      }
+      75% {
+        transform: rotate(600deg);
+      }
+      /* Cycle 5: Paw return (50-100% of cycle 5 = 75-83.33%): Pause */
+      83.33% {
+        transform: rotate(600deg);
+      }
+      /* Cycle 6: Paw nudge (0-50% of cycle 6 = 83.33-91.67%): Rotate to 720deg (360deg) */
+      90.83% {
+        transform: rotate(720deg);
+      }
+      91.67% {
+        transform: rotate(720deg);
+      }
+      /* Cycle 6: Paw return (50-100% of cycle 6 = 91.67-100%): Pause */
+      100% {
+        transform: rotate(720deg);
       }
     }
     
@@ -259,8 +321,12 @@ function createAnimationCSS(animationSpeed, instanceId) {
     
     ${scopeId}.cat-loader .cat-loader__collar {
       transform-origin: 60px 45px;
-      animation: collar-rotate-${instanceId} ${collarRotationDuration}ms linear infinite,
-                 collar-wobble-${instanceId} ${duration}ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+      animation: collar-rotate-${instanceId} ${duration * 6}ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    ${scopeId}.cat-loader .cat-loader__collar-segments {
+      transform-origin: 60px 45px;
+      animation: collar-wobble-${instanceId} ${duration}ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
     
     ${scopeId}.cat-loader .cat-loader__body {
@@ -272,8 +338,10 @@ function createAnimationCSS(animationSpeed, instanceId) {
         animation-duration: ${duration * 3}ms;
       }
       ${scopeId}.cat-loader .cat-loader__collar {
-        animation: collar-rotate-${instanceId} ${collarRotationDuration * 2}ms linear infinite;
-        /* Wobble minimized - only rotation */
+        animation: collar-rotate-${instanceId} ${duration * 12}ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+      }
+      ${scopeId}.cat-loader .cat-loader__collar-segments {
+        animation: none; /* Wobble disabled in reduced motion */
       }
       ${scopeId}.cat-loader .cat-loader__body {
         animation: none;

@@ -18,7 +18,7 @@ Your Cat Loader specification is comprehensive and well-structured. Based on cur
 - Define tokens at multiple levels:
   - **Primitive tokens**: `--cat-color-fur-base`, `--cat-color-shadow-base`
   - **Semantic tokens**: `--cat-color-fur-light-mode`, `--cat-color-fur-dark-mode`
-  - **Component tokens**: `--cat-halo-glow-intensity`, `--cat-paw-rotation-origin`
+  - **Component tokens**: `--cat-collar-glow-intensity` (updated from halo), `--cat-paw-rotation-origin`
 - Provide token export formats (JSON, CSS, SCSS) for designer-developer handoff
 - Create a `tokens.js` module that validates token values at runtime
 - Include token versioning strategy for breaking changes across releases
@@ -30,7 +30,7 @@ Your Cat Loader specification is comprehensive and well-structured. Based on cur
 const DESIGN_TOKENS = {
   color: {
     fur: { light: '#F4A460', dark: '#E8956F' },
-    halo: { light: '#FFD700', dark: '#FFA500' },
+    collar: { light: '#FFD700', dark: '#FFA500' }, // Updated from halo in Subplan 0.19
   },
   animation: {
     pawScratchDuration: 1.2, // seconds
@@ -310,7 +310,7 @@ export function validateTokens() {
   - Viewport-based: `size: "clamp(60px, 15vw, 200px)"` (CSS `clamp()`)
   - Breakpoint-based: `size: { mobile: 80, tablet: 120, desktop: 160 }`
 - Auto-scale internal elements based on container size:
-  - Halo blur intensity scales with size
+  - Collar blur intensity scales with size (updated from halo in Subplan 0.19)
   - Animation speed normalized regardless of size (or `animationSpeed` multiplier)
   - Touch targets remain >= 48px for interactive elements
 - Add configuration: `scaleMode: 'fixed' | 'fluid' | 'responsive'`

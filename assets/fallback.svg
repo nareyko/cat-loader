@@ -12,12 +12,12 @@
   <!-- Cat Body (rendered first, behind collar) -->
   <g>
     <!-- Body -->
-    <ellipse class="cat-fur" cx="60" cy="70" rx="20" ry="18"/>
+    <ellipse class="cat-fur" cx="60" cy="70" rx="20" ry="18" stroke="#D07A3F" stroke-width="1.5"/>
     <!-- Tail -->
-    <path class="cat-fur" d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="cat-fur" d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="#D07A3F" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <!-- Hind paws (static) -->
-    <ellipse class="cat-fur" cx="50" cy="85" rx="6" ry="8"/>
-    <ellipse class="cat-fur" cx="70" cy="85" rx="6" ry="8"/>
+    <ellipse class="cat-fur" cx="50" cy="85" rx="6" ry="8" stroke="#D07A3F" stroke-width="1"/>
+    <ellipse class="cat-fur" cx="70" cy="85" rx="6" ry="8" stroke="#D07A3F" stroke-width="1"/>
   </g>
   
   <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
@@ -49,15 +49,15 @@
   <!-- Head (rendered last, in front of collar) -->
   <g>
     <!-- Head -->
-    <circle class="cat-fur" cx="60" cy="40" r="25"/>
+    <circle class="cat-fur" cx="60" cy="40" r="25" stroke="#D07A3F" stroke-width="1.5"/>
     <!-- Ears (bigger, rounded, cat-like - not pointy) -->
-    <!-- Left ear - rounded triangle with wider base -->
-    <path class="cat-fur" d="M 36 30 Q 40 8 46 8 Q 52 8 56 30"/>
-    <!-- Right ear - rounded triangle with wider base -->
-    <path class="cat-fur" d="M 64 30 Q 68 8 74 8 Q 80 8 84 30"/>
+    <!-- Left ear - rounded triangle with wider base, moved toward center -->
+    <path class="cat-fur" d="M 36 32 Q 40 10 46 10 Q 52 10 56 32" stroke="#D07A3F" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Right ear - rounded triangle with wider base, moved toward center -->
+    <path class="cat-fur" d="M 64 32 Q 68 10 74 10 Q 80 10 84 32" stroke="#D07A3F" stroke-width="1.5" stroke-linejoin="round"/>
     <!-- Inner ears (rounded, bigger) -->
-    <path class="cat-shadow" d="M 38 28 Q 42 14 48 14 Q 50 14 52 28"/>
-    <path class="cat-shadow" d="M 66 28 Q 70 14 76 14 Q 78 14 80 28"/>
+    <path class="cat-shadow" d="M 38 30 Q 42 16 48 16 Q 50 16 52 30"/>
+    <path class="cat-shadow" d="M 66 30 Q 70 16 76 16 Q 78 16 80 30"/>
     <!-- Eyes -->
     <circle cx="55" cy="38" r="3" fill="#000"/>
     <circle cx="65" cy="38" r="3" fill="#000"/>
@@ -70,7 +70,7 @@
   
   <!-- Front Paw (right side, reaching toward collar) -->
   <g>
-    <ellipse class="cat-fur" cx="78" cy="68" rx="7" ry="9"/>
+    <ellipse class="cat-fur" cx="78" cy="68" rx="7" ry="9" stroke="#D07A3F" stroke-width="1"/>
     <!-- Paw pads -->
     <circle class="cat-shadow" cx="75" cy="70" r="2"/>
     <circle class="cat-shadow" cx="78" cy="72" r="2"/>

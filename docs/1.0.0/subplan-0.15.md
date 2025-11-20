@@ -150,7 +150,7 @@
 
 ```
 Given visual baselines exist for all loader variants
-When a pull request changes the halo color token
+When a pull request changes the collar color token (updated from halo in Subplan 0.19)
 Then Playwright must detect screenshot differences
 And the CI status must fail
 And diff artifacts must be available for review

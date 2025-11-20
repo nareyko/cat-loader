@@ -53,7 +53,7 @@
 
 - **Acceptance Criteria:**
   - `prefers-contrast` is honored (increase contrast)
-  - `prefers-reduced-transparency` is honored (reduce halo blur)
+  - `prefers-reduced-transparency` is honored (reduce collar blur - updated from halo in Subplan 0.19)
   - Visual noise is minimized when requested
   - Documentation explains media query behavior
 
@@ -78,7 +78,7 @@
 
 3. **Additional Media Queries** (2h)
    - Implement `prefers-contrast` support (increase contrast ratios)
-   - Implement `prefers-reduced-transparency` support (reduce halo blur)
+   - Implement `prefers-reduced-transparency` support (reduce collar blur - updated from halo in Subplan 0.19)
    - Test media query behavior
    - Document media query support
 
@@ -193,7 +193,7 @@
 - ✅ Print styles hide loader correctly in all browsers (@media print in tokens.css and createAnimationCSS)
 - ✅ Static fallback assets are available and documented (assets/fallback.svg created)
 - ✅ `prefers-contrast` increases contrast when requested (@media prefers-contrast in tokens.css)
-- ✅ `prefers-reduced-transparency` reduces halo blur when requested (@media prefers-reduced-transparency in tokens.css)
+- ✅ `prefers-reduced-transparency` reduces collar blur when requested (@media prefers-reduced-transparency in tokens.css) - Updated from halo in Subplan 0.19
 - ✅ Print placeholder text feature implemented (printPlaceholder config option)
 - ✅ Documentation includes print/fallback guidance (README updated)
 - ✅ Demo showcases fallback mode (demo.html updated)
@@ -294,7 +294,7 @@ And WCAG AA standards must be met or exceeded
 ```
 Given the user prefers reduced transparency (prefers-reduced-transparency: reduce)
 When the loader renders
-Then the halo blur must be reduced
+Then the collar blur must be reduced (updated from halo in Subplan 0.19)
 And the visual noise must be minimized
 And the loader must remain visible
 ```

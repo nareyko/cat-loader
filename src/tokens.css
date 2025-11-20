@@ -12,6 +12,7 @@
   /* Color Tokens - Light Mode (default) */
   --cat-color-fur-primary: #f4a460;
   --cat-color-fur-shadow: #d2691e;
+  --cat-color-fur-border: #d07a3f;
   --cat-color-collar-base: #ffd700;
   --cat-color-collar-highlight: #ffe44d;
   --cat-color-background-overlay: rgba(0, 0, 0, 0.1);
@@ -52,6 +53,7 @@
 .cat-loader--light {
   --cat-color-fur-primary: #f4a460;
   --cat-color-fur-shadow: #d2691e;
+  --cat-color-fur-border: #d07a3f;
   --cat-color-collar-base: #ffd700;
   --cat-color-collar-highlight: #ffe44d;
   --cat-color-background-overlay: rgba(0, 0, 0, 0.1);
@@ -62,6 +64,7 @@
 .cat-loader--dark {
   --cat-color-fur-primary: #cd853f;
   --cat-color-fur-shadow: #8b4513;
+  --cat-color-fur-border: #a0522d;
   --cat-color-collar-base: #ffa500;
   --cat-color-collar-highlight: #ffb84d;
   --cat-color-background-overlay: rgba(255, 255, 255, 0.1);

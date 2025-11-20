@@ -29,7 +29,7 @@ This document outlines the accessibility features and compliance status of the C
 #### 1.4.11 Non-text Contrast (Level AA) ✅
 
 - **Status:** Compliant
-- **Implementation:** Cat illustration and halo use sufficient contrast (3:1)
+- **Implementation:** Cat illustration and collar use sufficient contrast (3:1)
 - **Evidence:** Color tokens are validated for contrast ratios
 
 ### Operable

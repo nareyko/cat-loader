@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="32" height="32">
   <defs>
-    <filter id="halo-glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+    <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
       <feMerge>
         <feMergeNode in="coloredBlur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -9,19 +9,54 @@
     </filter>
   </defs>
   
-  <!-- Halo -->
-  <circle cx="60" cy="40" r="35" fill="#FFD700" opacity="0.6" filter="url(#halo-glow)"/>
+  <!-- Cat Body (rendered first, behind collar) -->
+  <g>
+    <!-- Body -->
+    <ellipse cx="60" cy="70" rx="20" ry="18" fill="#F4A460"/>
+    <!-- Tail -->
+    <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="#F4A460" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Hind paws (static) -->
+    <ellipse cx="50" cy="85" rx="6" ry="8" fill="#F4A460"/>
+    <ellipse cx="70" cy="85" rx="6" ry="8" fill="#F4A460"/>
+  </g>
   
-  <!-- Cat Body -->
+  <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+  <g>
+    <!-- Collar base ring (outer) -->
+    <circle cx="60" cy="45" r="27" fill="none" stroke="#FFD700" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"/>
+    <!-- Collar segments (8 segments with alternating colors) -->
+    <!-- Segment 1 (0-45deg) - Gold -->
+    <path d="M 60 18 A 27 27 0 0 1 79.1 25.9" stroke="#FFD700" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Segment 2 (45-90deg) - Yellow highlight -->
+    <path d="M 79.1 25.9 A 27 27 0 0 1 87 45" stroke="#FFE44D" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Segment 3 (90-135deg) - Gold -->
+    <path d="M 87 45 A 27 27 0 0 1 79.1 64.1" stroke="#FFD700" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Segment 4 (135-180deg) - Yellow highlight -->
+    <path d="M 79.1 64.1 A 27 27 0 0 1 60 72" stroke="#FFE44D" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Segment 5 (180-225deg) - Gold -->
+    <path d="M 60 72 A 27 27 0 0 1 40.9 64.1" stroke="#FFD700" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Segment 6 (225-270deg) - Yellow highlight -->
+    <path d="M 40.9 64.1 A 27 27 0 0 1 33 45" stroke="#FFE44D" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Segment 7 (270-315deg) - Gold -->
+    <path d="M 33 45 A 27 27 0 0 1 40.9 25.9" stroke="#FFD700" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Segment 8 (315-360deg) - Yellow highlight -->
+    <path d="M 40.9 25.9 A 27 27 0 0 1 60 18" stroke="#FFE44D" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Inner ring for depth -->
+    <circle cx="60" cy="45" r="23" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.5"/>
+  </g>
+  
+  <!-- Head (rendered last, in front of collar) -->
   <g>
     <!-- Head -->
     <circle cx="60" cy="40" r="25" fill="#F4A460"/>
-    <!-- Ears -->
-    <path d="M 45 25 L 50 15 L 55 25 Z" fill="#F4A460"/>
-    <path d="M 65 25 L 70 15 L 75 25 Z" fill="#F4A460"/>
-    <!-- Inner ears -->
-    <path d="M 47 22 L 50 17 L 53 22 Z" fill="#D2691E"/>
-    <path d="M 67 22 L 70 17 L 73 22 Z" fill="#D2691E"/>
+    <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+    <!-- Left ear - rounded triangle with wider base -->
+    <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="#F4A460"/>
+    <!-- Right ear - rounded triangle with wider base -->
+    <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="#F4A460"/>
+    <!-- Inner ears (rounded, bigger) -->
+    <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="#D2691E"/>
+    <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="#D2691E"/>
     <!-- Eyes -->
     <circle cx="55" cy="38" r="3" fill="#000"/>
     <circle cx="65" cy="38" r="3" fill="#000"/>
@@ -30,21 +65,14 @@
     <!-- Mouth -->
     <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
     <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <!-- Body -->
-    <ellipse cx="60" cy="70" rx="20" ry="18" fill="#F4A460"/>
-    <!-- Tail -->
-    <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="#F4A460" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Front paws -->
-    <ellipse cx="50" cy="85" rx="6" ry="8" fill="#F4A460"/>
-    <ellipse cx="70" cy="85" rx="6" ry="8" fill="#F4A460"/>
   </g>
   
-  <!-- Hind Paw (animated) -->
+  <!-- Front Paw (right side, reaching toward collar) -->
   <g>
-    <ellipse cx="60" cy="90" rx="8" ry="10" fill="#F4A460"/>
-    <circle cx="57" cy="92" r="2" fill="#D2691E"/>
-    <circle cx="60" cy="94" r="2" fill="#D2691E"/>
-    <circle cx="63" cy="92" r="2" fill="#D2691E"/>
+    <ellipse cx="78" cy="68" rx="7" ry="9" fill="#F4A460"/>
+    <!-- Paw pads -->
+    <circle cx="75" cy="70" r="2" fill="#D2691E"/>
+    <circle cx="78" cy="72" r="2" fill="#D2691E"/>
+    <circle cx="81" cy="70" r="2" fill="#D2691E"/>
   </g>
 </svg>
-
