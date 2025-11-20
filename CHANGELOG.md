@@ -31,7 +31,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Keyboard navigation compatibility
   - WCAG 2.1 Level AA compliant
 - Shadow DOM support for style isolation
-- Event system (start, stop, theme-changed, error)
+- Event system (start, stop, theme-changed, error, timeout, performance-measure)
+- Timeout detection for long-running loaders
+- Performance Observer integration for performance tracking
+- PII redaction utilities for analytics integration
+- Print placeholder text support
 - TypeScript definitions (JSDoc)
 - Documentation:
   - API reference

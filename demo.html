@@ -268,10 +268,70 @@
         style="margin-top: 1rem; padding: 1rem; background: #f8f8f8; border-radius: 4px"
       ></div>
       <div class="code-block" id="perf-code">
-        const loader = CatLoader('#performance-demo-container'); loader.start(); // Performance mark created:
-        loader-instanceId-start loader.stop(); // Performance measure created: loader-instanceId-dwell const measures =
-        performance.getEntriesByName('loader-instanceId-dwell', 'measure'); console.log('Dwell time:',
-        measures[0]?.duration, 'ms');
+        const loader = CatLoader('#performance-demo-container', { enablePerformanceObserver: true });
+        loader.start(); // Performance mark created: loader-instanceId-start
+        loader.stop(); // Performance measure created: loader-instanceId-dwell
+        const measures = performance.getEntriesByName('loader-instanceId-dwell', 'measure');
+        console.log('Dwell time:', measures[0]?.duration, 'ms');
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>13a. Timeout Feature</h2>
+      <p>Configure a timeout to detect when the loader runs longer than expected. Open browser console to see timeout event.</p>
+      <div class="button-group">
+        <button onclick="startTimeoutDemo()">Start Loader (5s timeout)</button>
+        <button onclick="stopTimeoutDemo()" id="stop-timeout-btn" disabled>Stop Loader</button>
+      </div>
+      <div class="loader-container" id="timeout-demo-container"></div>
+      <div
+        id="timeout-output"
+        style="margin-top: 1rem; padding: 1rem; background: #f8f8f8; border-radius: 4px"
+      ></div>
+      <div class="code-block" id="timeout-code">
+        const loader = CatLoader('#timeout-demo-container', {
+          size: 120,
+          timeout: 5000, // 5 seconds
+        });
+        loader.on('cat-loader-timeout', (payload) => {
+          console.warn('Loader timeout:', payload.duration, 'ms');
+        });
+        loader.start();
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>13b. PII Redaction</h2>
+      <p>Redact sensitive information before sending events to analytics. Open browser console to see redacted payloads.</p>
+      <div class="button-group">
+        <button onclick="startPIIRedactionDemo()">Start Loader with PII Redaction</button>
+        <button onclick="stopPIIRedactionDemo()" id="stop-pii-btn" disabled>Stop Loader</button>
+      </div>
+      <div class="loader-container" id="pii-demo-container"></div>
+      <div class="code-block" id="pii-code">
+        import { redactPII, createRedactedEventHandler } from 'cat-loader/react';
+        
+        // Option 1: Manual redaction
+        const redacted = redactPII(payload, {
+          hashInstanceId: true,
+          fieldsToRedact: ['userId', 'sessionId'],
+        });
+        
+        // Option 2: Create event handler with redaction
+        const redactedHandler = createRedactedEventHandler({
+          hashInstanceId: true,
+          fieldsToRedact: ['userId'],
+        });
+        
+        const loader = CatLoader('#pii-demo-container', {
+          size: 120,
+          onEvent: (eventName, payload) => {
+            const { payload: redacted } = redactedHandler(eventName, payload);
+            console.log('Redacted event:', eventName, redacted);
+            // analytics.track(`cat-loader-${eventName}`, redacted);
+          },
+        });
+        loader.start();
       </div>
     </div>
 
@@ -514,6 +574,7 @@
           size: 120,
           theme: 'auto',
           label: 'Performance demo',
+          enablePerformanceObserver: true,
         });
         performanceDemoLoader.start();
         document.getElementById('stop-perf-btn').disabled = false;
@@ -563,10 +624,130 @@
           document.getElementById('stop-print-btn').disabled = true;
         }
       };
+
+      // Timeout demo
+      let timeoutDemoLoader = null;
+      window.startTimeoutDemo = function () {
+        if (timeoutDemoLoader) {
+          timeoutDemoLoader.destroy();
+        }
+        timeoutDemoLoader = CatLoader('#timeout-demo-container', {
+          size: 120,
+          theme: 'auto',
+          label: 'Timeout demo (5s)',
+          timeout: 5000,
+        });
+        timeoutDemoLoader.on('cat-loader-timeout', (payload) => {
+          console.warn('[Timeout Demo] Loader timeout:', payload.duration, 'ms');
+          const output = document.getElementById('timeout-output');
+          if (output) {
+            output.innerHTML = `<strong>Timeout Event Fired!</strong><br>Instance ID: ${payload.instanceId}<br>Duration: ${Math.round(payload.duration)}ms<br>Timeout: ${payload.timeout}ms`;
+          }
+        });
+        timeoutDemoLoader.start();
+        document.getElementById('stop-timeout-btn').disabled = false;
+      };
+
+      window.stopTimeoutDemo = function () {
+        if (timeoutDemoLoader) {
+          timeoutDemoLoader.stop();
+          document.getElementById('stop-timeout-btn').disabled = true;
+        }
+      };
+
+      // PII Redaction demo
+      let piiDemoLoader = null;
+      window.startPIIRedactionDemo = function () {
+        if (piiDemoLoader) {
+          piiDemoLoader.destroy();
+        }
+        
+        // Simulate PII redaction (in real app, import from cat-loader/react)
+        const createRedactedEventHandler = (options) => {
+          const hashString = (str) => {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+              const char = str.charCodeAt(i);
+              hash = (hash << 5) - hash + char;
+              hash = hash & hash;
+            }
+            return Math.abs(hash).toString(36);
+          };
+          
+          return (eventName, payload) => {
+            const redacted = { ...payload };
+            if (options.hashInstanceId && redacted.instanceId) {
+              redacted.instanceId = hashString(redacted.instanceId);
+            }
+            if (options.fieldsToRedact) {
+              options.fieldsToRedact.forEach((field) => {
+                if (field in redacted) {
+                  delete redacted[field];
+                }
+              });
+            }
+            console.log('[PII Redaction Demo] Original:', payload);
+            console.log('[PII Redaction Demo] Redacted:', redacted);
+            return { eventName, payload: redacted };
+          };
+        };
+        
+        const redactedHandler = createRedactedEventHandler({
+          hashInstanceId: true,
+          fieldsToRedact: ['userId', 'sessionId'],
+        });
+        
+        piiDemoLoader = CatLoader('#pii-demo-container', {
+          size: 120,
+          theme: 'auto',
+          label: 'PII Redaction demo',
+          onEvent: (eventName, payload) => {
+            // Simulate adding PII fields
+            const payloadWithPII = {
+              ...payload,
+              userId: 'user-12345',
+              sessionId: 'session-67890',
+            };
+            const { payload: redacted } = redactedHandler(eventName, payloadWithPII);
+            console.log('[PII Redaction Demo] Event:', eventName);
+            console.log('[PII Redaction Demo] Redacted payload:', redacted);
+          },
+        });
+        piiDemoLoader.start();
+        document.getElementById('stop-pii-btn').disabled = false;
+      };
+
+      window.stopPIIRedactionDemo = function () {
+        if (piiDemoLoader) {
+          piiDemoLoader.stop();
+          document.getElementById('stop-pii-btn').disabled = true;
+        }
+      };
     </script>
 
     <div class="demo-section">
-      <h2>14. Framework Wrappers - React</h2>
+      <h2>14. Timeout Feature</h2>
+      <p>Configure a timeout to detect when the loader runs longer than expected:</p>
+      <div class="code-block">
+        const loader = CatLoader('#container', { size: 120, timeout: 5000 }); loader.on('cat-loader-timeout',
+        (payload) => { console.warn('Loader timeout:', payload.duration, 'ms'); }); loader.start();
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>15. PII Redaction</h2>
+      <p>Redact sensitive information before sending events to analytics:</p>
+      <div class="code-block">
+        import { redactPII, createRedactedEventHandler } from 'cat-loader/react'; const redactedHandler =
+        createRedactedEventHandler({ hashInstanceId: true, fieldsToRedact: ['userId', 'sessionId'], }); const loader =
+        CatLoader('#container', { size: 120, onEvent: (eventName, payload) => { const { payload: redacted } =
+        redactedHandler(eventName, payload); analytics.track(`cat-loader-${eventName}`, redacted); }, });
+        loader.start();
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>16. Framework Wrappers - React</h2>
       <p>React component with optional features:</p>
       <div class="code-block">
         import { CatLoader } from 'cat-loader/react'; function App() { return ( &lt;CatLoader size={120} theme="auto"
@@ -589,7 +770,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>15. Framework Wrappers - Vue 3</h2>
+      <h2>17. Framework Wrappers - Vue 3</h2>
       <p>Vue component with optional features:</p>
       <div class="code-block">
         &lt;template&gt; &lt;CatLoader :size="120" theme="auto" label="Loading..." :timeout="5000"
@@ -614,7 +795,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>16. Framework Wrappers - Angular</h2>
+      <h2>18. Framework Wrappers - Angular</h2>
       <p>Angular component with optional features:</p>
       <div class="code-block">
         import { CatLoaderComponent } from 'cat-loader/angular'; @Component({ template: ` &lt;cat-loader [size]="120"
@@ -632,7 +813,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>17. Print Styles & Placeholder Text</h2>
+      <h2>19. Print Styles & Placeholder Text</h2>
       <p>Loaders are automatically hidden when printing. Use Ctrl+P (or Cmd+P on Mac) to see print preview.</p>
       <p>Optional placeholder text can be shown in print mode:</p>
       <div class="button-group">
@@ -656,7 +837,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>18. Static Fallback Asset</h2>
+      <h2>20. Static Fallback Asset</h2>
       <p>For no-JavaScript contexts (e.g., CSP-restricted emails), use the static fallback SVG:</p>
       <div class="loader-container" style="background: white">
         <img src="./assets/fallback.svg" alt="Loading..." width="120" height="120" />
@@ -669,7 +850,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>19. Media Query Support</h2>
+      <h2>21. Media Query Support</h2>
       <p>The loader automatically respects user accessibility preferences. Use browser DevTools to test:</p>
       <ul>
         <li><strong>prefers-contrast: more</strong> - Increases contrast ratios and adds stroke outlines</li>
@@ -693,7 +874,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>20. Visual Regression Test Scenarios</h2>
+      <h2>22. Visual Regression Test Scenarios</h2>
       <p>This section showcases all scenarios covered by visual regression tests:</p>
 
       <h3>Theme Variations</h3>
@@ -739,7 +920,7 @@
     </div>
 
     <div class="demo-section">
-      <h2>21. CI/CD Quality Gates</h2>
+      <h2>23. CI/CD Quality Gates</h2>
       <p>This project uses comprehensive CI/CD quality gates:</p>
       <ul>
         <li><strong>Lint:</strong> ESLint with complexity rules (max complexity: 15, max depth: 4)</li>
