@@ -32,13 +32,14 @@ Refactor the loader from the current **halo + hind paw scratching** design to th
 
 1. Cat raises front paw
 2. Paw extends toward collar edge
-3. Small, deliberate push/nudge on collar
-4. Collar shifts, bounces, or wobbles gently (plush texture response)
-5. Cat relaxes paw
-6. Brief pause
-7. Repeat cycle (~1.2-1.5 seconds per cycle)
+3. Small, deliberate push against the collar edge
+4. Each push causes the collar to rotate around the cat's neck in small increments (45° per cycle)
+5. Collar wobbles slightly as it rotates, emphasizing its soft, cushioned material
+6. Cat relaxes paw
+7. Brief pause
+8. Repeat cycle (~1.2-1.5 seconds per cycle)
 
-**Feel:** Cute, slightly clumsy, endearing - cat trying to understand/reposition the soft collar
+**Feel:** Cute, slightly clumsy, endearing - cat repeatedly nudging the collar to keep it spinning, as if trying to adjust or play with it. The continuous rotation creates a charming, playful loading indicator.
 
 ---
 

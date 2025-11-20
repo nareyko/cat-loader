@@ -12,7 +12,8 @@
   /* Color Tokens - Light Mode (default) */
   --cat-color-fur-primary: #f4a460;
   --cat-color-fur-shadow: #d2691e;
-  --cat-color-halo-glow: #ffd700;
+  --cat-color-collar-base: #ffd700;
+  --cat-color-collar-highlight: #ffe44d;
   --cat-color-background-overlay: rgba(0, 0, 0, 0.1);
   --cat-color-label-text: #333333;
 
@@ -51,7 +52,8 @@
 .cat-loader--light {
   --cat-color-fur-primary: #f4a460;
   --cat-color-fur-shadow: #d2691e;
-  --cat-color-halo-glow: #ffd700;
+  --cat-color-collar-base: #ffd700;
+  --cat-color-collar-highlight: #ffe44d;
   --cat-color-background-overlay: rgba(0, 0, 0, 0.1);
   --cat-color-label-text: #333333;
 }
@@ -60,7 +62,8 @@
 .cat-loader--dark {
   --cat-color-fur-primary: #e8956f;
   --cat-color-fur-shadow: #cd853f;
-  --cat-color-halo-glow: #ffa500;
+  --cat-color-collar-base: #ffa500;
+  --cat-color-collar-highlight: #ffb84d;
   --cat-color-background-overlay: rgba(255, 255, 255, 0.1);
   --cat-color-label-text: #e0e0e0;
 }
@@ -88,14 +91,16 @@
   .cat-loader--light {
     --cat-color-fur-primary: #d2691e;
     --cat-color-fur-shadow: #8b4513;
-    --cat-color-halo-glow: #ff8c00;
+    --cat-color-collar-base: #ff8c00;
+    --cat-color-collar-highlight: #ffa500;
     --cat-color-label-text: #000000;
   }
 
   .cat-loader--dark {
     --cat-color-fur-primary: #ffa500;
     --cat-color-fur-shadow: #ff8c00;
-    --cat-color-halo-glow: #ffd700;
+    --cat-color-collar-base: #ffd700;
+  --cat-color-collar-highlight: #ffe44d;
     --cat-color-label-text: #ffffff;
   }
 
@@ -106,14 +111,14 @@
   }
 }
 
-/* Prefers Reduced Transparency - Reduce halo blur */
+/* Prefers Reduced Transparency - Reduce collar blur */
 @media (prefers-reduced-transparency: reduce) {
-  .cat-loader__halo {
+  .cat-loader__collar {
     opacity: 0.8 !important;
     filter: none !important;
   }
 
-  .cat-loader__halo circle {
+  .cat-loader__collar circle {
     filter: none !important;
   }
 }

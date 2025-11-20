@@ -101,17 +101,14 @@ function createCatSVG(size) {
   return `
     <svg class="cat-loader__svg" viewBox="${viewBox}" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
-        <filter id="halo-glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
           <feMerge>
             <feMergeNode in="coloredBlur"/>
             <feMergeNode in="SourceGraphic"/>
           </feMerge>
         </filter>
       </defs>
-      
-      <!-- Halo -->
-      <circle class="cat-loader__halo" cx="60" cy="40" r="35" fill="var(--cat-color-halo-glow, #FFD700)" opacity="0.6" filter="url(#halo-glow)"/>
       
       <!-- Cat Body -->
       <g class="cat-loader__body">
@@ -135,17 +132,28 @@ function createCatSVG(size) {
         <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"/>
         <!-- Tail -->
         <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Front paws -->
+        <!-- Hind paws (static) -->
         <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"/>
         <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"/>
       </g>
       
-      <!-- Hind Paw (animated) -->
-      <g class="cat-loader__paw" transform-origin="60 90">
-        <ellipse cx="60" cy="90" rx="8" ry="10" fill="var(--cat-color-fur-primary, #F4A460)"/>
-        <circle cx="57" cy="92" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
-        <circle cx="60" cy="94" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
-        <circle cx="63" cy="92" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+      <!-- Protective Collar (around neck) -->
+      <g class="cat-loader__collar" transform-origin="60 55">
+        <!-- Outer ring -->
+        <circle cx="60" cy="55" r="28" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="6" opacity="0.8" filter="url(#collar-glow)"/>
+        <!-- Inner padding (plush appearance) -->
+        <circle cx="60" cy="55" r="24" fill="var(--cat-color-collar-base, #FFD700)" opacity="0.6"/>
+        <!-- Highlight -->
+        <circle cx="60" cy="52" r="22" fill="var(--cat-color-collar-highlight, #FFE44D)" opacity="0.4"/>
+      </g>
+      
+      <!-- Front Paw (animated - right paw) -->
+      <g class="cat-loader__paw" transform-origin="70 75">
+        <ellipse cx="70" cy="75" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"/>
+        <!-- Paw pads -->
+        <circle cx="67" cy="77" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <circle cx="70" cy="79" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
+        <circle cx="73" cy="77" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"/>
       </g>
     </svg>
   `;
@@ -161,29 +169,51 @@ function createAnimationCSS(animationSpeed) {
   const duration = baseDuration / animationSpeed;
 
   return `
-    @keyframes paw-scratch {
+    @keyframes paw-nudge {
       0%, 100% {
-        transform: rotate(0deg) translateY(0);
+        transform: translateY(0) translateX(0) rotate(0deg);
       }
-      25% {
-        transform: rotate(15deg) translateY(-5px);
+      20% {
+        transform: translateY(-8px) translateX(-2px) rotate(-10deg);
+      }
+      40% {
+        transform: translateY(-12px) translateX(-4px) rotate(-15deg);
       }
       50% {
-        transform: rotate(0deg) translateY(-8px);
+        transform: translateY(-10px) translateX(-3px) rotate(-12deg);
       }
-      75% {
-        transform: rotate(-15deg) translateY(-5px);
+      60% {
+        transform: translateY(-8px) translateX(-2px) rotate(-8deg);
+      }
+      80% {
+        transform: translateY(-4px) translateX(-1px) rotate(-4deg);
       }
     }
     
-    @keyframes halo-pulse {
-      0%, 100% {
-        opacity: 0.4;
-        transform: scale(1);
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
       }
-      50% {
-        opacity: 0.8;
-        transform: scale(1.1);
+      100% {
+        transform: rotate(45deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
       }
     }
     
@@ -197,11 +227,14 @@ function createAnimationCSS(animationSpeed) {
     }
     
     .cat-loader__paw {
-      animation: paw-scratch ${duration}ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+      animation: paw-nudge ${duration}ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
     }
     
-    .cat-loader__halo {
-      animation: halo-pulse ${duration * 1.5}ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    .cat-loader__collar {
+      animation: 
+        collar-rotate ${duration}ms linear infinite,
+        collar-wobble ${duration}ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+      animation-delay: ${duration * 0.4}ms;
     }
     
     .cat-loader__body {
@@ -212,9 +245,9 @@ function createAnimationCSS(animationSpeed) {
       .cat-loader__paw {
         animation-duration: ${duration * 3}ms;
       }
-      .cat-loader__halo {
-        animation-duration: ${duration * 4}ms;
-        opacity: 0.5;
+      .cat-loader__collar {
+        animation: collar-rotate ${duration * 3}ms linear infinite;
+        animation-delay: ${duration * 1.2}ms;
       }
       .cat-loader__body {
         animation: none;
@@ -242,14 +275,15 @@ function createAnimationCSS(animationSpeed) {
       .cat-loader__paw,
       .cat-loader__body circle,
       .cat-loader__body ellipse,
-      .cat-loader__body path {
+      .cat-loader__body path,
+      .cat-loader__collar circle {
         stroke: currentColor;
         stroke-width: 2;
       }
     }
     
     @media (prefers-reduced-transparency: reduce) {
-      .cat-loader__halo {
+      .cat-loader__collar {
         opacity: 0.8 !important;
         filter: none !important;
       }

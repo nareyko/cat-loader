@@ -269,11 +269,12 @@ Both APIs share the same underlying implementation and configuration options.
 
 ## Animation Details
 
-1. **Front paw nudge**: CSS keyframes for paw raising, extending toward collar, gentle nudge/tap motion, then relaxing back down. The paw should have a small, deliberate push motion when contacting the collar edge.
-2. **Collar wobble**: After being nudged, the collar should shift, bounce, or wobble gently due to its plush texture. Use transform (translate, rotate) and easing to create a soft, bouncy response.
-3. **Cat body micro-motion**: Subtle up/down bob (2-3px) synced with paw movement; optional tail sway or head tilt during interaction.
-4. **Animation loop**: The cycle repeats: paw raises → nudges collar → collar wobbles → paw relaxes → brief pause → repeat. Total cycle duration ~1.2-1.5 seconds.
-5. Use `prefers-reduced-motion` media query to reduce animations (slow paw movement, minimize collar wobble, remove bobbing).
+1. **Front paw nudge**: CSS keyframes for paw raising, extending toward collar edge, pushing against the collar with a small, deliberate motion, then relaxing back down. The paw should have a clear push motion when contacting the collar edge.
+2. **Collar rotation**: Each paw push causes the collar to rotate around the cat's neck in small increments (45° per cycle). The collar rotates continuously, creating a smooth spinning effect. The rotation uses `transform: rotate()` with the transform-origin set to the collar center (cat's neck position).
+3. **Collar wobble**: As the collar rotates, it wobbles slightly due to its plush, cushioned material. The wobble is a secondary animation that emphasizes the soft texture. Use transform (translate) with elastic easing, combined with the rotation animation.
+4. **Cat body micro-motion**: Subtle up/down bob (2-3px) synced with paw movement; optional tail sway or head tilt during interaction.
+5. **Animation loop**: The cycle repeats: paw raises → pushes collar edge → collar rotates increment (45°) and wobbles → paw relaxes → brief pause → repeat. The collar continuously rotates, creating a charming loop where the cat repeatedly nudges the collar to keep it spinning. Total cycle duration ~1.2-1.5 seconds.
+6. Use `prefers-reduced-motion` media query to reduce animations (slow paw movement, slow collar rotation, disable collar wobble, remove bobbing).
 
 ## Asset Strategy
 
@@ -650,10 +651,11 @@ The loader design has been updated to feature a **protective collar interaction*
 
 ### Animation Details
 
-- **Paw Motion:** Front paw raises, extends toward collar edge, performs small deliberate push/nudge, then relaxes back down
-- **Collar Response:** After nudge, collar shifts, bounces, or wobbles gently due to plush texture (elastic easing, soft bounce)
-- **Cycle Duration:** ~1.2-1.5 seconds per complete cycle
-- **Feel:** Cute, slightly clumsy, endearing - cat trying to understand/reposition the collar
+- **Paw Motion:** Front paw raises, extends toward collar edge, performs small deliberate push against the collar, then relaxes back down
+- **Collar Rotation:** Each paw push causes the collar to rotate around the cat's neck in small increments (45° per cycle). The collar rotates continuously, creating a smooth spinning effect. The rotation is smooth and incremental, making it clear that each nudge is causing the rotation.
+- **Collar Wobble:** As the collar rotates, it wobbles slightly due to its plush, cushioned material. The wobble emphasizes the soft texture and happens simultaneously with the rotation.
+- **Cycle Duration:** ~1.2-1.5 seconds per complete cycle (paw nudge cycle)
+- **Feel:** Cute, slightly clumsy, endearing - cat repeatedly nudging the collar to keep it spinning, as if trying to adjust or play with it. The continuous rotation creates a charming, playful loading indicator.
 
 ### Implementation Checklist - What Needs to Be Done
 
@@ -668,16 +670,17 @@ The loader design has been updated to feature a **protective collar interaction*
 - [ ] Update static fallback SVG (`assets/fallback.svg`) to show collar instead of halo
 - [ ] Test SVG rendering at all sizes (80px, 120px, 160px, etc.)
 
-#### Category 2: Animation Refactoring (8 tasks)
+#### Category 2: Animation Refactoring (9 tasks)
 
 - [ ] Remove `@keyframes paw-scratch` animation
-- [ ] Create `@keyframes paw-nudge` (front paw raise, nudge, relax sequence)
-- [ ] Create `@keyframes collar-wobble` for collar bounce/wobble after nudge
+- [ ] Create `@keyframes paw-nudge` (front paw raise, push against collar, relax sequence)
+- [ ] Create `@keyframes collar-rotate` for collar rotation around neck (45° per cycle)
+- [ ] Create `@keyframes collar-wobble` for collar wobble while rotating
 - [ ] Update `createAnimationCSS()` function with new keyframes
 - [ ] Update `.cat-loader__paw` class to use `paw-nudge` instead of `paw-scratch`
-- [ ] Add `.cat-loader__collar` class with `collar-wobble` animation
-- [ ] Sync animations (paw nudge triggers collar wobble with proper timing)
-- [ ] Update `prefers-reduced-motion` handling for new animations
+- [ ] Add `.cat-loader__collar` class with both `collar-rotate` and `collar-wobble` animations
+- [ ] Sync animations (paw nudge triggers collar rotation increment and wobble with proper timing)
+- [ ] Update `prefers-reduced-motion` handling for new animations (slow rotation, disable wobble)
 
 #### Category 3: CSS Token Updates (6 tasks)
 

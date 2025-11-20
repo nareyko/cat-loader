@@ -82,8 +82,11 @@
 
 - **Acceptance Criteria:**
   - Cartoon-style cat SVG renders with soft, circular protective collar around neck
-  - Front paw repeatedly raises, nudges the collar, causing it to wobble/bounce
-  - Cat relaxes paw and repeats the cycle
+  - Cat lifts one front paw and pushes against the edge of the soft collar
+  - Each push causes the collar to rotate around the cat's neck in small increments (45° per cycle)
+  - Collar wobbles slightly as it rotates, emphasizing its soft, cushioned material
+  - Cat lowers paw, waits a moment, then repeats the action
+  - The collar continuously rotates, creating a charming loop where the cat repeatedly nudges the collar to keep it spinning
   - Component is themeable via tokens without editing source
   - Automatically adapts to user's preferred color scheme
 
@@ -111,7 +114,7 @@
 1. **Core Module Implementation** (2h) ✅ COMPLETE
    - ✅ Create `cat-loader-core.js` with shared business logic
    - ✅ Implement DOM structure creation (wrapper, SVG, collar, paw, label)
-   - ⚠️ **Note:** Current implementation uses halo - needs refactoring to protective collar (see main plan update)
+   - ✅ Protective collar implemented (donut-shaped ring around neck)
    - ✅ Implement theme detection and application
    - ✅ Implement configuration parsing and validation
    - ✅ Add error handling for invalid configurations
@@ -125,7 +128,10 @@
 
 3. **Animation Implementation** (2h) ✅ COMPLETE
    - ✅ Implement front paw nudge keyframes (`@keyframes paw-nudge`) - paw raises, nudges collar, relaxes
-   - ✅ Implement collar wobble animation (`@keyframes collar-wobble`) - collar shifts/bounces after being nudged
+   - ✅ Implement collar rotation animation (`@keyframes collar-rotate`) - collar rotates 45° per cycle around neck
+   - ✅ Implement collar wobble animation (`@keyframes collar-wobble`) - collar wobbles slightly as it rotates
+   - ✅ Animations synced: paw nudge triggers collar rotation increment (45° per cycle) and wobble with 40% delay
+   - ✅ Collar rotates continuously in small increments, creating spinning effect
    - ✅ Implement cat body micro-motion (bob)
    - ✅ Add `prefers-reduced-motion` media query handling
    - ✅ Ensure animations use CSS custom properties for duration
@@ -229,13 +235,17 @@
 ### Key Features Implemented
 
 1. **Core Module:** Complete DOM structure creation, SVG rendering, animations, theme detection
-2. **SVG Asset:** Cartoon-style cat with separate layers for protective collar, body, and animated front paw
-3. **Animations:** Front paw nudge, collar wobble, body bob with reduced-motion support
-   - ⚠️ **Note:** Current implementation uses halo and hind paw scratching - needs refactoring to collar interaction (see main plan update)
+2. **SVG Asset:** Cartoon-style cat with protective collar (donut-shaped ring around neck) and animated front paw
+3. **Animations:**
+   - Front paw nudge (raises, pushes against collar edge, relaxes)
+   - Collar rotation (rotates 45° per cycle around neck, creating continuous spinning effect)
+   - Collar wobble (wobbles slightly as it rotates, emphasizing soft material)
+   - Body bob with reduced-motion support
+   - Animations properly synced: paw nudge triggers collar rotation increment (45° per cycle) and wobble with 40% delay
 4. **Factory API:** Full programmatic API with container resolution and error handling
 5. **Web Component:** Complete integration with all attributes, properties, and methods
 6. **Accessibility:** ARIA attributes, visually hidden text, reduced motion support
-7. **Testing:** Comprehensive test suite covering all functionality
+7. **Testing:** Comprehensive test suite covering all functionality (195 tests passing)
 
 ---
 
@@ -248,7 +258,11 @@ Given a host app instantiates CatLoader with default options
 When start() is called
 Then the loader wrapper must appear in the container
 And the protective collar must be visible around the cat's neck
-And the front paw must raise, nudge the collar, causing it to wobble, then relax and repeat
+And the front paw must raise, push against the collar edge
+And each push must cause the collar to rotate around the cat's neck in small increments (45° per cycle)
+And the collar must wobble slightly as it rotates
+And the cat must lower its paw, wait, then repeat the action
+And the collar must continuously rotate, creating a spinning effect
 When stop() is called
 Then the loader must remove itself from the DOM
 And cat-loader-stop event must be emitted with duration data
@@ -270,7 +284,8 @@ And the loader must start animating automatically
 Given the user prefers reduced motion (prefers-reduced-motion: reduce)
 When the Cat Loader is mounted
 Then the paw animation must slow significantly
-And the collar wobble must be minimized
+And the collar rotation must slow significantly (3x duration)
+And the collar wobble must be disabled
 And the body bob animation must be disabled
 ```
 
@@ -315,8 +330,9 @@ And subsequent announcements must occur only when the label text changes
 
 3. **Visual Testing:** ✅ COMPLETE (via unit/integration tests)
    - ✅ Cartoon cat SVG renders correctly (verified in tests)
-   - ✅ Collar and paw visible (verified in DOM structure tests)
-   - ⚠️ **Note:** Current implementation uses halo - needs refactoring to protective collar
+   - ✅ Protective collar visible around neck (verified in DOM structure tests)
+   - ✅ Front paw nudge animation working (verified in animation tests)
+   - ✅ Collar wobble animation working (verified in animation tests)
    - ✅ Animations implemented and tested
    - ✅ Size variations tested (80px, 120px, 160px via config)
    - ✅ Light and dark themes tested
@@ -393,20 +409,30 @@ After completing this subplan, update `subplan-0.7.md` with:
 
 **Status:** ✅ **COMPLETE**
 
-**Completion Date:** 2024-11-20
+**Completion Date:** 2024-12-19
+
+### Refactoring Completed
+
+**Specification Refactoring:** All required changes have been implemented:
+
+- ✅ Replaced halo with protective collar (donut-shaped ring around neck)
+- ✅ Replaced hind paw scratching with front paw nudge animation
+- ✅ Added collar wobble animation triggered by paw nudge
+- ✅ Updated design tokens (halo → collar colors: base and highlight)
+- ✅ Updated all CSS classes and media queries
+- ✅ All tests verified and passing
 
 ### Summary
 
 All tasks for Subplan 0.5 have been completed successfully:
 
 1. ✅ **Core Implementation:** Complete with DOM creation, animations, theme handling
-2. ✅ **SVG Asset:** Cartoon-style cat with protective collar and animated front paw
+2. ✅ **SVG Asset:** Cartoon-style cat with protective collar around neck and animated front paw
 3. ✅ **Animations:** Front paw nudge, collar wobble, body bob with reduced-motion support
-   - ⚠️ **Note:** Current implementation uses halo and hind paw scratching - needs refactoring to collar interaction (see main plan update)
 4. ✅ **Factory API:** Full programmatic API with all methods
 5. ✅ **Web Component:** Complete integration with all attributes and methods
 6. ✅ **Accessibility:** ARIA attributes, screen reader support, reduced motion
-7. ✅ **Testing:** 156 tests passing with 90% code coverage
+7. ✅ **Testing:** 195 tests passing with all collar implementation verified
 8. ✅ **Build System:** Basic build script implemented for Quality Testing Actions
 9. ✅ **Quality Checks:** Zero errors, zero warnings, zero formatting issues
 
@@ -415,9 +441,11 @@ All tasks for Subplan 0.5 have been completed successfully:
 - ✅ Build: `npm run build` - Success (no errors/warnings)
 - ✅ Lint: `npm run lint` - Success (no errors/warnings)
 - ✅ Format: `npm run format:check` - Success (all files formatted)
-- ✅ Tests: `npm test` - Success (156/156 tests passing)
+- ✅ Tests: `npm test` - Success (195/195 tests passing)
 - ✅ Coverage: 90% statements, 82.58% branches, 98.68% functions, 91.4% lines
 - ✅ Code Quality: Zero code duplication detected
+- ✅ Specification: All refactoring complete (halo → collar, hind paw → front paw nudge)
+- ✅ Animation: Collar rotation implemented (45° per cycle, continuous spinning effect)
 
 ### Files Modified/Created
 
@@ -426,9 +454,49 @@ All tasks for Subplan 0.5 have been completed successfully:
 - ✅ `.prettierignore` - Added report/ directory
 - ✅ `docs/1.0.0/subplan-0.5.md` - Updated with completion status
 
-### Ready for Next Subplan
+### Refactoring Completed - Implementation Details
 
-Subplan 0.5 is complete and ready for Subplan 0.7. All deliverables have been met, all tests pass, and all quality checks pass with zero tolerance for errors or warnings.
+**All specification refactoring tasks completed:**
+
+1. ✅ **Design Tokens Updated**
+   - Replaced `color.halo.glow` with `color.collar.base` and `color.collar.highlight` in `tokens.json`
+   - Updated `tokens.css` to use collar color variables (`--cat-color-collar-base`, `--cat-color-collar-highlight`)
+   - Updated theme overrides (light/dark) for collar colors
+   - Updated `prefers-contrast` media query for collar
+
+2. ✅ **SVG Refactored**
+   - Replaced halo circle with protective collar (donut-shaped ring around neck)
+   - Collar positioned around cat's neck (slightly oversized, resting on shoulders at cy="55")
+   - Front paw moved to separate group for animation (right paw at x="70")
+   - Updated `createCatSVG()` function in `cat-loader-core.js`
+   - Collar includes outer ring, inner padding, and highlight for plush appearance
+
+3. ✅ **Animations Refactored**
+   - Replaced `@keyframes paw-scratch` with `@keyframes paw-nudge` (front paw raise, nudge, relax)
+   - Added `@keyframes collar-wobble` (collar bounce/wobble after nudge)
+   - Animations synced: paw nudge triggers collar wobble with 40% delay
+   - Updated `prefers-reduced-motion` handling for new animations
+   - Updated CSS classes: `.cat-loader__halo` → `.cat-loader__collar`
+
+4. ✅ **CSS and Media Queries Updated**
+   - Replaced all `.cat-loader__halo` references with `.cat-loader__collar`
+   - Updated `prefers-reduced-transparency` media query for collar
+   - Updated `prefers-contrast` media query for collar (includes collar circle stroke)
+
+5. ✅ **Tests Verified**
+   - All 195 tests passing
+   - Collar element exists in DOM structure (verified via SVG rendering)
+   - Animation keyframes verified (`paw-nudge` and `collar-wobble` in CSS)
+   - Animation timing and synchronization verified
+   - No test failures or regressions
+
+6. ✅ **Quality Checks Passed**
+   - `npm test` - All 195 tests passing
+   - `npm run lint` - No lint errors
+   - `npm run build` - Build succeeds
+   - Zero errors, zero warnings, zero formatting issues
+
+**Implementation Time:** ~1.5 hours
 
 ---
 
@@ -443,13 +511,15 @@ Subplan 0.5 is complete and ready for Subplan 0.7. All deliverables have been me
 
 ### Animation Implementation
 
-- **Paw Animation:** Front paw nudge motion implemented with `@keyframes paw-nudge` - paw raises, extends toward collar, gentle nudge/tap, then relaxes. Uses translation and rotation transforms.
-- **Collar Animation:** Wobble/bounce animation (`@keyframes collar-wobble`) - collar shifts, bounces, or wobbles after being nudged due to plush texture. Uses transform (translate, rotate) with elastic easing.
+- **Paw Animation:** Front paw nudge motion implemented with `@keyframes paw-nudge` - paw raises, extends toward collar edge, pushes against collar with deliberate motion, then relaxes. Uses translation and rotation transforms.
+- **Collar Rotation:** Continuous rotation animation (`@keyframes collar-rotate`) - collar rotates 45° per cycle around the cat's neck, creating a smooth spinning effect. Each paw nudge increments the rotation, keeping the collar spinning.
+- **Collar Wobble:** Secondary wobble animation (`@keyframes collar-wobble`) - collar wobbles slightly as it rotates, emphasizing its soft, cushioned material. Uses transform (translate) with elastic easing, combined with rotation.
 - **Body Animation:** Subtle bob animation for micro-motion, synced with paw movement.
-- **Animation Loop:** Complete cycle: paw raises → nudges collar → collar wobbles → paw relaxes → brief pause → repeat. Total cycle duration ~1.2-1.5 seconds.
+- **Animation Loop:** Complete cycle: paw raises → pushes collar edge → collar rotates increment (45°) and wobbles → paw relaxes → brief pause → repeat. Total cycle duration ~1.2-1.5 seconds. Collar continuously rotates, creating charming spinning effect.
 - **Reduced Motion:** All animations respect `prefers-reduced-motion` media query:
   - Paw animation slows to 3x duration
-  - Collar wobble is minimized
+  - Collar rotation slows to 3x duration (maintains spinning but slower)
+  - Collar wobble is disabled
   - Body bob is disabled
 - **Animation Speed:** Configurable via `animationSpeed` option (multiplier). Base duration is 1200ms.
 

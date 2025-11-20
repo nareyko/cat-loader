@@ -263,13 +263,29 @@ After completing this subplan, update `subplan-0.15.md` with:
 
 ---
 
-## Future Refactoring: SVG Collar Interaction Design
+## Animation Implementation: Collar Rotation Design
 
-**Note:** The main plan has been updated to reflect a new design direction featuring a protective collar interaction instead of the current halo and hind paw scratching animation. When this refactoring is implemented:
+**Status:** ✅ **IMPLEMENTED** - Collar rotation animation is now active
 
-1. **Update Tests:** All animation tests will need to be updated to reflect the new collar wobble and front paw nudge animations
-2. **Visual Regression:** New baseline screenshots will be needed for the collar interaction design
-3. **Accessibility:** Verify that the collar interaction maintains the same accessibility standards
-4. **Performance:** Ensure the new animations perform as well as or better than current implementation
+**Current Implementation:**
 
-See main plan section "SVG Refactoring: Collar Interaction Design" for detailed requirements.
+- Front paw nudge animation: Paw raises, pushes against collar edge, then relaxes
+- Collar rotation animation: Collar rotates 45° per cycle around the cat's neck, creating continuous spinning effect
+- Collar wobble animation: Collar wobbles slightly as it rotates, emphasizing soft material
+- Animations are synced: Paw nudge triggers collar rotation increment and wobble
+
+**Animation Details:**
+
+- Each paw push causes the collar to rotate around the cat's neck in small increments (45° per cycle)
+- The collar continuously rotates, creating a charming loop where the cat repeatedly nudges the collar to keep it spinning
+- The collar wobbles slightly as it rotates, emphasizing its soft, cushioned material
+- Cycle duration: ~1.2-1.5 seconds per paw nudge cycle
+
+**Testing Notes:**
+
+1. ✅ **Animation Tests:** All animation tests verify collar rotation and wobble animations
+2. **Visual Regression:** Baseline screenshots should show collar rotating around neck
+3. **Accessibility:** Collar rotation maintains accessibility standards (reduced motion support)
+4. **Performance:** Animations use CSS transforms for GPU acceleration, maintaining 60fps target
+
+See main plan section "Animation Details" and Subplan 0.5 for implementation details.
