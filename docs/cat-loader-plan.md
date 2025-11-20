@@ -2,15 +2,15 @@
 
 ## Objective
 
-Create a reusable JavaScript loader component that depicts a cat with a soft, round halo around its head while the cat rotates its hind paw in a circular motion as if trying to scratch itself. The loader should be lightweight, framework-agnostic (vanilla JS + CSS), and embeddable in any page/module.
+Create a reusable JavaScript loader component that depicts a cat wearing a soft, circular protective collar (a padded ring around its neck) while the cat repeatedly raises its front paw to nudge or tap the collar, causing it to wobble and bounce gently. The loader should be lightweight, framework-agnostic (vanilla JS + CSS), and embeddable in any page/module.
 
 ## User Stories
 
 ### Story 1: As a product designer, I want the loader to communicate "loading" through a playful cat animation so that users feel engaged during wait times.
 
 - Acceptance Criteria:
-  - Loader displays a cartoon-style cat head with a soft halo at all supported sizes.
-  - Cat's hind paw continuously circles as if scratching itself until loading completes.
+  - Loader displays a cartoon-style cat with a soft, circular protective collar around its neck at all supported sizes.
+  - Cat's front paw repeatedly raises, nudges the collar, causing it to wobble/bounce, then relaxes and repeats the cycle.
   - Component is themeable (colors, size, light/dark mode) without editing source files.
   - Component automatically adapts to user's preferred color scheme (light/dark mode).
 
@@ -79,13 +79,14 @@ Create a reusable JavaScript loader component that depicts a cat with a soft, ro
 
 ## Gherkin Scenarios
 
-### Scenario 1: Halo and paw animation render correctly
+### Scenario 1: Collar and paw interaction animation render correctly
 
 ```
 Given the Cat Loader is mounted with default options
 When the loader becomes visible
-Then a halo must appear around the cat's head
-And the hind paw must rotate in a circular scratching motion until the loader stops
+Then a soft, circular protective collar must appear around the cat's neck
+And the cat's front paw must repeatedly raise, nudge the collar, causing it to wobble/bounce
+And the cat must relax its paw and repeat the cycle until the loader stops
 ```
 
 ### Scenario 2: Loader customization via configuration
@@ -165,11 +166,12 @@ And the wrapper must have the 'cat-loader--dark' class
 
 ## Visual Concept
 
-1. **Cat body/head**: Cartoon-style silhouette with rounded, playful shapes; exaggerated features (large head, expressive ears, simple geometric forms) for friendly, approachable appearance. Focus on head, torso, hind leg, and tail for clarity at small sizes.
-2. **Halo**: Soft circular glow surrounding the head; subtly pulsates to convey softness. Color adapts to light/dark theme.
-3. **Hind paw**: Separate layer (SVG group or absolutely positioned div) rotating around the hip joint to mimic a scratching loop. Cartoon-style rounded paw shape.
-4. **Background**: Transparent so the loader works on any backdrop; optional dim overlay wrapper for full-screen variant.
-5. **Color Scheme**: Cartoon aesthetic with vibrant but accessible colors. Supports automatic dark/light mode detection and manual theme override.
+1. **Cat body/head**: Cartoon-style silhouette with rounded, playful shapes; exaggerated features (large head, expressive ears, simple geometric forms) for friendly, approachable appearance. Focus on head, torso, front paws, and tail for clarity at small sizes.
+2. **Protective Collar**: Soft, circular padded ring (donut-shaped) that sits around the cat's neck, slightly oversized and resting gently on the shoulders. The collar has a plush texture and should appear soft and protective.
+3. **Front paw interaction**: The cat raises one front paw, nudges/taps the edge of the collar with a small, deliberate push, causing the collar to shift, bounce, or wobble gently due to its plush texture. The paw then relaxes and the cycle repeats.
+4. **Animation feel**: Cute, slightly clumsy, and endearing—emphasizing the cat's attempt to understand or reposition the soft collar. The interaction creates a looped animation ideal for loading states.
+5. **Background**: Transparent so the loader works on any backdrop; optional dim overlay wrapper for full-screen variant.
+6. **Color Scheme**: Cartoon aesthetic with vibrant but accessible colors. Supports automatic dark/light mode detection and manual theme override.
 
 ## Design Tokens & CSS Contracts
 
@@ -216,8 +218,8 @@ Both APIs share the same underlying implementation and configuration options.
 
 - Wrapper (`div.cat-loader`) with theme class (`cat-loader--light` or `cat-loader--dark`)
 - SVG or inline elements for cat body/head (cartoon-style shapes)
-- Halo element (`div.cat-loader__halo`)
-- Paw element (`div.cat-loader__paw`)
+- Collar element (`div.cat-loader__collar` or SVG group) - soft, padded ring around neck
+- Front paw element (`div.cat-loader__paw` or SVG group) - raises and nudges collar
 - Optional text slot (`div.cat-loader__label`)
 
 ### Configuration Options
@@ -267,10 +269,11 @@ Both APIs share the same underlying implementation and configuration options.
 
 ## Animation Details
 
-1. **Paw rotation**: CSS keyframes rotate around custom transform origin, eased to simulate scratching (0-40deg oscillation). Add slight scale squish on contact.
-2. **Cat body micro-motion**: Subtle up/down bob (2-3px) synced with paw movement; optional tail sway.
-3. **Halo pulse**: Box-shadow blur pulsates via keyframes with alpha shifting between 0.4-0.7.
-4. Use `prefers-reduced-motion` media query to reduce animations (slow paw, remove bobbing/pulse).
+1. **Front paw nudge**: CSS keyframes for paw raising, extending toward collar, gentle nudge/tap motion, then relaxing back down. The paw should have a small, deliberate push motion when contacting the collar edge.
+2. **Collar wobble**: After being nudged, the collar should shift, bounce, or wobble gently due to its plush texture. Use transform (translate, rotate) and easing to create a soft, bouncy response.
+3. **Cat body micro-motion**: Subtle up/down bob (2-3px) synced with paw movement; optional tail sway or head tilt during interaction.
+4. **Animation loop**: The cycle repeats: paw raises → nudges collar → collar wobbles → paw relaxes → brief pause → repeat. Total cycle duration ~1.2-1.5 seconds.
+5. Use `prefers-reduced-motion` media query to reduce animations (slow paw movement, minimize collar wobble, remove bobbing).
 
 ## Asset Strategy
 
@@ -279,10 +282,11 @@ Both APIs share the same underlying implementation and configuration options.
   - Large circular head with triangular ears
   - Rounded rectangular torso
   - Simple curved tail
-  - Rounded paw shape for scratching animation
+  - Rounded front paw shape for nudge animation
+  - **Protective collar**: Soft, donut-shaped ring around neck, slightly oversized, with plush/padded appearance
 - Define CSS variables for colors to allow theming:
-  - Light mode: `--cat-fur`, `--cat-shadow`, `--halo-light`
-  - Dark mode: `--cat-fur-dark`, `--cat-shadow-dark`, `--halo-dark`
+  - Light mode: `--cat-fur`, `--cat-shadow`, `--collar-color`, `--collar-highlight`
+  - Dark mode: `--cat-fur-dark`, `--cat-shadow-dark`, `--collar-color-dark`, `--collar-highlight-dark`
   - Theme-aware variables that switch based on `.cat-loader--light` or `.cat-loader--dark` class
 
 ## Dark/Light Mode Support
@@ -342,7 +346,7 @@ Both APIs share the same underlying implementation and configuration options.
    - Registers with `customElements.define('cat-loader', CatLoaderElement)`
 8. **Styling**: Define base layout, sizing using CSS variables; ensure responsive scaling with `em`/`%` for internal elements. Include print styles and static fallback classes.
 9. **Theme System**: Implement CSS custom properties for light/dark themes. Add theme detection logic using `matchMedia` API. Apply theme class to wrapper element.
-10. **Animations**: Author keyframes for paw rotation (`@keyframes paw-scratch`), body bob, halo pulse. Use CSS custom properties for duration.
+10. **Animations**: Author keyframes for front paw raise and nudge (`@keyframes paw-nudge`), collar wobble/bounce (`@keyframes collar-wobble`), body bob. Use CSS custom properties for duration. The animation should create a loop where the paw raises, nudges the collar, collar wobbles, paw relaxes, and repeats.
 11. **API surface**: Both APIs support `start()`, `stop()`, `destroy()`, `setLabel(text)`, and `setTheme(theme)` methods; maintain internal state.
 12. **Reduced motion handling**: Detect `prefers-reduced-motion` and adjust animation classes or durations accordingly.
 13. **Theme change listener**: Set up listener for `prefers-color-scheme` changes when theme is set to `'auto'`.
@@ -556,6 +560,45 @@ Both APIs share the same core implementation, ensuring consistent behavior and f
   - Exposes properties and methods
   - Handles attribute changes via `observedAttributes` and `attributeChangedCallback`
 - **Benefits**: Single source of truth, easier maintenance, consistent behavior across both APIs
+
+## SVG Refactoring: Collar Interaction Design
+
+**Status:** Planned for future implementation
+
+### Design Update
+
+The loader design has been updated to feature a **protective collar interaction** instead of the original halo and hind paw scratching animation:
+
+- **Current Implementation:** Cat with halo around head, hind paw scratching in circular motion
+- **New Design:** Cat wearing a soft, circular protective collar (padded ring/donut) around its neck, with front paw repeatedly nudging the collar, causing it to wobble and bounce
+
+### Required Changes
+
+1. **SVG Refactoring:**
+   - Replace halo element with protective collar element (donut-shaped ring around neck)
+   - Update cat body to show front paws prominently (instead of hind paw focus)
+   - Design collar with plush, padded appearance (soft texture, slightly oversized)
+
+2. **Animation Refactoring:**
+   - Replace `@keyframes paw-scratch` (hind paw rotation) with `@keyframes paw-nudge` (front paw raise, nudge, relax)
+   - Add `@keyframes collar-wobble` for collar bounce/wobble after being nudged
+   - Update animation loop: paw raises → nudges collar → collar wobbles → paw relaxes → repeat
+
+3. **CSS Token Updates:**
+   - Replace halo color tokens with collar color tokens (`--cat-color-collar`, `--cat-color-collar-highlight`)
+   - Update theme values for collar colors in light/dark modes
+
+4. **Implementation Priority:**
+   - This refactoring should be implemented in a dedicated subplan after core functionality is stable
+   - Maintain backward compatibility or provide migration path for existing users
+   - Update all documentation, demos, and tests to reflect new design
+
+### Animation Details
+
+- **Paw Motion:** Front paw raises, extends toward collar edge, performs small deliberate push/nudge, then relaxes back down
+- **Collar Response:** After nudge, collar shifts, bounces, or wobbles gently due to plush texture (elastic easing, soft bounce)
+- **Cycle Duration:** ~1.2-1.5 seconds per complete cycle
+- **Feel:** Cute, slightly clumsy, endearing - cat trying to understand/reposition the collar
 
 ---
 

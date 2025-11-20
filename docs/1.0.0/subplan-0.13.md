@@ -260,3 +260,16 @@ After completing this subplan, update `subplan-0.15.md` with:
 - Performance benchmarks are met
 - CI integration works correctly
 - Test documentation is complete
+
+---
+
+## Future Refactoring: SVG Collar Interaction Design
+
+**Note:** The main plan has been updated to reflect a new design direction featuring a protective collar interaction instead of the current halo and hind paw scratching animation. When this refactoring is implemented:
+
+1. **Update Tests:** All animation tests will need to be updated to reflect the new collar wobble and front paw nudge animations
+2. **Visual Regression:** New baseline screenshots will be needed for the collar interaction design
+3. **Accessibility:** Verify that the collar interaction maintains the same accessibility standards
+4. **Performance:** Ensure the new animations perform as well as or better than current implementation
+
+See main plan section "SVG Refactoring: Collar Interaction Design" for detailed requirements.

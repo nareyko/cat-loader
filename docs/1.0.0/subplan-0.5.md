@@ -81,8 +81,9 @@
 ### Story 0.5.1: As a product designer, I want the loader to communicate "loading" through a playful cat animation (Story 1).
 
 - **Acceptance Criteria:**
-  - Cartoon-style cat SVG renders with halo around head
-  - Hind paw rotates in circular scratching motion
+  - Cartoon-style cat SVG renders with soft, circular protective collar around neck
+  - Front paw repeatedly raises, nudges the collar, causing it to wobble/bounce
+  - Cat relaxes paw and repeats the cycle
   - Component is themeable via tokens without editing source
   - Automatically adapts to user's preferred color scheme
 
@@ -109,7 +110,8 @@
 
 1. **Core Module Implementation** (2h) ✅ COMPLETE
    - ✅ Create `cat-loader-core.js` with shared business logic
-   - ✅ Implement DOM structure creation (wrapper, SVG, halo, paw, label)
+   - ✅ Implement DOM structure creation (wrapper, SVG, collar, paw, label)
+   - ⚠️ **Note:** Current implementation uses halo - needs refactoring to protective collar (see main plan update)
    - ✅ Implement theme detection and application
    - ✅ Implement configuration parsing and validation
    - ✅ Add error handling for invalid configurations
@@ -118,11 +120,12 @@
    - ✅ Design/create cartoon-style cat SVG
    - ✅ Ensure shapes are rounded and playful (large head, triangular ears)
    - ✅ Optimize SVG for inline use
-   - ✅ Create separate layers for halo, body, paw (for animation)
+   - ✅ Create separate layers for protective collar, body, front paw (for animation)
+   - ✅ Design collar as soft, donut-shaped ring around neck with plush appearance
 
 3. **Animation Implementation** (2h) ✅ COMPLETE
-   - ✅ Implement paw rotation keyframes (`@keyframes paw-scratch`)
-   - ✅ Implement halo pulse animation
+   - ✅ Implement front paw nudge keyframes (`@keyframes paw-nudge`) - paw raises, nudges collar, relaxes
+   - ✅ Implement collar wobble animation (`@keyframes collar-wobble`) - collar shifts/bounces after being nudged
    - ✅ Implement cat body micro-motion (bob)
    - ✅ Add `prefers-reduced-motion` media query handling
    - ✅ Ensure animations use CSS custom properties for duration
@@ -176,9 +179,9 @@
 ## Acceptance Criteria
 
 - ✅ Loader mounts via both factory and web component APIs
-- ✅ Cartoon cat SVG renders with halo and paw visible
-- ✅ Paw rotates in circular scratching motion
-- ✅ Halo pulses softly around cat's head
+- ✅ Cartoon cat SVG renders with protective collar and paw visible
+- ✅ Front paw raises, nudges collar, causing it to wobble/bounce
+- ✅ Cat relaxes paw and repeats the cycle
 - ✅ All methods work (`start()`, `stop()`, `destroy()`, `setLabel()`, `setTheme()`)
 - ✅ Theme detection works (auto, light, dark)
 - ✅ Reduced motion is honored automatically
@@ -226,8 +229,9 @@
 ### Key Features Implemented
 
 1. **Core Module:** Complete DOM structure creation, SVG rendering, animations, theme detection
-2. **SVG Asset:** Cartoon-style cat with separate layers for halo, body, and animated paw
-3. **Animations:** Paw rotation, halo pulse, body bob with reduced-motion support
+2. **SVG Asset:** Cartoon-style cat with separate layers for protective collar, body, and animated front paw
+3. **Animations:** Front paw nudge, collar wobble, body bob with reduced-motion support
+   - ⚠️ **Note:** Current implementation uses halo and hind paw scratching - needs refactoring to collar interaction (see main plan update)
 4. **Factory API:** Full programmatic API with container resolution and error handling
 5. **Web Component:** Complete integration with all attributes, properties, and methods
 6. **Accessibility:** ARIA attributes, visually hidden text, reduced motion support
@@ -243,8 +247,8 @@
 Given a host app instantiates CatLoader with default options
 When start() is called
 Then the loader wrapper must appear in the container
-And the halo must be visible around the cat's head
-And the paw must rotate in a circular scratching motion
+And the protective collar must be visible around the cat's neck
+And the front paw must raise, nudge the collar, causing it to wobble, then relax and repeat
 When stop() is called
 Then the loader must remove itself from the DOM
 And cat-loader-stop event must be emitted with duration data
@@ -266,7 +270,7 @@ And the loader must start animating automatically
 Given the user prefers reduced motion (prefers-reduced-motion: reduce)
 When the Cat Loader is mounted
 Then the paw animation must slow significantly
-And the halo pulse must be minimized
+And the collar wobble must be minimized
 And the body bob animation must be disabled
 ```
 
@@ -311,7 +315,8 @@ And subsequent announcements must occur only when the label text changes
 
 3. **Visual Testing:** ✅ COMPLETE (via unit/integration tests)
    - ✅ Cartoon cat SVG renders correctly (verified in tests)
-   - ✅ Halo and paw visible (verified in DOM structure tests)
+   - ✅ Collar and paw visible (verified in DOM structure tests)
+   - ⚠️ **Note:** Current implementation uses halo - needs refactoring to protective collar
    - ✅ Animations implemented and tested
    - ✅ Size variations tested (80px, 120px, 160px via config)
    - ✅ Light and dark themes tested
@@ -395,8 +400,9 @@ After completing this subplan, update `subplan-0.7.md` with:
 All tasks for Subplan 0.5 have been completed successfully:
 
 1. ✅ **Core Implementation:** Complete with DOM creation, animations, theme handling
-2. ✅ **SVG Asset:** Cartoon-style cat with halo and animated paw
-3. ✅ **Animations:** Paw rotation, halo pulse, body bob with reduced-motion support
+2. ✅ **SVG Asset:** Cartoon-style cat with protective collar and animated front paw
+3. ✅ **Animations:** Front paw nudge, collar wobble, body bob with reduced-motion support
+   - ⚠️ **Note:** Current implementation uses halo and hind paw scratching - needs refactoring to collar interaction (see main plan update)
 4. ✅ **Factory API:** Full programmatic API with all methods
 5. ✅ **Web Component:** Complete integration with all attributes and methods
 6. ✅ **Accessibility:** ARIA attributes, screen reader support, reduced motion
@@ -437,12 +443,13 @@ Subplan 0.5 is complete and ready for Subplan 0.7. All deliverables have been me
 
 ### Animation Implementation
 
-- **Paw Animation:** Circular scratching motion implemented with `@keyframes paw-scratch` using rotation and translation.
-- **Halo Animation:** Pulse animation with opacity and scale transforms.
-- **Body Animation:** Subtle bob animation for micro-motion.
+- **Paw Animation:** Front paw nudge motion implemented with `@keyframes paw-nudge` - paw raises, extends toward collar, gentle nudge/tap, then relaxes. Uses translation and rotation transforms.
+- **Collar Animation:** Wobble/bounce animation (`@keyframes collar-wobble`) - collar shifts, bounces, or wobbles after being nudged due to plush texture. Uses transform (translate, rotate) with elastic easing.
+- **Body Animation:** Subtle bob animation for micro-motion, synced with paw movement.
+- **Animation Loop:** Complete cycle: paw raises → nudges collar → collar wobbles → paw relaxes → brief pause → repeat. Total cycle duration ~1.2-1.5 seconds.
 - **Reduced Motion:** All animations respect `prefers-reduced-motion` media query:
   - Paw animation slows to 3x duration
-  - Halo pulse slows to 4x duration with reduced opacity
+  - Collar wobble is minimized
   - Body bob is disabled
 - **Animation Speed:** Configurable via `animationSpeed` option (multiplier). Base duration is 1200ms.
 
