@@ -19,6 +19,8 @@ const DEFAULT_CONFIG = {
   ariaLabel: 'Loading',
   onEvent: null,
   silent: false,
+  timeout: null, // Timeout in milliseconds (null = no timeout)
+  enablePerformanceObserver: false, // Enable Performance Observer integration
 };
 
 /**
@@ -61,6 +63,16 @@ function validateConfig(config) {
 
   if (config.silent !== undefined && typeof config.silent !== 'boolean') {
     errors.push('silent must be a boolean');
+  }
+
+  if (config.timeout !== undefined && config.timeout !== null) {
+    if (typeof config.timeout !== 'number' || config.timeout <= 0) {
+      errors.push('timeout must be a positive number or null');
+    }
+  }
+
+  if (config.enablePerformanceObserver !== undefined && typeof config.enablePerformanceObserver !== 'boolean') {
+    errors.push('enablePerformanceObserver must be a boolean');
   }
 
   return {
@@ -255,6 +267,8 @@ export class CatLoaderCore {
     this.instanceId = `cat-loader-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
     this.eventListeners = new Map(); // Track event listeners for on/off helpers
     this.previousTheme = this.getTheme(); // Track theme for theme-changed event
+    this.timeoutTimer = null; // Track timeout timer
+    this.performanceObserver = null; // Track Performance Observer
   }
 
   /**
@@ -428,6 +442,46 @@ export class CatLoaderCore {
         size: this.config.size,
         theme: this.getTheme(),
       });
+
+      // Set up timeout if configured
+      if (this.config.timeout && this.config.timeout > 0) {
+        this.timeoutTimer = setTimeout(() => {
+          if (this.isStarted) {
+            this.emitEvent('cat-loader-timeout', {
+              instanceId: this.instanceId,
+              timestamp: Date.now(),
+              duration: Date.now() - this.startTime,
+              timeout: this.config.timeout,
+            });
+          }
+        }, this.config.timeout);
+      }
+
+      // Set up Performance Observer if enabled
+      if (this.config.enablePerformanceObserver && typeof PerformanceObserver !== 'undefined') {
+        try {
+          this.performanceObserver = new PerformanceObserver((list) => {
+            const entries = list.getEntries();
+            entries.forEach((entry) => {
+              if (entry.name === `${this.instanceId}-dwell` && entry.entryType === 'measure') {
+                // Performance measure was created, can be used for analytics
+                this.emitEvent('cat-loader-performance-measure', {
+                  instanceId: this.instanceId,
+                  timestamp: Date.now(),
+                  duration: entry.duration,
+                  startTime: entry.startTime,
+                });
+              }
+            });
+          });
+          this.performanceObserver.observe({ entryTypes: ['measure'] });
+        } catch (error) {
+          // Performance Observer not supported or failed
+          if (!this.config.silent) {
+            console.warn('[CatLoader] Performance Observer not available:', error);
+          }
+        }
+      }
     } catch (error) {
       this.handleError(error, 'StartError');
       // Attempt cleanup
@@ -453,6 +507,12 @@ export class CatLoaderCore {
     }
 
     try {
+      // Clear timeout timer if set
+      if (this.timeoutTimer) {
+        clearTimeout(this.timeoutTimer);
+        this.timeoutTimer = null;
+      }
+
       const duration = this.startTime ? Date.now() - this.startTime : 0;
 
       // Create performance measure
@@ -493,6 +553,22 @@ export class CatLoaderCore {
    */
   destroy() {
     try {
+      // Clear timeout timer if set
+      if (this.timeoutTimer) {
+        clearTimeout(this.timeoutTimer);
+        this.timeoutTimer = null;
+      }
+
+      // Disconnect Performance Observer if set
+      if (this.performanceObserver) {
+        try {
+          this.performanceObserver.disconnect();
+        } catch {
+          // Ignore disconnect errors
+        }
+        this.performanceObserver = null;
+      }
+
       this.stop();
       // Remove all DOM event listeners
       if (this._domEventHandlers) {

@@ -10,7 +10,8 @@ Cat Loader emits the following lifecycle events:
 - `cat-loader-stop` - Emitted when loader stops
 - `cat-loader-theme-changed` - Emitted when theme changes
 - `cat-loader-error` - Emitted on errors
-- `cat-loader-timeout` - Emitted on timeout (if implemented)
+- `cat-loader-timeout` - Emitted when timeout is reached (optional, requires `timeout` configuration)
+- `cat-loader-performance-measure` - Emitted when performance measure is created (optional, requires `enablePerformanceObserver: true`)
 
 ### Event Payload Structure
 
@@ -67,6 +68,28 @@ All events include the following base structure:
     message: "Error message",
     // ... additional context
   }
+}
+```
+
+#### cat-loader-timeout
+
+```javascript
+{
+  instanceId: "cat-loader-1234567890-abc123",
+  timestamp: 1234567890456,
+  duration: 5000,  // Duration in milliseconds since start
+  timeout: 5000     // Configured timeout value
+}
+```
+
+#### cat-loader-performance-measure
+
+```javascript
+{
+  instanceId: "cat-loader-1234567890-abc123",
+  timestamp: 1234567890456,
+  duration: 333,     // Duration in milliseconds
+  startTime: 1234567890123  // Performance API start time
 }
 ```
 
@@ -295,6 +318,64 @@ loader.on('cat-loader-stop', (payload) => {
         metric_name: 'loader_dwell_time',
       });
     }
+  }
+});
+
+loader.start();
+```
+
+## Performance Observer Integration
+
+For automatic performance metrics collection, enable Performance Observer:
+
+```javascript
+import { CatLoader } from '@cat-loader/core';
+
+const loader = CatLoader('#container', {
+  size: 120,
+  theme: 'auto',
+  enablePerformanceObserver: true, // Enable automatic performance tracking
+});
+
+// Listen for performance measure events
+loader.on('cat-loader-performance-measure', (payload) => {
+  console.log('Performance measure:', payload.duration, 'ms');
+
+  // Send to analytics
+  if (typeof gtag !== 'undefined') {
+    gtag('event', 'cat_loader_performance', {
+      value: Math.round(payload.duration),
+      metric_name: 'loader_dwell_time',
+    });
+  }
+});
+
+loader.start();
+```
+
+## Timeout Configuration
+
+Configure timeout to detect when loader runs longer than expected:
+
+```javascript
+import { CatLoader } from '@cat-loader/core';
+
+const loader = CatLoader('#container', {
+  size: 120,
+  theme: 'auto',
+  timeout: 5000, // 5 seconds timeout
+});
+
+// Listen for timeout events
+loader.on('cat-loader-timeout', (payload) => {
+  console.warn('Loader timeout:', payload.duration, 'ms');
+
+  // Send timeout event to analytics
+  if (typeof gtag !== 'undefined') {
+    gtag('event', 'cat_loader_timeout', {
+      value: payload.duration,
+      timeout: payload.timeout,
+    });
   }
 });
 

@@ -58,6 +58,8 @@ function resolveContainer(container, options = {}) {
  * @param {string} [options.ariaLabel='Loading'] - Accessibility label
  * @param {Function} [options.onEvent] - Callback function for events
  * @param {boolean} [options.silent=false] - If true, suppress console warnings
+ * @param {number|null} [options.timeout=null] - Timeout in milliseconds (null = no timeout)
+ * @param {boolean} [options.enablePerformanceObserver=false] - Enable Performance Observer integration
  * @returns {Object} Loader instance API or null if container not found and silent
  *
  * @example

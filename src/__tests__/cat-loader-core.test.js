@@ -612,4 +612,152 @@ describe('CatLoaderCore', () => {
       consoleSpy.mockRestore();
     });
   });
+
+  describe('timeout event', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('should emit timeout event when timeout is reached', () => {
+      const core = new CatLoaderCore(container, { timeout: 1000 });
+      let timeoutDetail = null;
+
+      container.addEventListener('cat-loader-timeout', (e) => {
+        timeoutDetail = e.detail;
+      });
+
+      core.start();
+      expect(core.isStarted).toBe(true);
+
+      // Fast-forward time
+      vi.advanceTimersByTime(1000);
+
+      expect(timeoutDetail).toBeTruthy();
+      expect(timeoutDetail.instanceId).toBeTruthy();
+      expect(timeoutDetail.duration).toBeGreaterThanOrEqual(1000);
+      expect(timeoutDetail.timeout).toBe(1000);
+    });
+
+    it('should not emit timeout event if loader is stopped before timeout', () => {
+      const core = new CatLoaderCore(container, { timeout: 1000 });
+      let timeoutEmitted = false;
+
+      container.addEventListener('cat-loader-timeout', () => {
+        timeoutEmitted = true;
+      });
+
+      core.start();
+      vi.advanceTimersByTime(500);
+      core.stop();
+      vi.advanceTimersByTime(500);
+
+      expect(timeoutEmitted).toBe(false);
+    });
+
+    it('should not emit timeout event if timeout is not configured', () => {
+      const core = new CatLoaderCore(container);
+      let timeoutEmitted = false;
+
+      container.addEventListener('cat-loader-timeout', () => {
+        timeoutEmitted = true;
+      });
+
+      core.start();
+      vi.advanceTimersByTime(10000);
+
+      expect(timeoutEmitted).toBe(false);
+    });
+
+    it('should clear timeout on destroy', () => {
+      const core = new CatLoaderCore(container, { timeout: 1000 });
+      let timeoutEmitted = false;
+
+      container.addEventListener('cat-loader-timeout', () => {
+        timeoutEmitted = true;
+      });
+
+      core.start();
+      core.destroy();
+      vi.advanceTimersByTime(1000);
+
+      expect(timeoutEmitted).toBe(false);
+    });
+  });
+
+  describe('Performance Observer integration', () => {
+    it('should set up Performance Observer when enabled', () => {
+      const observeSpy = vi.fn();
+      const disconnectSpy = vi.fn();
+      class PerformanceObserverMock {
+        constructor(callback) {
+          this.callback = callback;
+          this.observe = observeSpy;
+          this.disconnect = disconnectSpy;
+        }
+      }
+      global.PerformanceObserver = PerformanceObserverMock;
+
+      const core = new CatLoaderCore(container, { enablePerformanceObserver: true });
+      core.start();
+
+      expect(core.performanceObserver).toBeTruthy();
+      expect(observeSpy).toHaveBeenCalled();
+    });
+
+    it('should not set up Performance Observer when disabled', () => {
+      const PerformanceObserverMock = vi.fn();
+      global.PerformanceObserver = PerformanceObserverMock;
+
+      const core = new CatLoaderCore(container, { enablePerformanceObserver: false });
+      core.start();
+
+      expect(PerformanceObserverMock).not.toHaveBeenCalled();
+      expect(core.performanceObserver).toBeNull();
+    });
+
+    it('should handle Performance Observer errors gracefully', () => {
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      class PerformanceObserverMock {
+        constructor() {
+          throw new Error('Not supported');
+        }
+      }
+      global.PerformanceObserver = PerformanceObserverMock;
+
+      const core = new CatLoaderCore(container, { enablePerformanceObserver: true });
+      expect(() => core.start()).not.toThrow();
+      expect(core.isStarted).toBe(true);
+
+      consoleSpy.mockRestore();
+    });
+
+    it('should disconnect Performance Observer on destroy', () => {
+      const disconnectSpy = vi.fn();
+      const observeSpy = vi.fn();
+      class PerformanceObserverMock {
+        constructor(callback) {
+          this.callback = callback;
+          this.observe = observeSpy;
+          this.disconnect = disconnectSpy;
+        }
+      }
+      global.PerformanceObserver = PerformanceObserverMock;
+
+      const core = new CatLoaderCore(container, { enablePerformanceObserver: true });
+      core.start();
+
+      // Verify Performance Observer was set up
+      expect(core.performanceObserver).toBeTruthy();
+      expect(observeSpy).toHaveBeenCalled();
+
+      core.destroy();
+
+      expect(disconnectSpy).toHaveBeenCalled();
+      expect(core.performanceObserver).toBeNull();
+    });
+  });
 });
