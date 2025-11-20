@@ -2,6 +2,8 @@
 
 A lightweight, accessible loading indicator component.
 
+![Cat Loader Example](assets/fallback.svg)
+
 ## Installation
 
 ```bash
