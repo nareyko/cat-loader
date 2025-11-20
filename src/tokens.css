@@ -64,3 +64,52 @@
   --cat-color-background-overlay: rgba(255, 255, 255, 0.1);
   --cat-color-label-text: #e0e0e0;
 }
+
+/* Print Styles */
+@media print {
+  .cat-loader {
+    display: none !important;
+  }
+
+  .cat-loader__print-placeholder {
+    display: block;
+    color: #000;
+    font-size: 12px;
+    text-align: center;
+  }
+}
+
+/* Prefers Contrast - Increase contrast ratios */
+@media (prefers-contrast: more) {
+  .cat-loader--light {
+    --cat-color-fur-primary: #d2691e;
+    --cat-color-fur-shadow: #8b4513;
+    --cat-color-halo-glow: #ff8c00;
+    --cat-color-label-text: #000000;
+  }
+
+  .cat-loader--dark {
+    --cat-color-fur-primary: #ffa500;
+    --cat-color-fur-shadow: #ff8c00;
+    --cat-color-halo-glow: #ffd700;
+    --cat-color-label-text: #ffffff;
+  }
+
+  .cat-loader__svg circle,
+  .cat-loader__svg ellipse,
+  .cat-loader__svg path {
+    stroke-width: 2;
+  }
+}
+
+/* Prefers Reduced Transparency - Reduce halo blur */
+@media (prefers-reduced-transparency: reduce) {
+  .cat-loader__halo {
+    opacity: 0.8 !important;
+    filter: none !important;
+  }
+
+  .cat-loader__halo circle {
+    filter: none !important;
+  }
+}

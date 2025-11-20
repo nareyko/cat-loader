@@ -1,9 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cat Loader - Complete Demo</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
     <style>
       body {
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
@@ -124,9 +126,10 @@
           <cat-loader size="160" aria-label="Large loader"></cat-loader>
         </div>
       </div>
-      <div class="code-block">&lt;cat-loader size="80"&gt;&lt;/cat-loader&gt;
-&lt;cat-loader size="120"&gt;&lt;/cat-loader&gt;
-&lt;cat-loader size="160"&gt;&lt;/cat-loader&gt;</div>
+      <div class="code-block">
+        &lt;cat-loader size="80"&gt;&lt;/cat-loader&gt; &lt;cat-loader size="120"&gt;&lt;/cat-loader&gt; &lt;cat-loader
+        size="160"&gt;&lt;/cat-loader&gt;
+      </div>
     </div>
 
     <div class="demo-section">
@@ -134,7 +137,9 @@
       <div class="loader-container">
         <cat-loader label="Loading data..." aria-label="Loading data"></cat-loader>
       </div>
-      <div class="code-block">&lt;cat-loader label="Loading data..." aria-label="Loading data"&gt;&lt;/cat-loader&gt;</div>
+      <div class="code-block">
+        &lt;cat-loader label="Loading data..." aria-label="Loading data"&gt;&lt;/cat-loader&gt;
+      </div>
     </div>
 
     <div class="demo-section">
@@ -150,9 +155,10 @@
           <cat-loader theme="dark" label="Dark theme" aria-label="Dark theme"></cat-loader>
         </div>
       </div>
-      <div class="code-block">&lt;cat-loader theme="auto"&gt;&lt;/cat-loader&gt;
-&lt;cat-loader theme="light"&gt;&lt;/cat-loader&gt;
-&lt;cat-loader theme="dark"&gt;&lt;/cat-loader&gt;</div>
+      <div class="code-block">
+        &lt;cat-loader theme="auto"&gt;&lt;/cat-loader&gt; &lt;cat-loader theme="light"&gt;&lt;/cat-loader&gt;
+        &lt;cat-loader theme="dark"&gt;&lt;/cat-loader&gt;
+      </div>
     </div>
 
     <div class="demo-section">
@@ -168,9 +174,10 @@
           <cat-loader animation-speed="2.0" label="Fast (2.0x)" aria-label="Fast animation"></cat-loader>
         </div>
       </div>
-      <div class="code-block">&lt;cat-loader animation-speed="0.5"&gt;&lt;/cat-loader&gt;
-&lt;cat-loader animation-speed="1.0"&gt;&lt;/cat-loader&gt;
-&lt;cat-loader animation-speed="2.0"&gt;&lt;/cat-loader&gt;</div>
+      <div class="code-block">
+        &lt;cat-loader animation-speed="0.5"&gt;&lt;/cat-loader&gt; &lt;cat-loader
+        animation-speed="1.0"&gt;&lt;/cat-loader&gt; &lt;cat-loader animation-speed="2.0"&gt;&lt;/cat-loader&gt;
+      </div>
     </div>
 
     <div class="demo-section">
@@ -178,7 +185,9 @@
       <div class="loader-container">
         <cat-loader use-shadow-dom aria-label="Loading with Shadow DOM"></cat-loader>
       </div>
-      <div class="code-block">&lt;cat-loader use-shadow-dom aria-label="Loading with Shadow DOM"&gt;&lt;/cat-loader&gt;</div>
+      <div class="code-block">
+        &lt;cat-loader use-shadow-dom aria-label="Loading with Shadow DOM"&gt;&lt;/cat-loader&gt;
+      </div>
     </div>
 
     <div class="demo-section">
@@ -189,12 +198,10 @@
         <button onclick="destroyFactoryLoader()" id="destroy-factory-btn" disabled>Destroy Loader</button>
       </div>
       <div class="loader-container" id="factory-container"></div>
-      <div class="code-block" id="factory-code">const loader = CatLoader('#factory-container', {
-  size: 120,
-  theme: 'auto',
-  label: 'Loading...'
-});
-loader.start();</div>
+      <div class="code-block" id="factory-code">
+        const loader = CatLoader('#factory-container', { size: 120, theme: 'auto', label: 'Loading...' });
+        loader.start();
+      </div>
     </div>
 
     <div class="demo-section">
@@ -206,11 +213,10 @@ loader.start();</div>
         <button onclick="stopMethodDemo()" id="stop-method-btn" disabled>Stop</button>
       </div>
       <div class="loader-container" id="method-demo-container"></div>
-      <div class="code-block" id="method-code">const loader = CatLoader('#method-demo-container');
-loader.start();
-loader.setLabel('New label');
-loader.setTheme('dark');
-loader.stop();</div>
+      <div class="code-block" id="method-code">
+        const loader = CatLoader('#method-demo-container'); loader.start(); loader.setLabel('New label');
+        loader.setTheme('dark'); loader.stop();
+      </div>
     </div>
 
     <div class="demo-section">
@@ -220,13 +226,11 @@ loader.stop();</div>
         <div class="loader-container" id="instance-2"></div>
         <div class="loader-container" id="instance-3"></div>
       </div>
-      <div class="code-block">const loader1 = CatLoader('#instance-1', { size: 100, label: 'Instance 1' });
-const loader2 = CatLoader('#instance-2', { size: 120, label: 'Instance 2' });
-const loader3 = CatLoader('#instance-3', { size: 140, label: 'Instance 3' });
-
-loader1.start();
-loader2.start();
-loader3.start();</div>
+      <div class="code-block">
+        const loader1 = CatLoader('#instance-1', { size: 100, label: 'Instance 1' }); const loader2 =
+        CatLoader('#instance-2', { size: 120, label: 'Instance 2' }); const loader3 = CatLoader('#instance-3', { size:
+        140, label: 'Instance 3' }); loader1.start(); loader2.start(); loader3.start();
+      </div>
     </div>
 
     <div class="demo-section">

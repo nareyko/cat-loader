@@ -17,9 +17,16 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
     "ci:test": "npm run lint && npm run format:check && npm run test && npm run test:coverage",
+    "ci:full": "npm run lint && npm run format:check && npm run test && npm run test:coverage && npm run check:duplicates && npm run check:deps && npm run check:size",
+    "check:duplicates": "jscpd src/",
+    "check:deps": "depcheck",
+    "check:size": "size-limit",
     "build": "echo 'Build script to be implemented in later subplan'",
     "type-check": "echo 'Type checking to be implemented in later subplan'",
+    "serve": "npx http-server . -p 3000",
     "prepare": "husky"
   },
   "keywords": [
@@ -35,15 +42,21 @@
     "node": ">=18.0.0"
   },
   "devDependencies": {
+    "@axe-core/cli": "^4.11.0",
     "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.56.1",
     "@vitest/coverage-v8": "^4.0.10",
+    "depcheck": "^1.4.7",
     "editorconfig": "^3.0.1",
     "eslint": "^9.39.1",
     "globals": "^16.5.0",
     "happy-dom": "^20.0.10",
     "husky": "^9.1.7",
+    "jest-axe": "^10.0.0",
+    "jscpd": "^4.0.5",
     "lint-staged": "^16.2.7",
     "prettier": "^3.6.2",
+    "size-limit": "^11.2.0",
     "vitest": "^4.0.10"
   }
 }

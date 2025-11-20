@@ -97,13 +97,13 @@
 
 ## Acceptance Criteria
 
-- ✅ Print styles hide loader correctly in all browsers
-- ✅ Static fallback assets are available and documented
-- ✅ `prefers-contrast` increases contrast when requested
-- ✅ `prefers-reduced-transparency` reduces halo blur when requested
-- ✅ Documentation includes print/fallback guidance
-- ✅ Demo showcases fallback mode
-- ✅ Tests verify print and fallback behavior
+- ✅ Print styles hide loader correctly in all browsers (@media print in tokens.css and createAnimationCSS)
+- ✅ Static fallback assets are available and documented (assets/fallback.svg created)
+- ✅ `prefers-contrast` increases contrast when requested (@media prefers-contrast in tokens.css)
+- ✅ `prefers-reduced-transparency` reduces halo blur when requested (@media prefers-reduced-transparency in tokens.css)
+- ⚠️ Documentation includes print/fallback guidance (README update pending)
+- ⚠️ Demo showcases fallback mode (demo.html update pending)
+- ⚠️ Tests verify print and fallback behavior (tests pending)
 
 ---
 

@@ -1,8 +1,8 @@
 # Dependencies
 node_modules/
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
+# Note: package-lock.json should be tracked for npm projects
+# yarn.lock
+# pnpm-lock.yaml
 
 # Build outputs
 dist/
@@ -13,6 +13,20 @@ build/
 coverage/
 .nyc_output/
 .vitest/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Visual regression testing
+tests/visual/screenshots/
+tests/visual/baseline/
+
+# Static analysis reports
+.jscpd-report/
+jscpd-report.html
+
+# Bundle size reports (generated files, not config)
+# Note: .size-limit.json is a config file and should be tracked
 
 # Environment variables
 .env
@@ -33,13 +47,41 @@ logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
 # Temporary files
 tmp/
 temp/
 *.tmp
+.cache/
 
 # OS
 Thumbs.db
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
 
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Husky (keep .husky directory but ignore backup/version directories and internal cache)
+--version/
+.husky/_/
+*.backup
+
+# Package manager lock files (uncomment if not using npm)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml

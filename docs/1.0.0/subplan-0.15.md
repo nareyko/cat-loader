@@ -111,13 +111,13 @@
 
 ## Acceptance Criteria
 
-- ✅ Playwright visual regression tests cover all key states
-- ✅ Visual diffs are detected and block merges
-- ✅ CI pipeline runs all quality gates
-- ✅ Static analysis enforces code quality thresholds
-- ✅ Bundle size is tracked and enforced
-- ✅ Automated publishing works correctly
-- ✅ Documentation is complete
+- ⚠️ Playwright visual regression tests cover all key states (Playwright installed, tests pending)
+- ⚠️ Visual diffs are detected and block merges (pending)
+- ⚠️ CI pipeline runs all quality gates (basic CI exists, needs enhancement)
+- ⚠️ Static analysis enforces code quality thresholds (jscpd, depcheck installed, config pending)
+- ⚠️ Bundle size is tracked and enforced (size-limit installed, config pending)
+- ⚠️ Automated publishing works correctly (pending)
+- ⚠️ Documentation is complete (pending)
 
 ---
 

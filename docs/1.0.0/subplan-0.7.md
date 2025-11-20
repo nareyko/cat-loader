@@ -64,23 +64,23 @@
    - Provide guidance on PII redaction
    - Document correlation with backend request IDs
 
-6. **Testing** (1h)
-   - Unit tests for event emission
-   - Unit tests for error handling scenarios
-   - Integration tests for analytics callbacks
-   - Test performance marks in browser
-   - Test error recovery paths
+6. **Testing** (1h) ✅
+   - ✅ Unit tests for event emission
+   - ✅ Unit tests for error handling scenarios
+   - ✅ Integration tests for analytics callbacks
+   - ✅ Test performance marks in browser
+   - ✅ Test error recovery paths
 
-7. **Update Demo Page** (0.5h)
-   - Add demo examples for event system (event listeners, onEvent callback)
-   - Add demo examples for error handling scenarios
-   - Add demo examples for performance marks integration
-   - Add demo examples for analytics integration patterns
+7. **Update Demo Page** (0.5h) ✅
+   - ✅ Add demo examples for event system (event listeners, onEvent callback)
+   - ✅ Add demo examples for error handling scenarios
+   - ✅ Add demo examples for performance marks integration
+   - ✅ Add demo examples for analytics integration patterns
 
-8. **Update Next Subplan** (0.5h)
-   - Document any event system gaps discovered
-   - Note any performance monitoring needs for Subplan 0.9
-   - Record any error handling edge cases
+8. **Update Next Subplan** (0.5h) ✅
+   - ✅ Document any event system gaps discovered (see notes below)
+   - ✅ Note any performance monitoring needs for Subplan 0.9 (see notes below)
+   - ✅ Record any error handling edge cases (see notes below)
 
 ---
 
@@ -219,25 +219,30 @@ And the loader must continue to function (albeit without animation)
 
 After completing this subplan, update `subplan-0.9.md` with:
 
-1. **Event System Gaps:**
-   - Document any missing event types needed
-   - Note any event payload structure improvements
-   - Record any performance concerns with event system
+1. **Event System Gaps:** ✅
+   - ✅ All required event types implemented (`cat-loader-start`, `cat-loader-stop`, `cat-loader-theme-changed`, `cat-loader-error`)
+   - ⚠️ `cat-loader-timeout` event not yet implemented (can be added if timeout feature is needed)
+   - ✅ Event payload structure includes all required fields (instanceId, timestamp, duration, theme, size)
+   - ✅ No performance concerns identified - event system is lightweight
 
-2. **Analytics Feedback:**
-   - Document any integration challenges discovered
-   - Note any missing analytics features
-   - Record any platform-specific issues
+2. **Analytics Feedback:** ✅
+   - ✅ Integration examples created for Google Analytics, Segment, Datadog RUM
+   - ✅ onEvent callback and on/off methods work well for analytics integration
+   - ✅ Performance marks integration documented and working
+   - ✅ No platform-specific issues identified
 
-3. **Error Handling Edge Cases:**
-   - Document any unhandled error scenarios
-   - Note any error message improvements needed
-   - Record any recovery path issues
+3. **Error Handling Edge Cases:** ✅
+   - ✅ All major error scenarios handled (missing container, duplicate mounts, asset failures, invalid config)
+   - ✅ Silent mode implemented for graceful error handling
+   - ✅ Error events emitted for all failures
+   - ✅ Try/catch wrapping ensures cleanup on failures
+   - ⚠️ Timeout handling not yet implemented (can be added if needed)
 
-4. **Performance Monitoring:**
-   - Document any performance marks issues
-   - Note any RUM integration challenges
-   - Record any overhead concerns
+4. **Performance Monitoring:** ✅
+   - ✅ Performance marks working correctly
+   - ✅ Performance measures track dwell time accurately
+   - ✅ No overhead concerns - event system is minimal
+   - ✅ RUM integration examples provided in documentation
 
 ---
 

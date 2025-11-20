@@ -140,6 +140,14 @@ describe('CatLoaderElement', () => {
       element.label = '';
       expect(element.hasAttribute('label')).toBe(false);
     });
+
+    it('should set ariaLabel property', () => {
+      const element = document.createElement('cat-loader');
+      container.appendChild(element);
+
+      element.ariaLabel = 'Custom loading';
+      expect(element.getAttribute('aria-label')).toBe('Custom loading');
+    });
   });
 
   describe('methods', () => {
@@ -278,6 +286,42 @@ describe('CatLoaderElement', () => {
       expect(observed).toContain('label');
       expect(observed).toContain('aria-label');
       expect(observed).toContain('use-shadow-dom');
+    });
+  });
+
+  describe('connectedCallback', () => {
+    it('should not start if core is already started', () => {
+      const element = document.createElement('cat-loader');
+      container.appendChild(element);
+      // Manually start the core
+      element.start();
+      const wasStarted = element._core?.isStarted;
+      // Remove and re-add to trigger connectedCallback again
+      container.removeChild(element);
+      container.appendChild(element);
+      // Core should still be started
+      expect(element._core?.isStarted).toBe(wasStarted);
+    });
+  });
+
+  describe('getState', () => {
+    it('should return default state when core is not initialized', () => {
+      const element = document.createElement('cat-loader');
+      const state = element.getState();
+      expect(state.isStarted).toBe(false);
+      expect(state.instanceId).toBeNull();
+    });
+  });
+
+  describe('attributeChangedCallback', () => {
+    it('should not process if oldValue equals newValue', () => {
+      const element = document.createElement('cat-loader');
+      container.appendChild(element);
+      const initialCore = element._core;
+      // Trigger attributeChangedCallback with same value
+      element.attributeChangedCallback('size', '120', '120');
+      // Core should not be recreated
+      expect(element._core).toBe(initialCore);
     });
   });
 });

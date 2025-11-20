@@ -76,6 +76,16 @@ describe('CatLoaderCore', () => {
       expect(() => new CatLoaderCore(container, { animationSpeed: -1 })).toThrow('Invalid configuration');
       expect(() => new CatLoaderCore(container, { animationSpeed: 0 })).toThrow('Invalid configuration');
     });
+
+    it('should throw error for invalid label type', () => {
+      expect(() => new CatLoaderCore(container, { label: 123 })).toThrow('Invalid configuration');
+      expect(() => new CatLoaderCore(container, { label: null })).toThrow('Invalid configuration');
+    });
+
+    it('should throw error for invalid ariaLabel type', () => {
+      expect(() => new CatLoaderCore(container, { ariaLabel: 123 })).toThrow('Invalid configuration');
+      expect(() => new CatLoaderCore(container, { ariaLabel: null })).toThrow('Invalid configuration');
+    });
   });
 
   describe('getTheme', () => {
@@ -188,6 +198,14 @@ describe('CatLoaderCore', () => {
 
       expect(core.wrapper.style.width).toBe('160px');
       expect(core.wrapper.style.height).toBe('160px');
+    });
+
+    it('should not recreate DOM if wrapper already exists', () => {
+      const core = new CatLoaderCore(container);
+      core.createDOM();
+      const firstWrapper = core.wrapper;
+      core.createDOM();
+      expect(core.wrapper).toBe(firstWrapper);
     });
   });
 

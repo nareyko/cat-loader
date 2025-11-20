@@ -189,6 +189,29 @@ function createAnimationCSS(animationSpeed) {
         animation: none;
       }
     }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__halo {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
   `;
 }
 

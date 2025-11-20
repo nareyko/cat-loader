@@ -8,6 +8,68 @@ A lightweight, accessible loading indicator component.
 npm install cat-loader
 ```
 
+## Quick Start
+
+### Factory API
+
+```javascript
+import { CatLoader } from 'cat-loader';
+
+const loader = CatLoader('#container', {
+  size: 120,
+  theme: 'auto',
+  label: 'Loading...',
+});
+
+loader.start();
+```
+
+### Web Component
+
+```html
+<cat-loader size="120" theme="auto" label="Loading..."></cat-loader>
+```
+
+### React
+
+```jsx
+import { CatLoader } from 'cat-loader/react';
+
+function App() {
+  return <CatLoader size={120} theme="auto" label="Loading..." />;
+}
+```
+
+### Vue 3
+
+```vue
+<template>
+  <CatLoader :size="120" theme="auto" label="Loading..." />
+</template>
+
+<script setup>
+import { CatLoader } from 'cat-loader/vue';
+</script>
+```
+
+### Angular
+
+```typescript
+import { CatLoaderComponent } from 'cat-loader/angular';
+
+@Component({
+  template: '<cat-loader [size]="120" theme="auto" label="Loading..."></cat-loader>',
+  imports: [CatLoaderComponent],
+})
+export class AppComponent {}
+```
+
+## Documentation
+
+- [API Reference](docs/API.md)
+- [Accessibility Report](docs/ACCESSIBILITY_REPORT.md)
+- [Design Tokens Guide](docs/1.0.0/tokens-guide.md)
+
 ## Development Setup
 
 ### Prerequisites

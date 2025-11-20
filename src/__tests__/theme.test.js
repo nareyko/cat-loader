@@ -376,3 +376,81 @@ describe('getCurrentTheme', () => {
     expect(theme).toBe('dark');
   });
 });
+
+describe('applyCatLoaderTheme edge cases', () => {
+  let container;
+
+  beforeEach(() => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+  });
+
+  afterEach(() => {
+    if (container && container.parentNode) {
+      container.parentNode.removeChild(container);
+    }
+  });
+
+  it('should throw error for invalid target element', () => {
+    const tokens = {
+      spacing: {
+        xs: { $type: 'dimension', $value: '4px' },
+      },
+    };
+    expect(() => {
+      applyCatLoaderTheme(tokens, { target: null });
+    }).toThrow('Target must be an HTMLElement or a valid CSS selector');
+  });
+
+  it('should handle tokens with cat-loader wrapper', () => {
+    const tokens = {
+      'cat-loader': {
+        color: {
+          fur: {
+            primary: {
+              $type: 'color',
+              $value: '#f4a460',
+            },
+          },
+        },
+      },
+    };
+    applyCatLoaderTheme(tokens, { target: container });
+    const style = container.style.getPropertyValue('--cat-color-fur-primary');
+    expect(style.trim()).toBe('#f4a460');
+  });
+
+  it('should use light token fallback when theme is light', () => {
+    const tokens = {
+      color: {
+        fur: {
+          primary: {
+            $type: 'color',
+            $value: '#000000',
+            light: { $type: 'color', $value: '#FFFFFF' },
+          },
+        },
+      },
+    };
+    applyCatLoaderTheme(tokens, { target: container, theme: 'light' });
+    const style = container.style.getPropertyValue('--cat-color-fur-primary');
+    expect(style.trim()).toBe('#FFFFFF');
+  });
+
+  it('should use dark token fallback when theme is dark', () => {
+    const tokens = {
+      color: {
+        fur: {
+          primary: {
+            $type: 'color',
+            $value: '#000000',
+            dark: { $type: 'color', $value: '#FF0000' },
+          },
+        },
+      },
+    };
+    applyCatLoaderTheme(tokens, { target: container, theme: 'dark' });
+    const style = container.style.getPropertyValue('--cat-color-fur-primary');
+    expect(style.trim()).toBe('#FF0000');
+  });
+});
