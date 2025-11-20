@@ -262,6 +262,80 @@
       </div>
     </div>
 
+    <div class="demo-section">
+      <h2>13. Event System - Event Listeners</h2>
+      <p>Open browser console to see event logs. Events: start, stop, theme-changed, error</p>
+      <div class="button-group">
+        <button onclick="startEventDemo()">Start Loader</button>
+        <button onclick="stopEventDemo()" id="stop-event-btn" disabled>Stop Loader</button>
+        <button onclick="triggerThemeChange()" id="theme-event-btn" disabled>Change Theme</button>
+      </div>
+      <div class="loader-container" id="event-demo-container"></div>
+      <div class="code-block" id="event-code">
+        const loader = CatLoader('#event-demo-container');
+        loader.on('cat-loader-start', (payload) => console.log('Started:', payload));
+        loader.on('cat-loader-stop', (payload) => console.log('Stopped:', payload));
+        loader.on('cat-loader-theme-changed', (payload) => console.log('Theme changed:', payload));
+        loader.start();
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>14. Event System - onEvent Callback</h2>
+      <p>Using onEvent configuration option for analytics integration</p>
+      <div class="button-group">
+        <button onclick="startOnEventDemo()">Start Loader</button>
+        <button onclick="stopOnEventDemo()" id="stop-onevent-btn" disabled>Stop Loader</button>
+      </div>
+      <div class="loader-container" id="onevent-demo-container"></div>
+      <div class="code-block" id="onevent-code">
+        const loader = CatLoader('#onevent-demo-container', {
+          onEvent: (eventName, payload) => {
+            console.log('Event:', eventName, payload);
+            // Send to analytics platform
+          }
+        });
+        loader.start();
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>15. Performance Marks</h2>
+      <p>Performance marks are automatically created. Check browser DevTools Performance tab.</p>
+      <div class="button-group">
+        <button onclick="startPerformanceDemo()">Start Loader</button>
+        <button onclick="stopPerformanceDemo()" id="stop-perf-btn" disabled>Stop Loader</button>
+        <button onclick="showPerformanceMeasure()" id="show-perf-btn" disabled>Show Measure</button>
+      </div>
+      <div class="loader-container" id="performance-demo-container"></div>
+      <div id="performance-output" style="margin-top: 1rem; padding: 1rem; background: #f8f8f8; border-radius: 4px;"></div>
+      <div class="code-block" id="perf-code">
+        const loader = CatLoader('#performance-demo-container');
+        loader.start();
+        // Performance mark created: loader-instanceId-start
+        loader.stop();
+        // Performance measure created: loader-instanceId-dwell
+        const measures = performance.getEntriesByName('loader-instanceId-dwell', 'measure');
+        console.log('Dwell time:', measures[0]?.duration, 'ms');
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>16. Error Handling - Silent Mode</h2>
+      <p>Silent mode suppresses console warnings. Check console to see the difference.</p>
+      <div class="button-group">
+        <button onclick="testErrorNormal()">Test Error (Normal Mode)</button>
+        <button onclick="testErrorSilent()">Test Error (Silent Mode)</button>
+      </div>
+      <div class="code-block" id="error-code">
+        // Normal mode - shows console warning
+        const loader1 = CatLoader('#nonexistent');
+        
+        // Silent mode - no console warning, returns null
+        const loader2 = CatLoader('#nonexistent', { silent: true });
+      </div>
+    </div>
+
     <script type="module">
       import { CatLoaderElement, defineCatLoaderElement } from './src/web-component.js';
       import { CatLoader } from './src/cat-loader-factory.js';
@@ -496,6 +570,133 @@
         applyCatLoaderTheme(tokens, { target: container, theme: newTheme });
         document.getElementById('current-theme').textContent = newTheme;
         displayTokens();
+      };
+
+      // Event system demo
+      let eventDemoLoader = null;
+      window.startEventDemo = function () {
+        if (eventDemoLoader) {
+          eventDemoLoader.destroy();
+        }
+        eventDemoLoader = CatLoader('#event-demo-container', {
+          size: 120,
+          theme: 'auto',
+          label: 'Event demo',
+        });
+
+        // Subscribe to events
+        eventDemoLoader.on('cat-loader-start', (payload) => {
+          console.log('[Event Demo] Loader started:', payload);
+        });
+        eventDemoLoader.on('cat-loader-stop', (payload) => {
+          console.log('[Event Demo] Loader stopped:', payload);
+        });
+        eventDemoLoader.on('cat-loader-theme-changed', (payload) => {
+          console.log('[Event Demo] Theme changed:', payload);
+        });
+        eventDemoLoader.on('cat-loader-error', (payload) => {
+          console.log('[Event Demo] Error:', payload);
+        });
+
+        eventDemoLoader.start();
+        document.getElementById('stop-event-btn').disabled = false;
+        document.getElementById('theme-event-btn').disabled = false;
+      };
+
+      window.stopEventDemo = function () {
+        if (eventDemoLoader) {
+          eventDemoLoader.stop();
+          document.getElementById('stop-event-btn').disabled = true;
+          document.getElementById('theme-event-btn').disabled = true;
+        }
+      };
+
+      window.triggerThemeChange = function () {
+        if (eventDemoLoader) {
+          const themes = ['light', 'dark', 'auto'];
+          const currentTheme = eventDemoLoader.getState().theme;
+          const nextTheme = themes[(themes.indexOf(currentTheme) + 1) % themes.length];
+          eventDemoLoader.setTheme(nextTheme);
+        }
+      };
+
+      // onEvent callback demo
+      let onEventDemoLoader = null;
+      window.startOnEventDemo = function () {
+        if (onEventDemoLoader) {
+          onEventDemoLoader.destroy();
+        }
+        onEventDemoLoader = CatLoader('#onevent-demo-container', {
+          size: 120,
+          theme: 'auto',
+          label: 'onEvent demo',
+          onEvent: (eventName, payload) => {
+            console.log('[onEvent Demo]', eventName, payload);
+            // Simulate sending to analytics
+            // analytics.track(`cat-loader-${eventName}`, payload);
+          },
+        });
+        onEventDemoLoader.start();
+        document.getElementById('stop-onevent-btn').disabled = false;
+      };
+
+      window.stopOnEventDemo = function () {
+        if (onEventDemoLoader) {
+          onEventDemoLoader.stop();
+          document.getElementById('stop-onevent-btn').disabled = true;
+        }
+      };
+
+      // Performance marks demo
+      let performanceDemoLoader = null;
+      window.startPerformanceDemo = function () {
+        if (performanceDemoLoader) {
+          performanceDemoLoader.destroy();
+        }
+        performanceDemoLoader = CatLoader('#performance-demo-container', {
+          size: 120,
+          theme: 'auto',
+          label: 'Performance demo',
+        });
+        performanceDemoLoader.start();
+        document.getElementById('stop-perf-btn').disabled = false;
+        document.getElementById('show-perf-btn').disabled = false;
+      };
+
+      window.stopPerformanceDemo = function () {
+        if (performanceDemoLoader) {
+          performanceDemoLoader.stop();
+          document.getElementById('stop-perf-btn').disabled = true;
+        }
+      };
+
+      window.showPerformanceMeasure = function () {
+        if (performanceDemoLoader) {
+          const state = performanceDemoLoader.getState();
+          const measures = performance.getEntriesByName(`${state.instanceId}-dwell`, 'measure');
+          const output = document.getElementById('performance-output');
+          if (measures.length > 0) {
+            output.innerHTML = `<strong>Performance Measure:</strong><br>Instance ID: ${state.instanceId}<br>Dwell time: ${Math.round(measures[0].duration)}ms`;
+          } else {
+            output.innerHTML = '<strong>No performance measure found.</strong> Make sure the loader has been started and stopped.';
+          }
+        }
+      };
+
+      // Error handling demo
+      window.testErrorNormal = function () {
+        console.log('Testing error in normal mode (should show warning):');
+        try {
+          CatLoader('#nonexistent-container');
+        } catch (e) {
+          console.log('Error caught:', e.message);
+        }
+      };
+
+      window.testErrorSilent = function () {
+        console.log('Testing error in silent mode (should not show warning):');
+        const loader = CatLoader('#nonexistent-container', { silent: true });
+        console.log('Loader result:', loader); // Should be null
       };
 
       // Initial display

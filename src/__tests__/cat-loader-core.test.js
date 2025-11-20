@@ -238,9 +238,22 @@ describe('CatLoaderCore', () => {
       expect(label).toBeNull();
     });
 
-    it('should throw error for non-string label', () => {
+    it('should handle error for non-string label', () => {
       const core = new CatLoaderCore(container);
-      expect(() => core.setLabel(123)).toThrow('Label must be a string');
+      let errorEmitted = false;
+      container.addEventListener('cat-loader-error', () => {
+        errorEmitted = true;
+      });
+      core.setLabel(123); // Invalid label - should not throw, but emit error event
+      expect(errorEmitted).toBe(true);
+    });
+
+    it('should handle errors gracefully with silent mode', () => {
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const core = new CatLoaderCore(container, { silent: true });
+      core.setLabel(123); // Invalid label
+      expect(consoleSpy).not.toHaveBeenCalled();
+      consoleSpy.mockRestore();
     });
   });
 
@@ -254,9 +267,44 @@ describe('CatLoaderCore', () => {
       expect(core.wrapper.classList.contains('cat-loader--light')).toBe(false);
     });
 
-    it('should throw error for invalid theme', () => {
+    it('should handle error for invalid theme', () => {
       const core = new CatLoaderCore(container);
-      expect(() => core.setTheme('invalid')).toThrow('Theme must be "auto", "light", or "dark"');
+      let errorEmitted = false;
+      container.addEventListener('cat-loader-error', () => {
+        errorEmitted = true;
+      });
+      core.setTheme('invalid'); // Invalid theme - should not throw, but emit error event
+      expect(errorEmitted).toBe(true);
+    });
+
+    it('should emit theme-changed event when theme changes', () => {
+      const core = new CatLoaderCore(container, { theme: 'light' });
+      core.createDOM();
+      let eventDetail = null;
+
+      container.addEventListener('cat-loader-theme-changed', (e) => {
+        eventDetail = e.detail;
+      });
+
+      core.setTheme('dark');
+
+      expect(eventDetail).toBeTruthy();
+      expect(eventDetail.instanceId).toBeTruthy();
+      expect(eventDetail.oldTheme).toBe('light');
+      expect(eventDetail.newTheme).toBe('dark');
+    });
+
+    it('should not emit theme-changed event if theme does not change', () => {
+      const core = new CatLoaderCore(container, { theme: 'light' });
+      core.createDOM();
+      let eventCount = 0;
+
+      container.addEventListener('cat-loader-theme-changed', () => {
+        eventCount++;
+      });
+
+      core.setTheme('light'); // Same theme
+      expect(eventCount).toBe(0);
     });
   });
 
@@ -310,6 +358,28 @@ describe('CatLoaderCore', () => {
 
       expect(core.wrapper).toBe(firstWrapper);
     });
+
+    it('should create performance mark on start', () => {
+      const core = new CatLoaderCore(container);
+      const markSpy = vi.spyOn(performance, 'mark').mockImplementation(() => {});
+      core.start();
+      expect(markSpy).toHaveBeenCalledWith(`${core.instanceId}-start`);
+      markSpy.mockRestore();
+    });
+
+    it('should handle errors during start and attempt cleanup', () => {
+      const core = new CatLoaderCore(container);
+      const originalAppendChild = container.appendChild;
+      container.appendChild = vi.fn(() => {
+        throw new Error('DOM error');
+      });
+
+      expect(() => core.start()).toThrow('DOM error');
+      expect(core.wrapper).toBeNull();
+      expect(core.isStarted).toBe(false);
+
+      container.appendChild = originalAppendChild;
+    });
   });
 
   describe('stop', () => {
@@ -344,6 +414,17 @@ describe('CatLoaderCore', () => {
       const core = new CatLoaderCore(container);
       expect(() => core.stop()).not.toThrow();
     });
+
+    it('should create performance measure on stop', () => {
+      const core = new CatLoaderCore(container);
+      const markSpy = vi.spyOn(performance, 'mark').mockImplementation(() => {});
+      const measureSpy = vi.spyOn(performance, 'measure').mockImplementation(() => {});
+      core.start();
+      markSpy.mockRestore();
+      core.stop();
+      expect(measureSpy).toHaveBeenCalledWith(`${core.instanceId}-dwell`, `${core.instanceId}-start`);
+      measureSpy.mockRestore();
+    });
   });
 
   describe('destroy', () => {
@@ -367,6 +448,126 @@ describe('CatLoaderCore', () => {
       expect(state.config.size).toBe(160);
       expect(state.config.theme).toBe('dark');
       expect(state.instanceId).toBeTruthy();
+    });
+  });
+
+  describe('onEvent callback', () => {
+    it('should call onEvent callback when event is emitted', () => {
+      const onEventSpy = vi.fn();
+      const core = new CatLoaderCore(container, { onEvent: onEventSpy });
+      core.start();
+
+      expect(onEventSpy).toHaveBeenCalledWith(
+        'cat-loader-start',
+        expect.objectContaining({
+          instanceId: expect.any(String),
+          timestamp: expect.any(Number),
+          size: 120,
+        })
+      );
+    });
+
+    it('should not break loader if onEvent callback throws', () => {
+      const onEventSpy = vi.fn(() => {
+        throw new Error('Callback error');
+      });
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const core = new CatLoaderCore(container, { onEvent: onEventSpy });
+
+      expect(() => core.start()).not.toThrow();
+      expect(core.isStarted).toBe(true);
+
+      consoleSpy.mockRestore();
+    });
+  });
+
+  describe('on/off event helpers', () => {
+    it('should subscribe to events with on()', () => {
+      const core = new CatLoaderCore(container);
+      const callback = vi.fn();
+      core.on('cat-loader-start', callback);
+      core.start();
+
+      expect(callback).toHaveBeenCalledWith(
+        expect.objectContaining({
+          instanceId: expect.any(String),
+        })
+      );
+    });
+
+    it('should unsubscribe from events with off()', () => {
+      const core = new CatLoaderCore(container);
+      const callback = vi.fn();
+      core.on('cat-loader-start', callback);
+      core.off('cat-loader-start', callback);
+      core.start();
+
+      expect(callback).not.toHaveBeenCalled();
+    });
+
+    it('should support multiple listeners per event', () => {
+      const core = new CatLoaderCore(container);
+      const callback1 = vi.fn();
+      const callback2 = vi.fn();
+      core.on('cat-loader-start', callback1);
+      core.on('cat-loader-start', callback2);
+      core.start();
+
+      expect(callback1).toHaveBeenCalled();
+      expect(callback2).toHaveBeenCalled();
+    });
+
+    it('should remove all listeners when off() called without callback', () => {
+      const core = new CatLoaderCore(container);
+      const callback1 = vi.fn();
+      const callback2 = vi.fn();
+      core.on('cat-loader-start', callback1);
+      core.on('cat-loader-start', callback2);
+      core.off('cat-loader-start');
+      core.start();
+
+      expect(callback1).not.toHaveBeenCalled();
+      expect(callback2).not.toHaveBeenCalled();
+    });
+
+    it('should throw error if on() called with non-function callback', () => {
+      const core = new CatLoaderCore(container);
+      expect(() => core.on('cat-loader-start', 'not a function')).toThrow('Callback must be a function');
+    });
+  });
+
+  describe('error handling', () => {
+    it('should emit error event on errors', () => {
+      const core = new CatLoaderCore(container);
+      let errorDetail = null;
+
+      container.addEventListener('cat-loader-error', (e) => {
+        errorDetail = e.detail;
+      });
+
+      core.setLabel(123); // Invalid label
+
+      expect(errorDetail).toBeTruthy();
+      expect(errorDetail.error.type).toBe('InvalidLabel');
+      expect(errorDetail.error.message).toContain('Label must be a string');
+    });
+
+    it('should suppress console warnings in silent mode', () => {
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const core = new CatLoaderCore(container, { silent: true });
+      core.setLabel(123); // Invalid label
+
+      expect(consoleSpy).not.toHaveBeenCalled();
+      consoleSpy.mockRestore();
+    });
+
+    it('should log warnings when not in silent mode', () => {
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const core = new CatLoaderCore(container, { silent: false });
+      core.setLabel(123); // Invalid label
+
+      expect(consoleSpy).toHaveBeenCalled();
+      consoleSpy.mockRestore();
     });
   });
 });

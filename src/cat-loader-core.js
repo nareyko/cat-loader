@@ -17,6 +17,8 @@ const DEFAULT_CONFIG = {
   animationSpeed: 1.0,
   label: '',
   ariaLabel: 'Loading',
+  onEvent: null,
+  silent: false,
 };
 
 /**
@@ -51,6 +53,14 @@ function validateConfig(config) {
 
   if (config.ariaLabel !== undefined && typeof config.ariaLabel !== 'string') {
     errors.push('ariaLabel must be a string');
+  }
+
+  if (config.onEvent !== undefined && typeof config.onEvent !== 'function' && config.onEvent !== null) {
+    errors.push('onEvent must be a function or null');
+  }
+
+  if (config.silent !== undefined && typeof config.silent !== 'boolean') {
+    errors.push('silent must be a boolean');
   }
 
   return {
@@ -243,6 +253,8 @@ export class CatLoaderCore {
     this.isStarted = false;
     this.startTime = null;
     this.instanceId = `cat-loader-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    this.eventListeners = new Map(); // Track event listeners for on/off helpers
+    this.previousTheme = this.getTheme(); // Track theme for theme-changed event
   }
 
   /**
@@ -285,10 +297,20 @@ export class CatLoaderCore {
     srText.textContent = this.config.label || this.config.ariaLabel;
     this.wrapper.appendChild(srText);
 
-    // Create SVG
+    // Create SVG with fallback handling
     const svgContainer = document.createElement('div');
     svgContainer.className = 'cat-loader__svg-container';
-    svgContainer.innerHTML = createCatSVG(this.config.size);
+    try {
+      svgContainer.innerHTML = createCatSVG(this.config.size);
+    } catch (error) {
+      // Fallback to static text if SVG creation fails
+      this.handleError(error, 'SVGCreationError');
+      const fallbackText = document.createElement('div');
+      fallbackText.className = 'cat-loader__fallback';
+      fallbackText.style.cssText = 'text-align: center; padding: 20px; font-size: 14px; color: currentColor;';
+      fallbackText.textContent = 'Loading...';
+      svgContainer.appendChild(fallbackText);
+    }
     this.wrapper.appendChild(svgContainer);
 
     // Create label if provided
@@ -311,30 +333,35 @@ export class CatLoaderCore {
    */
   setLabel(label) {
     if (typeof label !== 'string') {
-      throw new Error('Label must be a string');
+      this.handleError(new Error('Label must be a string'), 'InvalidLabel');
+      return;
     }
 
-    this.config.label = label;
+    try {
+      this.config.label = label;
 
-    if (this.wrapper) {
-      const srText = this.wrapper.querySelector('.cat-loader__sr-text');
-      if (srText) {
-        srText.textContent = label || this.config.ariaLabel;
-      }
-
-      const labelEl = this.wrapper.querySelector('.cat-loader__label');
-      if (label) {
-        if (labelEl) {
-          labelEl.textContent = label;
-        } else {
-          const newLabel = document.createElement('div');
-          newLabel.className = 'cat-loader__label';
-          newLabel.textContent = label;
-          this.wrapper.appendChild(newLabel);
+      if (this.wrapper) {
+        const srText = this.wrapper.querySelector('.cat-loader__sr-text');
+        if (srText) {
+          srText.textContent = label || this.config.ariaLabel;
         }
-      } else if (labelEl) {
-        labelEl.remove();
+
+        const labelEl = this.wrapper.querySelector('.cat-loader__label');
+        if (label) {
+          if (labelEl) {
+            labelEl.textContent = label;
+          } else {
+            const newLabel = document.createElement('div');
+            newLabel.className = 'cat-loader__label';
+            newLabel.textContent = label;
+            this.wrapper.appendChild(newLabel);
+          }
+        } else if (labelEl) {
+          labelEl.remove();
+        }
       }
+    } catch (error) {
+      this.handleError(error, 'SetLabelError');
     }
   }
 
@@ -344,17 +371,30 @@ export class CatLoaderCore {
    */
   setTheme(theme) {
     if (!['auto', 'light', 'dark'].includes(theme)) {
-      throw new Error('Theme must be "auto", "light", or "dark"');
+      this.handleError(new Error('Theme must be "auto", "light", or "dark"'), 'InvalidTheme');
+      return;
     }
 
+    const oldTheme = this.previousTheme;
     this.config.theme = theme;
+    const newTheme = this.getTheme();
 
     if (this.wrapper) {
       // Remove existing theme classes
       this.wrapper.classList.remove('cat-loader--light', 'cat-loader--dark');
       // Add new theme class
-      const currentTheme = this.getTheme();
-      this.wrapper.classList.add(`cat-loader--${currentTheme}`);
+      this.wrapper.classList.add(`cat-loader--${newTheme}`);
+    }
+
+    // Emit theme-changed event if theme actually changed
+    if (oldTheme !== newTheme) {
+      this.previousTheme = newTheme;
+      this.emitEvent('cat-loader-theme-changed', {
+        instanceId: this.instanceId,
+        timestamp: Date.now(),
+        oldTheme,
+        newTheme,
+      });
     }
   }
 
@@ -366,18 +406,42 @@ export class CatLoaderCore {
       return; // Already started
     }
 
-    this.createDOM();
-    this.container.appendChild(this.wrapper);
-    this.isStarted = true;
-    this.startTime = Date.now();
+    try {
+      this.createDOM();
+      this.container.appendChild(this.wrapper);
+      this.isStarted = true;
+      this.startTime = Date.now();
 
-    // Emit start event
-    this.emitEvent('cat-loader-start', {
-      instanceId: this.instanceId,
-      timestamp: this.startTime,
-      size: this.config.size,
-      theme: this.getTheme(),
-    });
+      // Create performance mark
+      if (typeof performance !== 'undefined' && performance.mark) {
+        try {
+          performance.mark(`${this.instanceId}-start`);
+        } catch {
+          // Ignore performance mark errors
+        }
+      }
+
+      // Emit start event
+      this.emitEvent('cat-loader-start', {
+        instanceId: this.instanceId,
+        timestamp: this.startTime,
+        size: this.config.size,
+        theme: this.getTheme(),
+      });
+    } catch (error) {
+      this.handleError(error, 'StartError');
+      // Attempt cleanup
+      if (this.wrapper && this.wrapper.parentNode) {
+        try {
+          this.wrapper.parentNode.removeChild(this.wrapper);
+        } catch {
+          // Ignore cleanup errors
+        }
+      }
+      this.wrapper = null;
+      this.styleElement = null;
+      throw error;
+    }
   }
 
   /**
@@ -388,31 +452,81 @@ export class CatLoaderCore {
       return; // Not started
     }
 
-    const duration = this.startTime ? Date.now() - this.startTime : 0;
+    try {
+      const duration = this.startTime ? Date.now() - this.startTime : 0;
 
-    if (this.wrapper && this.wrapper.parentNode) {
-      this.wrapper.parentNode.removeChild(this.wrapper);
+      // Create performance measure
+      if (typeof performance !== 'undefined' && performance.measure && this.startTime) {
+        try {
+          performance.measure(`${this.instanceId}-dwell`, `${this.instanceId}-start`);
+        } catch {
+          // Ignore performance measure errors
+        }
+      }
+
+      if (this.wrapper && this.wrapper.parentNode) {
+        this.wrapper.parentNode.removeChild(this.wrapper);
+      }
+
+      this.wrapper = null;
+      this.styleElement = null;
+      this.isStarted = false;
+
+      // Emit stop event
+      this.emitEvent('cat-loader-stop', {
+        instanceId: this.instanceId,
+        timestamp: Date.now(),
+        duration,
+      });
+    } catch (error) {
+      this.handleError(error, 'StopError');
+      // Attempt cleanup
+      this.wrapper = null;
+      this.styleElement = null;
+      this.isStarted = false;
+      throw error;
     }
-
-    this.wrapper = null;
-    this.styleElement = null;
-    this.isStarted = false;
-
-    // Emit stop event
-    this.emitEvent('cat-loader-stop', {
-      instanceId: this.instanceId,
-      timestamp: Date.now(),
-      duration,
-    });
   }
 
   /**
    * Destroys the loader instance
    */
   destroy() {
-    this.stop();
-    this.container = null;
-    this.config = null;
+    try {
+      this.stop();
+      // Remove all event listeners
+      this.eventListeners.clear();
+      this.container = null;
+      this.config = null;
+    } catch (error) {
+      this.handleError(error, 'DestroyError');
+      // Force cleanup
+      this.eventListeners.clear();
+      this.container = null;
+      this.config = null;
+    }
+  }
+
+  /**
+   * Handles errors with optional silent mode and error event emission
+   * @param {Error} error - Error object
+   * @param {string} errorType - Error type identifier
+   */
+  handleError(error, errorType = 'UnknownError') {
+    if (!this.config.silent) {
+      console.warn(`[CatLoader] ${errorType}:`, error.message);
+    }
+
+    // Emit error event
+    this.emitEvent('cat-loader-error', {
+      instanceId: this.instanceId,
+      timestamp: Date.now(),
+      error: {
+        type: errorType,
+        message: error.message,
+        stack: error.stack,
+      },
+    });
   }
 
   /**
@@ -423,13 +537,107 @@ export class CatLoaderCore {
   emitEvent(eventName, detail) {
     if (!this.container) return;
 
-    const event = new CustomEvent(eventName, {
-      detail,
-      bubbles: true,
-      cancelable: true,
-    });
+    try {
+      const event = new CustomEvent(eventName, {
+        detail,
+        bubbles: true,
+        cancelable: true,
+      });
 
-    this.container.dispatchEvent(event);
+      this.container.dispatchEvent(event);
+
+      // Call onEvent callback if provided
+      if (this.config.onEvent && typeof this.config.onEvent === 'function') {
+        try {
+          this.config.onEvent(eventName, detail);
+        } catch (callbackError) {
+          // Don't break loader if onEvent callback throws
+          console.warn('[CatLoader] onEvent callback error:', callbackError);
+        }
+      }
+    } catch (eventError) {
+      // Don't break loader if event emission fails
+      if (!this.config.silent) {
+        console.warn('[CatLoader] Event emission error:', eventError);
+      }
+    }
+  }
+
+  /**
+   * Subscribes to an event
+   * @param {string} eventName - Event name
+   * @param {Function} callback - Callback function
+   */
+  on(eventName, callback) {
+    if (typeof callback !== 'function') {
+      throw new Error('Callback must be a function');
+    }
+
+    if (!this.eventListeners.has(eventName)) {
+      this.eventListeners.set(eventName, []);
+    }
+
+    this.eventListeners.get(eventName).push(callback);
+
+    // Also add DOM event listener for consistency
+    if (this.container) {
+      const handler = (e) => {
+        callback(e.detail);
+      };
+      this.container.addEventListener(eventName, handler);
+      // Store handler reference for cleanup
+      if (!this._domEventHandlers) {
+        this._domEventHandlers = new Map();
+      }
+      if (!this._domEventHandlers.has(eventName)) {
+        this._domEventHandlers.set(eventName, []);
+      }
+      this._domEventHandlers.get(eventName).push({ handler, callback });
+    }
+  }
+
+  /**
+   * Unsubscribes from an event
+   * @param {string} eventName - Event name
+   * @param {Function} callback - Callback function to remove (optional, removes all if not provided)
+   */
+  off(eventName, callback) {
+    if (callback) {
+      // Remove specific callback
+      if (this.eventListeners.has(eventName)) {
+        const listeners = this.eventListeners.get(eventName);
+        const index = listeners.indexOf(callback);
+        if (index > -1) {
+          listeners.splice(index, 1);
+        }
+      }
+
+      // Remove DOM event listener
+      if (this._domEventHandlers && this._domEventHandlers.has(eventName)) {
+        const handlers = this._domEventHandlers.get(eventName);
+        const handlerEntry = handlers.find((h) => h.callback === callback);
+        if (handlerEntry && this.container) {
+          this.container.removeEventListener(eventName, handlerEntry.handler);
+          handlers.splice(handlers.indexOf(handlerEntry), 1);
+        }
+      }
+    } else {
+      // Remove all callbacks for this event
+      if (this.eventListeners.has(eventName)) {
+        this.eventListeners.delete(eventName);
+      }
+
+      // Remove all DOM event listeners
+      if (this._domEventHandlers && this._domEventHandlers.has(eventName)) {
+        const handlers = this._domEventHandlers.get(eventName);
+        handlers.forEach((h) => {
+          if (this.container) {
+            this.container.removeEventListener(eventName, h.handler);
+          }
+        });
+        this._domEventHandlers.delete(eventName);
+      }
+    }
   }
 
   /**
