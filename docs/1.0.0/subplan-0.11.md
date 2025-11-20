@@ -1,8 +1,10 @@
 # Subplan 0.11 – Print Styles & Static Fallbacks
 
 **Estimated Duration:** 8 hours  
-**Dependencies:** Subplan 0.5 (core component), Subplan 0.3 (CSS contracts)  
+**Dependencies:** Subplan 0.5 (core component), Subplan 0.3 (CSS contracts), Subplan 0.7 (events) ✅ COMPLETE  
 **Deliverables:** Print-safe styles, static fallback assets, media query support, documentation
+
+**Status from Subplan 0.7:** Event system is complete. Consider how print/fallback scenarios interact with events (e.g., should timeout events be disabled in print mode?).
 
 ---
 
@@ -63,6 +65,7 @@
    - Create `@media print` rules in CSS
    - Hide animated loader (`display: none !important`)
    - Add optional placeholder text option
+   - Consider disabling timeout events in print mode (optional feature from 0.7)
    - Test in browser print preview
    - Document print behavior
 
@@ -98,9 +101,32 @@
 
 7. **Update Demo Page** (0.5h)
    - Add demo examples for print styles (show print preview behavior)
-   - Add demo examples for static fallback assets
-   - Add demo examples for media query support (prefers-contrast, prefers-reduced-transparency)
-   - Add interactive controls to test print/fallback modes
+   - Consider demo for static fallback with event system disabled
+
+## Insights from Subplan 0.7 (2024-12-19)
+
+**Event System Considerations:**
+
+- Event system is complete with all optional features (timeout, Performance Observer, PII redaction)
+- Consider whether timeout events should be disabled in print mode or static fallback scenarios
+- Performance Observer may not be relevant for static fallbacks (no JavaScript)
+- Event cleanup is critical - ensure no event listeners remain in print/fallback modes
+
+**Optional Features Impact:**
+
+- **Timeout:** May need to be disabled or handled differently in print/fallback scenarios
+- **Performance Observer:** Not applicable for static fallbacks (no JS execution)
+- **PII Redaction:** Still relevant for any analytics that might run before print/fallback
+
+**Implementation Notes:**
+
+- Static fallback assets should work without JavaScript (no event system needed)
+- Print styles should hide animated loader but may want to preserve static placeholder
+- Media queries (`prefers-contrast`, `prefers-reduced-transparency`) work independently of event system
+- Consider adding configuration option to disable events in print mode if needed
+  - Add demo examples for static fallback assets
+  - Add demo examples for media query support (prefers-contrast, prefers-reduced-transparency)
+  - Add interactive controls to test print/fallback modes
 
 8. **Update Next Subplan** (0.5h)
    - Document any print rendering issues

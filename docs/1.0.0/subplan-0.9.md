@@ -1,8 +1,10 @@
 # Subplan 0.9 – Framework Wrappers (React, Vue, Angular)
 
 **Estimated Duration:** 8 hours  
-**Dependencies:** Subplan 0.5 (core component), Subplan 0.7 (events)  
+**Dependencies:** Subplan 0.5 (core component), Subplan 0.7 (events) ✅ COMPLETE  
 **Deliverables:** React, Vue 3, and Angular wrapper components with TypeScript definitions
+
+**Status from Subplan 0.7:** All event system features are complete, including optional features (timeout, Performance Observer, PII redaction). Framework wrappers should expose all available options.
 
 ---
 
@@ -34,20 +36,23 @@
 ### Story 0.9.1: As a front-end platform engineer, I need React wrapper so our team can use the loader without manual glue code (Story 4).
 
 - **Acceptance Criteria:**
-  - React component `<CatLoader />` exposes all core props
+  - React component `<CatLoader />` exposes all core props (including `timeout`, `enablePerformanceObserver`, `onEvent`)
   - Component uses factory API or web component internally
   - Proper cleanup on unmount (no memory leaks)
   - TypeScript definitions included
   - Hook `useCatLoader()` available for ref-based control
+  - All event types supported (start, stop, theme-changed, error, timeout, performance-measure)
+  - PII redaction utilities accessible via imports
 
 ### Story 0.9.2: As a Vue developer, I need Vue 3 wrapper with composable API.
 
 - **Acceptance Criteria:**
-  - Vue component `<CatLoader />` with prop validation
+  - Vue component `<CatLoader />` with prop validation (including optional features)
   - Composable `useCatLoader()` with reactive state
   - Auto-cleanup on `onUnmounted`
   - TypeScript definitions included
-  - Event emission works correctly
+  - Event emission works correctly (all event types including timeout and performance-measure)
+  - Optional features accessible (timeout, enablePerformanceObserver, onEvent)
 
 ### Story 0.9.3: As an Angular developer, I need Angular standalone component wrapper.
 
@@ -56,6 +61,8 @@
   - Proper `NgZone` integration for animations
   - TypeScript definitions included
   - Cleanup on component destroy
+  - All optional features exposed as inputs (timeout, enablePerformanceObserver)
+  - All event types emitted as outputs (including timeout and performance-measure)
 
 ---
 
@@ -75,29 +82,39 @@
    - Implement `useCatLoader(ref, options)` hook
    - Add proper ref forwarding
    - Add cleanup in `useEffect`
+   - Support all optional features: `timeout`, `enablePerformanceObserver`, `onEvent`
+   - Support all event types: start, stop, theme-changed, error, timeout, performance-measure
+   - Export PII redaction utilities: `import { redactPII } from '@cat-loader/react'`
    - Create TypeScript definitions
 
 3. **Vue 3 Wrapper Implementation** (2.5h)
    - Create `@cat-loader/vue` package or `src/vue/` directory
    - Implement `CatLoader.vue` component
    - Implement `useCatLoader(options)` composable
-   - Add prop validation
-   - Add event emission
+   - Add prop validation (including optional features)
+   - Add event emission (all event types including timeout and performance-measure)
+   - Support optional features: `timeout`, `enablePerformanceObserver`, `onEvent`
+   - Export PII redaction utilities: `import { redactPII } from '@cat-loader/vue'`
    - Auto-cleanup via `onUnmounted`
    - Create TypeScript definitions
 
 4. **Angular Wrapper Implementation** (2h)
    - Create `@cat-loader/angular` package or `src/angular/` directory
    - Implement standalone component with `@Input()` and `@Output()`
+   - Add `@Input()` for optional features: `timeout`, `enablePerformanceObserver`
+   - Add `@Output()` for all event types: start, stop, theme-changed, error, timeout, performance-measure
    - Integrate with `NgZone` for animations
    - Add proper lifecycle hooks
+   - Export PII redaction utilities: `import { redactPII } from '@cat-loader/angular'`
    - Create TypeScript definitions
 
 5. **Documentation & Examples** (0.5h)
    - Update README with framework-specific installation
    - Add usage examples for each framework
-   - Document props/events mapping
+   - Document props/events mapping (including optional features)
+   - Include examples for timeout, Performance Observer, and PII redaction
    - Include TypeScript usage examples
+   - Document how to use optional features in each framework
 
 6. **Testing** (0.5h)
    - Unit tests for React wrapper (React Testing Library)
@@ -227,6 +244,44 @@ And no memory leaks must occur
 
 ---
 
+## Insights from Subplan 0.7 (2024-12-19)
+
+**Event System Status:**
+
+- ✅ All event types implemented: `cat-loader-start`, `cat-loader-stop`, `cat-loader-theme-changed`, `cat-loader-error`, `cat-loader-timeout`, `cat-loader-performance-measure`
+- ✅ Event system is lightweight and performant (no overhead concerns)
+- ✅ Events bubble correctly via CustomEvent
+- ✅ on/off helpers work well for event subscription
+- ✅ All 176 tests passing (18 new tests for optional features)
+
+**Optional Features Available:**
+
+- ✅ **Timeout:** `timeout` configuration option (milliseconds) - emits `cat-loader-timeout` event
+- ✅ **Performance Observer:** `enablePerformanceObserver` option - automatically tracks performance measures
+- ✅ **PII Redaction:** Built-in utilities (`redactPII`, `createRedactedEventHandler`) exported from main module
+
+**Implementation Notes:**
+
+- Event payloads include: instanceId, timestamp, duration, theme, size (event-specific)
+- Timeout event includes: instanceId, timestamp, duration, timeout value
+- Performance measure event includes: instanceId, timestamp, duration, startTime
+- PII redaction supports: hashing instanceId, custom field redaction, nested objects, custom redactors
+
+**Framework Wrapper Considerations:**
+
+- Wrappers should expose all optional features as props/inputs
+- Event handlers should support all event types (including timeout and performance-measure)
+- PII redaction utilities should be accessible via framework-specific imports
+- Consider framework-specific patterns for optional features (e.g., React hooks for Performance Observer)
+- Event cleanup is critical - ensure all event listeners are removed on unmount
+
+**Testing Insights:**
+
+- Fake timers work well for timeout testing (use `vi.useFakeTimers()`)
+- Performance Observer requires class-based mocks (not `vi.fn()`)
+- Event listener cleanup must be tested to prevent memory leaks
+- All lifecycle methods should be wrapped in try/catch for error handling
+
 ## Update Next Subplan (0.11) Tasks
 
 After completing this subplan, update `subplan-0.11.md` with:
@@ -235,16 +290,19 @@ After completing this subplan, update `subplan-0.11.md` with:
    - Document any framework-specific bugs
    - Note any performance concerns
    - Record any compatibility issues
+   - Document optional feature integration challenges
 
 2. **TypeScript Feedback:**
    - Document any type definition improvements needed
-   - Note any missing type exports
+   - Note any missing type exports (especially for optional features)
    - Record any strict mode issues
+   - Document PII redaction utility types
 
 3. **Documentation Gaps:**
-   - Note any missing framework examples
+   - Note any missing framework examples (especially for optional features)
    - Document any integration challenges
    - Record any build tool issues
+   - Document framework-specific patterns for optional features
 
 ---
 

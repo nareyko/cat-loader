@@ -269,13 +269,14 @@ And the loader must continue to function (albeit without animation)
 
 ---
 
-## Update Next Subplan (0.9) Tasks
+## Update Next Subplan (0.9) Tasks ✅ COMPLETED (2024-12-19)
 
 After completing this subplan, update `subplan-0.9.md` with:
 
 1. **Event System Gaps:** ✅ COMPLETED
    - ✅ All required event types implemented (`cat-loader-start`, `cat-loader-stop`, `cat-loader-theme-changed`, `cat-loader-error`)
-   - ⚠️ `cat-loader-timeout` event not yet implemented (can be added if timeout feature is needed)
+   - ✅ `cat-loader-timeout` event implemented (optional feature completed)
+   - ✅ `cat-loader-performance-measure` event implemented (optional feature completed)
    - ✅ Event payload structure includes all required fields (instanceId, timestamp, duration, theme, size)
    - ✅ No performance concerns identified - event system is lightweight
    - ✅ Event bubbling works correctly (events bubble by default via CustomEvent)
@@ -285,8 +286,10 @@ After completing this subplan, update `subplan-0.9.md` with:
    - ✅ Integration examples created for Google Analytics, Segment, Datadog RUM
    - ✅ onEvent callback and on/off methods work well for analytics integration
    - ✅ Performance marks integration documented and working
+   - ✅ Performance Observer integration documented and working
+   - ✅ PII redaction utilities documented and working
    - ✅ No platform-specific issues identified
-   - ✅ All 156 tests passing
+   - ✅ All 176 tests passing
 
 3. **Error Handling Edge Cases:** ✅ COMPLETED
    - ✅ All major error scenarios handled (missing container, duplicate mounts, asset failures, invalid config)
@@ -295,14 +298,20 @@ After completing this subplan, update `subplan-0.9.md` with:
    - ✅ Try/catch wrapping ensures cleanup on failures
    - ✅ Duplicate mount detection reuses existing instance
    - ✅ Asset fallback to static text implemented
-   - ⚠️ Timeout handling not yet implemented (can be added if needed)
+   - ✅ Timeout handling implemented (optional feature completed)
 
 4. **Performance Monitoring:** ✅ COMPLETED
    - ✅ Performance marks working correctly (performance.mark on start)
    - ✅ Performance measures track dwell time accurately (performance.measure on stop)
+   - ✅ Performance Observer integration implemented (optional feature completed)
    - ✅ No overhead concerns - event system is minimal
    - ✅ RUM integration examples provided in documentation
    - ✅ Demo page includes performance marks examples
+
+**Next Subplan Updates:** ✅ COMPLETED
+
+- ✅ Subplan 0.9 updated with insights from 0.7 (event system, optional features, testing patterns)
+- ✅ Subplan 0.11 updated with insights from 0.7 (event system considerations for print/fallback)
 
 ---
 
