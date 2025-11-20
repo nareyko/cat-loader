@@ -479,6 +479,35 @@ describe('CatLoaderCore', () => {
       // Note: Full memory profiling requires browser DevTools
       expect(container).toBeTruthy();
     });
+
+    it('should handle errors during destroy gracefully', () => {
+      const core = new CatLoaderCore(container);
+      core.start();
+      core.on('cat-loader-start', vi.fn());
+
+      // Mock removeEventListener to throw an error
+      const originalRemove = container.removeEventListener;
+      let removeCallCount = 0;
+      container.removeEventListener = vi.fn((eventName, handler) => {
+        removeCallCount++;
+        if (removeCallCount === 1) {
+          throw new Error('RemoveEventListener error');
+        }
+        originalRemove.call(container, eventName, handler);
+      });
+
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+      // Destroy should not throw, but should handle errors gracefully
+      expect(() => core.destroy()).not.toThrow();
+
+      // Verify cleanup still happened
+      expect(core.container).toBeNull();
+      expect(core.config).toBeNull();
+
+      consoleSpy.mockRestore();
+      container.removeEventListener = originalRemove;
+    });
   });
 
   describe('getState', () => {
@@ -520,6 +549,59 @@ describe('CatLoaderCore', () => {
       expect(core.isStarted).toBe(true);
 
       consoleSpy.mockRestore();
+    });
+
+    it('should handle event emission errors gracefully', () => {
+      const core = new CatLoaderCore(container);
+      core.start();
+
+      // Mock dispatchEvent to throw an error
+      const originalDispatch = container.dispatchEvent;
+      let dispatchCalled = false;
+      container.dispatchEvent = vi.fn(() => {
+        dispatchCalled = true;
+        throw new Error('Event dispatch error');
+      });
+
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+      // Try to emit an event by calling setTheme which emits theme-changed event
+      expect(() => {
+        core.setTheme('dark');
+      }).not.toThrow();
+
+      // Verify dispatchEvent was called (event emission attempted)
+      expect(dispatchCalled).toBe(true);
+
+      // Verify warning was logged
+      expect(consoleSpy).toHaveBeenCalled();
+
+      consoleSpy.mockRestore();
+      container.dispatchEvent = originalDispatch;
+    });
+
+    it('should handle event emission errors in silent mode', () => {
+      const core = new CatLoaderCore(container, { silent: true });
+      core.start();
+
+      // Mock dispatchEvent to throw an error
+      const originalDispatch = container.dispatchEvent;
+      container.dispatchEvent = vi.fn(() => {
+        throw new Error('Event dispatch error');
+      });
+
+      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+      // Try to emit an event - should not throw and should not log
+      expect(() => {
+        core.setLabel('Test');
+      }).not.toThrow();
+
+      // Verify warning was not logged in silent mode
+      expect(consoleSpy).not.toHaveBeenCalled();
+
+      consoleSpy.mockRestore();
+      container.dispatchEvent = originalDispatch;
     });
   });
 

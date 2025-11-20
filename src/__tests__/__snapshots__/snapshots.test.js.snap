@@ -1,0 +1,3823 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Snapshot Tests > Factory API - Combined Configurations > should match snapshot for dark theme with label and size 200 1`] = `
+"<div class="cat-loader cat-loader--dark" role="status" aria-live="polite" aria-label="Loading" style="width: 200px; height: 200px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading content...</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="200" height="200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><div class="cat-loader__label">Loading content...</div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Combined Configurations > should match snapshot for light theme with label and size 160 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 160px; height: 160px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Processing...</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="160" height="160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><div class="cat-loader__label">Processing...</div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot with both label and aria-label 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Please wait while content loads" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading...</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><div class="cat-loader__label">Loading...</div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot with custom aria-label 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Please wait" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Please wait</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot with label 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading data...</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><div class="cat-loader__label">Loading data...</div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Label Variations > should match snapshot without label 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot for size 80 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 80px; height: 80px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="80" height="80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot for size 120 (default) 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot for size 160 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 160px; height: 160px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="160" height="160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Size Variations > should match snapshot for size 200 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 200px; height: 200px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="200" height="200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot for auto theme 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot for dark theme 1`] = `
+"<div class="cat-loader cat-loader--dark" role="status" aria-live="polite" aria-label="Loading" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > Factory API - Theme Variations > should match snapshot for light theme 1`] = `
+"<div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div>"
+`;
+
+exports[`Snapshot Tests > SVG Structure Snapshots > should match snapshot for SVG structure 1`] = `
+"<svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>"
+`;
+
+exports[`Snapshot Tests > SVG Structure Snapshots > should match snapshot for SVG structure with different size 1`] = `
+"<svg class="cat-loader__svg" viewBox="0 0 120 120" width="200" height="200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>"
+`;
+
+exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot for web component with all attributes 1`] = `
+"<cat-loader size="200" theme="light" label="Processing data..." aria-label="Custom loading message"><div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Custom loading message" style="width: 200px; height: 200px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Processing data...</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="200" height="200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><div class="cat-loader__label">Processing data...</div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div></cat-loader>"
+`;
+
+exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot for web component with default attributes 1`] = `
+"<cat-loader><div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div></cat-loader>"
+`;
+
+exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot for web component with label attribute 1`] = `
+"<cat-loader label="Loading..."><div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading...</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><div class="cat-loader__label">Loading...</div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div></cat-loader>"
+`;
+
+exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot for web component with size attribute 1`] = `
+"<cat-loader size="160"><div class="cat-loader cat-loader--light" role="status" aria-live="polite" aria-label="Loading" style="width: 160px; height: 160px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="160" height="160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div></cat-loader>"
+`;
+
+exports[`Snapshot Tests > Web Component API - Snapshots > should match snapshot for web component with theme attribute 1`] = `
+"<cat-loader theme="dark"><div class="cat-loader cat-loader--dark" role="status" aria-live="polite" aria-label="Loading" style="width: 120px; height: 120px;"><span class="cat-loader__sr-text" style="position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0px;">Loading</span><div class="cat-loader__svg-container">
+    <svg class="cat-loader__svg" viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="collar-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="coloredBlur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <!-- Cat Body (rendered first, behind collar) -->
+      <g class="cat-loader__body">
+        <!-- Body -->
+        <ellipse cx="60" cy="70" rx="20" ry="18" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Tail -->
+        <path d="M 80 70 Q 90 60 95 50 Q 90 55 85 60" stroke="var(--cat-color-fur-primary, #F4A460)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Hind paws (static) -->
+        <ellipse cx="50" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <ellipse cx="70" cy="85" rx="6" ry="8" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+      </g>
+      
+      <!-- Protective Collar (around neck) - rendered before head so head appears in front -->
+      <!-- Head center is at y=40, paw is at y=75, collar positioned between them at y=47 -->
+      <g class="cat-loader__collar" transform-origin="60 47">
+        <!-- Collar base ring (outer) -->
+        <circle cx="60" cy="47" r="27" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="8" opacity="0.9" filter="url(#collar-glow)"></circle>
+        <!-- Collar segments for visible rotation (8 segments with alternating colors) -->
+        <g class="cat-loader__collar-segments">
+          <!-- Segment 1 (0-45deg) - Gold -->
+          <path d="M 60 20 A 27 27 0 0 1 79.1 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 2 (45-90deg) - Yellow highlight -->
+          <path d="M 79.1 27.9 A 27 27 0 0 1 87 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 3 (90-135deg) - Gold -->
+          <path d="M 87 47 A 27 27 0 0 1 79.1 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 4 (135-180deg) - Yellow highlight -->
+          <path d="M 79.1 66.1 A 27 27 0 0 1 60 74" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 5 (180-225deg) - Gold -->
+          <path d="M 60 74 A 27 27 0 0 1 40.9 66.1" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 6 (225-270deg) - Yellow highlight -->
+          <path d="M 40.9 66.1 A 27 27 0 0 1 33 47" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 7 (270-315deg) - Gold -->
+          <path d="M 33 47 A 27 27 0 0 1 40.9 27.9" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <!-- Segment 8 (315-360deg) - Yellow highlight -->
+          <path d="M 40.9 27.9 A 27 27 0 0 1 60 20" stroke="var(--cat-color-collar-highlight, #FFE44D)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+        </g>
+        <!-- Inner ring for depth -->
+        <circle cx="60" cy="47" r="23" fill="none" stroke="var(--cat-color-collar-base, #FFD700)" stroke-width="2" opacity="0.5"></circle>
+      </g>
+      
+      <!-- Head (rendered last, in front of collar) -->
+      <g class="cat-loader__head">
+        <!-- Head -->
+        <circle cx="60" cy="40" r="25" fill="var(--cat-color-fur-primary, #F4A460)"></circle>
+        <!-- Ears (bigger, rounded, cat-like - not pointy) -->
+        <!-- Left ear - rounded triangle with wider base -->
+        <path d="M 36 30 Q 40 8 46 8 Q 52 8 56 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Right ear - rounded triangle with wider base -->
+        <path d="M 64 30 Q 68 8 74 8 Q 80 8 84 30" fill="var(--cat-color-fur-primary, #F4A460)"></path>
+        <!-- Inner ears (rounded, bigger) -->
+        <path d="M 38 28 Q 42 14 48 14 Q 50 14 52 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <path d="M 66 28 Q 70 14 76 14 Q 78 14 80 28" fill="var(--cat-color-fur-shadow, #D2691E)"></path>
+        <!-- Eyes -->
+        <circle cx="55" cy="38" r="3" fill="#000"></circle>
+        <circle cx="65" cy="38" r="3" fill="#000"></circle>
+        <!-- Nose -->
+        <path d="M 58 42 L 60 45 L 62 42 Z" fill="#FF69B4"></path>
+        <!-- Mouth -->
+        <path d="M 60 45 Q 55 48 50 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+        <path d="M 60 45 Q 65 48 70 46" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+      </g>
+      
+      <!-- Front Paw (animated - centered) -->
+      <g class="cat-loader__paw" transform-origin="60 60">
+        <ellipse cx="60" cy="60" rx="7" ry="9" fill="var(--cat-color-fur-primary, #F4A460)"></ellipse>
+        <!-- Paw pads -->
+        <circle cx="57" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="60" cy="64" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+        <circle cx="63" cy="62" r="2" fill="var(--cat-color-fur-shadow, #D2691E)"></circle>
+      </g>
+    </svg>
+  </div><style>
+    @keyframes paw-nudge {
+      0%, 100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translateX(-3px) translateY(-8px) rotate(-10deg);
+      }
+      40% {
+        transform: translateX(-5px) translateY(-12px) rotate(-15deg);
+      }
+      50% {
+        transform: translateX(-4px) translateY(-10px) rotate(-12deg);
+      }
+      60% {
+        transform: translateX(-2px) translateY(-6px) rotate(-8deg);
+      }
+      80% {
+        transform: translateX(-1px) translateY(-2px) rotate(-4deg);
+      }
+    }
+    
+    @keyframes collar-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes collar-wobble {
+      0%, 100% {
+        transform: translateX(0) translateY(0);
+      }
+      25% {
+        transform: translateX(1px) translateY(1px);
+      }
+      45% {
+        transform: translateX(-2px) translateY(-1px);
+      }
+      65% {
+        transform: translateX(1px) translateY(0);
+      }
+      85% {
+        transform: translateX(-1px) translateY(0);
+      }
+    }
+    
+    @keyframes body-bob {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+    
+    .cat-loader__paw {
+      animation: paw-nudge 1200ms var(--cat-motion-easing-elastic, cubic-bezier(0.34, 1.56, 0.64, 1)) infinite;
+    }
+    
+    .cat-loader__collar {
+      transform-origin: 60px 47px;
+      animation: collar-rotate 3600ms linear infinite;
+    }
+    
+    .cat-loader__body {
+      animation: body-bob 2400ms var(--cat-motion-easing-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .cat-loader__paw {
+        animation-duration: 3600ms;
+      }
+      .cat-loader__collar {
+        animation: collar-rotate 7200ms linear infinite;
+      }
+      .cat-loader__body {
+        animation: none;
+      }
+    }
+    
+    .cat-loader__print-placeholder {
+      display: none;
+    }
+    
+    @media print {
+      .cat-loader {
+        display: none !important;
+      }
+      
+      .cat-loader__print-placeholder {
+        display: block !important;
+        color: #000;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+    
+    @media (prefers-contrast: more) {
+      .cat-loader__paw,
+      .cat-loader__body circle,
+      .cat-loader__body ellipse,
+      .cat-loader__body path,
+      .cat-loader__collar circle {
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+    }
+    
+    @media (prefers-reduced-transparency: reduce) {
+      .cat-loader__collar {
+        opacity: 0.8 !important;
+        filter: none !important;
+      }
+    }
+  </style></div></cat-loader>"
+`;
