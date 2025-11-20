@@ -1,8 +1,57 @@
 # Cat Loader
 
-A lightweight, accessible loading indicator component.
+<div align="center">
 
 ![Cat Loader Example](assets/fallback.svg)
+
+**A lightweight, accessible loading indicator component with zero dependencies**
+
+[![Version](https://img.shields.io/npm/v/cat-loader.svg)](https://www.npmjs.com/package/cat-loader)
+[![License](https://img.shields.io/npm/l/cat-loader.svg)](LICENSE)
+[![Node](https://img.shields.io/node/v/cat-loader.svg)](package.json)
+
+[Installation](#installation) • [Quick Start](#quick-start) • [Documentation](#documentation) • [Examples](#examples) • [Contributing](#contributing)
+
+</div>
+
+## Features
+
+- 🎨 **Beautiful Animation** - Smooth cat loader with protective collar animation
+- ♿ **Accessible** - WCAG 2.1 Level AA compliant with full screen reader support
+- 🎯 **Zero Dependencies** - Pure vanilla JavaScript, no framework required
+- 📦 **Lightweight** - <8KB gzipped bundle size
+- 🎭 **Framework Support** - React, Vue 3, and Angular wrappers included
+- 🌓 **Theme Support** - Auto-detects light/dark mode, manual override available
+- 🎛️ **Customizable** - Design tokens system for easy theming
+- 🔒 **Privacy-Friendly** - Built-in PII redaction for analytics
+- 📊 **Observable** - Performance tracking and timeout detection
+- 🖨️ **Print-Friendly** - Automatic print styles with optional placeholder text
+- 🎪 **Shadow DOM** - Full support for style isolation
+- ♿ **Accessibility** - Respects `prefers-reduced-motion`, `prefers-contrast`, and more
+
+## Table of Contents
+
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+  - [Factory API](#factory-api)
+  - [Web Component](#web-component)
+  - [React](#react)
+  - [Vue 3](#vue-3)
+  - [Angular](#angular)
+- [Examples](#examples)
+  - [Complete Example](#complete-example)
+  - [Configuration Options](#configuration-options)
+  - [Optional Features](#optional-features)
+- [Advanced Usage](#advanced-usage)
+  - [CDN Usage](#cdn-usage)
+  - [Design Tokens](#design-tokens)
+  - [Shadow DOM](#shadow-dom)
+  - [Print Styles](#print-styles)
+- [Documentation](#documentation)
+- [Browser Support](#browser-support)
+- [Development](#development)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Installation
 
@@ -137,7 +186,9 @@ export class AppComponent {
 }
 ```
 
-## Complete Example
+## Examples
+
+### Complete Example
 
 Here's a complete example showing how to use Cat Loader in a real-world scenario with async data loading:
 
@@ -233,9 +284,9 @@ function DataLoader() {
 }
 ```
 
-## Configuration Options
+### Configuration Options
 
-### Size Options
+#### Size Options
 
 The loader supports different sizes:
 
@@ -250,7 +301,7 @@ const defaultLoader = CatLoader('#container', { size: 120 });
 const largeLoader = CatLoader('#container', { size: 160 });
 ```
 
-### Theme Options
+#### Theme Options
 
 ```javascript
 // Auto-detect system theme
@@ -263,7 +314,7 @@ const lightLoader = CatLoader('#container', { theme: 'light' });
 const darkLoader = CatLoader('#container', { theme: 'dark' });
 ```
 
-### Animation Speed
+#### Animation Speed
 
 Control the animation speed:
 
@@ -278,7 +329,7 @@ const normalLoader = CatLoader('#container', { animationSpeed: 1.0 });
 const fastLoader = CatLoader('#container', { animationSpeed: 2.0 });
 ```
 
-### Dynamic Updates
+#### Dynamic Updates
 
 Update loader properties at runtime:
 
@@ -296,9 +347,9 @@ loader.setTheme('dark');
 loader.stop();
 ```
 
-## Optional Features
+### Optional Features
 
-### Timeout
+#### Timeout
 
 Configure a timeout to detect when the loader runs longer than expected:
 
@@ -325,7 +376,7 @@ loader.on('cat-loader-timeout', (payload) => {
 <CatLoader :size="120" :timeout="5000" @timeout="handleTimeout" />
 ```
 
-### Performance Observer
+#### Performance Observer
 
 Enable automatic performance tracking:
 
@@ -350,7 +401,7 @@ loader.on('cat-loader-performance-measure', (payload) => {
 />
 ```
 
-### Event Callback
+#### Event Callback
 
 Use `onEvent` for analytics integration:
 
@@ -375,7 +426,7 @@ const loader = CatLoader('#container', {
 />
 ```
 
-### PII Redaction
+#### PII Redaction
 
 Redact sensitive information before sending events to analytics:
 
@@ -416,7 +467,104 @@ import { redactPII } from 'cat-loader/vue';
 import { redactPII } from 'cat-loader/angular';
 ```
 
-## Print Styles & Static Fallbacks
+## Advanced Usage
+
+### CDN Usage
+
+You can use Cat Loader directly from a CDN without npm:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="https://unpkg.com/cat-loader@1.0.0/dist/tokens.css" />
+  </head>
+  <body>
+    <div id="loader-container"></div>
+
+    <script type="module">
+      import { CatLoader } from 'https://unpkg.com/cat-loader@1.0.0/dist/index.js';
+
+      const loader = CatLoader('#loader-container', {
+        size: 120,
+        theme: 'auto',
+        label: 'Loading...',
+      });
+
+      loader.start();
+    </script>
+  </body>
+</html>
+```
+
+**Web Component via CDN:**
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="https://unpkg.com/cat-loader@1.0.0/dist/tokens.css" />
+  </head>
+  <body>
+    <script type="module">
+      import 'https://unpkg.com/cat-loader@1.0.0/dist/index.js';
+    </script>
+
+    <cat-loader size="120" theme="auto" label="Loading..."></cat-loader>
+  </body>
+</html>
+```
+
+### Design Tokens
+
+Customize the loader appearance using CSS custom properties:
+
+```css
+.my-loader {
+  --cat-color-fur-primary: #ff6b6b;
+  --cat-color-fur-border: #c92a2a;
+  --cat-color-collar-base: #4ecdc4;
+  --cat-color-collar-highlight: #45b7b8;
+  --cat-motion-easing-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+```
+
+```javascript
+const loader = CatLoader('.my-loader', { size: 120 });
+loader.start();
+```
+
+See the [Design Tokens Guide](docs/1.0.0/tokens-guide.md) for a complete list of available tokens.
+
+### Shadow DOM
+
+Cat Loader works seamlessly with Shadow DOM for style isolation:
+
+```javascript
+const shadowHost = document.createElement('div');
+const shadowRoot = shadowHost.attachShadow({ mode: 'open' });
+document.body.appendChild(shadowHost);
+
+// Create loader in shadow DOM
+const loader = CatLoader(shadowRoot, {
+  size: 120,
+  theme: 'auto',
+});
+
+loader.start();
+```
+
+**Web Component in Shadow DOM:**
+
+```html
+<div id="shadow-host"></div>
+
+<script>
+  const host = document.getElementById('shadow-host');
+  const shadow = host.attachShadow({ mode: 'open' });
+  shadow.innerHTML = '<cat-loader size="120" theme="auto"></cat-loader>';
+</script>
+```
 
 ### Print Styles
 
@@ -491,36 +639,6 @@ For no-JavaScript contexts (e.g., CSP-restricted emails), use the static fallbac
 
 The fallback SVG is located at `assets/fallback.svg` and can be used in environments where JavaScript is disabled or blocked.
 
-### Shadow DOM Support
-
-Cat Loader works seamlessly with Shadow DOM for style isolation:
-
-```javascript
-const shadowHost = document.createElement('div');
-const shadowRoot = shadowHost.attachShadow({ mode: 'open' });
-document.body.appendChild(shadowHost);
-
-// Create loader in shadow DOM
-const loader = CatLoader(shadowRoot, {
-  size: 120,
-  theme: 'auto',
-});
-
-loader.start();
-```
-
-**Web Component in Shadow DOM:**
-
-```html
-<div id="shadow-host"></div>
-
-<script>
-  const host = document.getElementById('shadow-host');
-  const shadow = host.attachShadow({ mode: 'open' });
-  shadow.innerHTML = '<cat-loader size="120" theme="auto"></cat-loader>';
-</script>
-```
-
 ### Media Query Support
 
 The loader respects user accessibility preferences:
@@ -531,80 +649,29 @@ The loader respects user accessibility preferences:
 
 These preferences are automatically detected and applied. No configuration needed.
 
-## CDN Usage
-
-You can use Cat Loader directly from a CDN without npm:
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <link rel="stylesheet" href="https://unpkg.com/cat-loader@1.0.0/dist/tokens.css" />
-  </head>
-  <body>
-    <div id="loader-container"></div>
-
-    <script type="module">
-      import { CatLoader } from 'https://unpkg.com/cat-loader@1.0.0/dist/index.js';
-
-      const loader = CatLoader('#loader-container', {
-        size: 120,
-        theme: 'auto',
-        label: 'Loading...',
-      });
-
-      loader.start();
-    </script>
-  </body>
-</html>
-```
-
-**Web Component via CDN:**
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <link rel="stylesheet" href="https://unpkg.com/cat-loader@1.0.0/dist/tokens.css" />
-  </head>
-  <body>
-    <script type="module">
-      import 'https://unpkg.com/cat-loader@1.0.0/dist/index.js';
-    </script>
-
-    <cat-loader size="120" theme="auto" label="Loading..."></cat-loader>
-  </body>
-</html>
-```
-
-## Design Tokens
-
-Customize the loader appearance using CSS custom properties:
-
-```css
-.my-loader {
-  --cat-color-fur-primary: #ff6b6b;
-  --cat-color-fur-border: #c92a2a;
-  --cat-color-collar-base: #4ecdc4;
-  --cat-color-collar-highlight: #45b7b8;
-  --cat-motion-easing-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-```
-
-```javascript
-const loader = CatLoader('.my-loader', { size: 120 });
-loader.start();
-```
-
-See the [Design Tokens Guide](docs/1.0.0/tokens-guide.md) for a complete list of available tokens.
-
 ## Documentation
 
-- [API Reference](docs/API.md)
-- [Accessibility Report](docs/ACCESSIBILITY_REPORT.md)
-- [Design Tokens Guide](docs/1.0.0/tokens-guide.md)
+- 📚 [API Reference](docs/API.md) - Complete API documentation with all methods, props, and events
+- ♿ [Accessibility Report](docs/ACCESSIBILITY_REPORT.md) - WCAG 2.1 Level AA compliance documentation
+- 🎨 [Design Tokens Guide](docs/1.0.0/tokens-guide.md) - Complete guide to customizing appearance
+- 📊 [Analytics Integration](docs/1.0.0/analytics-integration.md) - Guide for analytics integration
 
-## Development Setup
+## Browser Support
+
+Cat Loader supports all modern browsers:
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+**Requirements:**
+
+- ES modules support
+- CSS custom properties support
+- Shadow DOM support (for web component API)
+
+## Development
 
 ### Prerequisites
 
@@ -638,7 +705,7 @@ npm run lint
 npm run test
 ```
 
-## Available Scripts
+### Available Scripts
 
 - `npm run lint` - Run ESLint to check for code issues
 - `npm run lint:fix` - Run ESLint and automatically fix issues
@@ -647,9 +714,13 @@ npm run test
 - `npm run test` - Run tests once
 - `npm run test:watch` - Run tests in watch mode
 - `npm run test:coverage` - Run tests with coverage report
+- `npm run test:visual` - Run visual regression tests
+- `npm run test:visual:update` - Update visual regression snapshots
+- `npm run build` - Build the project
 - `npm run ci:test` - Run CI workflow locally (lint, format check, test, and coverage)
+- `npm run ci:full` - Run all quality checks (lint, format, test, coverage, duplicates, deps, size)
 
-## CI/CD
+### CI/CD
 
 The project uses GitHub Actions for continuous integration. The CI pipeline runs on every pull request and push to main/master branches:
 
@@ -662,49 +733,27 @@ The project uses GitHub Actions for continuous integration. The CI pipeline runs
 - **Static Analysis job**: Runs jscpd (duplicate detection, <5% threshold) and depcheck (unused dependencies)
 - **Publish job**: Automatically publishes to npm on version tags (v\*)
 
-### Visual Regression Testing
-
-Visual regression tests use Playwright to capture screenshots of all key loader states:
-
-- Light/dark/auto themes
-- Different sizes (80px, 120px, 160px)
-- Reduced motion mode
-- Shadow DOM mode
-
-To update baseline screenshots after intentional visual changes:
-
-```bash
-npm run test:visual:update
-```
-
-### Static Analysis
-
-The project enforces code quality through:
-
-- **jscpd**: Detects duplicate code (threshold: <5%)
-- **depcheck**: Identifies unused dependencies
-- **ESLint complexity rules**: Max complexity 30, max depth 4, max lines per function 120
-
-### Bundle Size
-
-Bundle size is enforced at 15KB gzipped. Check current size:
-
-```bash
-npm run check:size
-```
-
-You can test the CI workflow locally using `npm run ci:test` or `npm run ci:full` (includes all quality checks). The CI workflow is also tested during commits (pre-commit hook runs lint/format checks) and can be run manually.
+See [CI/CD Documentation](docs/CI_CD.md) for more details.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on contributing to this project.
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on contributing to this project.
 
 ## Author
 
-Vadim Nareyko <vadim@nareyko.com>
+**Vadim Nareyko**  
+<vadim@nareyko.com>
 
 ## License
 
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
 
 For commercial use or proprietary projects that cannot comply with GPL-3.0, a commercial license is available by request. Please contact **Vadim Nareyko** at **vadim@nareyko.com** for commercial licensing options.
+
+---
+
+<div align="center">
+
+Made with ❤️ by [Vadim Nareyko](mailto:vadim@nareyko.com)
+
+</div>
