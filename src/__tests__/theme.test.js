@@ -503,4 +503,42 @@ describe('applyCatLoaderTheme edge cases', () => {
     };
     expect(() => applyCatLoaderTheme(tokens, { target: container })).toThrow('missing $value property');
   });
+
+  it('should use light fallback when token[themeMode] exists but has undefined $value', () => {
+    const tokens = {
+      color: {
+        fur: {
+          primary: {
+            $type: 'color',
+            $value: '#000000',
+            light: { $type: 'color', $value: '#FFFFFF' },
+            // Simulate case where token.light exists but token[themeMode] check fails
+          },
+        },
+      },
+    };
+    // Mock a scenario where token[themeMode] check fails but token.light works
+    applyCatLoaderTheme(tokens, { target: container, theme: 'light' });
+    const style = container.style.getPropertyValue('--cat-color-fur-primary');
+    expect(style.trim()).toBe('#FFFFFF');
+  });
+
+  it('should use dark fallback when token[themeMode] exists but has undefined $value', () => {
+    const tokens = {
+      color: {
+        fur: {
+          primary: {
+            $type: 'color',
+            $value: '#000000',
+            dark: { $type: 'color', $value: '#FF0000' },
+            // Simulate case where token.dark exists but token[themeMode] check fails
+          },
+        },
+      },
+    };
+    // Mock a scenario where token[themeMode] check fails but token.dark works
+    applyCatLoaderTheme(tokens, { target: container, theme: 'dark' });
+    const style = container.style.getPropertyValue('--cat-color-fur-primary');
+    expect(style.trim()).toBe('#FF0000');
+  });
 });

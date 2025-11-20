@@ -133,7 +133,7 @@
         <div class="loader-container">
           <cat-loader theme="light" label="Light theme" aria-label="Light theme"></cat-loader>
         </div>
-        <div class="loader-container" style="background: #000;">
+        <div class="loader-container" style="background: #000">
           <cat-loader theme="dark" label="Dark theme" aria-label="Dark theme"></cat-loader>
         </div>
       </div>
@@ -275,7 +275,6 @@
       </div>
     </div>
 
-
     <script type="module">
       import { CatLoaderElement, defineCatLoaderElement } from './src/web-component.js';
       import { CatLoader } from './src/cat-loader-factory.js';
@@ -381,38 +380,53 @@
 
       // Toggle theme
       window.toggleTheme = function () {
-        const container = document.getElementById('theme-toggle-demo');
-        const currentTheme = getCurrentTheme();
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        const loaderElement = document.querySelector('#theme-toggle-demo cat-loader');
+        if (!loaderElement) return;
 
-        const tokens = {
-          color: {
-            cat: {
-              fur: {
-                primary: {
-                  $type: 'color',
-                  $value: '#F4A460',
-                  light: { $type: 'color', $value: '#F4A460' },
-                  dark: { $type: 'color', $value: '#E8956F' },
-                },
-              },
-            },
-            collar: {
-              base: {
-                $type: 'color',
-                $value: '#FFD700',
-                light: { $type: 'color', $value: '#FFD700' },
-                dark: { $type: 'color', $value: '#FFA500' },
-              },
-            },
-          },
-        };
+        const currentTheme = loaderElement.getAttribute('theme') || 'auto';
+        let newTheme;
 
-        applyCatLoaderTheme(tokens, { target: container, theme: newTheme });
+        // Cycle through: auto -> light -> dark -> auto
+        if (currentTheme === 'auto') {
+          newTheme = 'light';
+        } else if (currentTheme === 'light') {
+          newTheme = 'dark';
+        } else {
+          newTheme = 'auto';
+        }
+
+        loaderElement.setAttribute('theme', newTheme);
+
+        // Update display immediately with the new theme attribute
         const currentThemeEl = document.getElementById('current-theme');
         if (currentThemeEl) {
-          currentThemeEl.textContent = newTheme;
+          // Show resolved theme: if 'auto', show system preference, otherwise show the theme
+          const displayTheme = newTheme === 'auto' ? getCurrentTheme() : newTheme;
+          currentThemeEl.textContent = displayTheme;
         }
+
+        // Also listen for theme-changed event to update display with actual resolved theme
+        const updateDisplay = () => {
+          const currentThemeEl = document.getElementById('current-theme');
+          if (currentThemeEl) {
+            try {
+              const state = loaderElement.getState();
+              if (state && state.theme) {
+                currentThemeEl.textContent = state.theme;
+              }
+            } catch (e) {
+              // Ignore errors
+            }
+          }
+        };
+
+        // Listen for one theme-changed event
+        loaderElement.addEventListener('cat-loader-theme-changed', updateDisplay, { once: true });
+
+        // Fallback: update after a short delay if event doesn't fire
+        setTimeout(() => {
+          updateDisplay();
+        }, 100);
       };
 
       // Event system demo
@@ -549,7 +563,6 @@
           document.getElementById('stop-print-btn').disabled = true;
         }
       };
-
     </script>
 
     <div class="demo-section">

@@ -8,6 +8,17 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { CatLoader } from '../cat-loader-factory.js';
 import { defineCatLoaderElement } from '../web-component.js';
 
+/**
+ * Normalizes dynamic instance IDs in HTML for consistent snapshots
+ * @param {string} html - HTML string to normalize
+ * @returns {string} Normalized HTML with consistent instance IDs
+ */
+function normalizeInstanceIds(html) {
+  // Replace all instance IDs with a consistent placeholder
+  // Pattern: cat-loader-{timestamp}-{random}
+  return html.replace(/cat-loader-\d+-[a-z0-9]+/g, 'cat-loader-0000000000000-testid');
+}
+
 describe('Snapshot Tests', () => {
   let container;
 
@@ -26,25 +37,25 @@ describe('Snapshot Tests', () => {
     it('should match snapshot for size 80', () => {
       const loader = CatLoader(container, { size: 80 });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot for size 120 (default)', () => {
       const loader = CatLoader(container);
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot for size 160', () => {
       const loader = CatLoader(container, { size: 160 });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot for size 200', () => {
       const loader = CatLoader(container, { size: 200 });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
   });
 
@@ -52,19 +63,19 @@ describe('Snapshot Tests', () => {
     it('should match snapshot for light theme', () => {
       const loader = CatLoader(container, { theme: 'light' });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot for dark theme', () => {
       const loader = CatLoader(container, { theme: 'dark' });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot for auto theme', () => {
       const loader = CatLoader(container, { theme: 'auto' });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
   });
 
@@ -72,19 +83,19 @@ describe('Snapshot Tests', () => {
     it('should match snapshot without label', () => {
       const loader = CatLoader(container);
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot with label', () => {
       const loader = CatLoader(container, { label: 'Loading data...' });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot with custom aria-label', () => {
       const loader = CatLoader(container, { ariaLabel: 'Please wait' });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot with both label and aria-label', () => {
@@ -93,7 +104,7 @@ describe('Snapshot Tests', () => {
         ariaLabel: 'Please wait while content loads',
       });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
   });
 
@@ -105,7 +116,7 @@ describe('Snapshot Tests', () => {
         label: 'Processing...',
       });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot for dark theme with label and size 200', () => {
@@ -115,7 +126,7 @@ describe('Snapshot Tests', () => {
         label: 'Loading content...',
       });
       loader.start();
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
   });
 
@@ -139,28 +150,28 @@ describe('Snapshot Tests', () => {
     it('should match snapshot for web component with default attributes', () => {
       const element = document.createElement('cat-loader');
       container.appendChild(element);
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot for web component with size attribute', () => {
       const element = document.createElement('cat-loader');
       element.setAttribute('size', '160');
       container.appendChild(element);
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot for web component with theme attribute', () => {
       const element = document.createElement('cat-loader');
       element.setAttribute('theme', 'dark');
       container.appendChild(element);
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot for web component with label attribute', () => {
       const element = document.createElement('cat-loader');
       element.setAttribute('label', 'Loading...');
       container.appendChild(element);
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
 
     it('should match snapshot for web component with all attributes', () => {
@@ -170,7 +181,7 @@ describe('Snapshot Tests', () => {
       element.setAttribute('label', 'Processing data...');
       element.setAttribute('aria-label', 'Custom loading message');
       container.appendChild(element);
-      expect(container.innerHTML).toMatchSnapshot();
+      expect(normalizeInstanceIds(container.innerHTML)).toMatchSnapshot();
     });
   });
 
