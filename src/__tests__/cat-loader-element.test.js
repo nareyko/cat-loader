@@ -97,6 +97,37 @@ describe('CatLoaderElement', () => {
 
       expect(element.ariaLabel).toBe('Custom loading');
     });
+
+    it('should parse print-placeholder attribute', () => {
+      const element = document.createElement('cat-loader');
+      element.setAttribute('print-placeholder', 'Loading complete');
+      container.appendChild(element);
+
+      expect(element.printPlaceholder).toBe('Loading complete');
+    });
+
+    it('should return null when print-placeholder is not set', () => {
+      const element = document.createElement('cat-loader');
+      container.appendChild(element);
+
+      expect(element.printPlaceholder).toBeNull();
+    });
+
+    it('should create print placeholder element when print-placeholder attribute is set', () => {
+      const element = document.createElement('cat-loader');
+      element.setAttribute('print-placeholder', 'Loading complete');
+      container.appendChild(element);
+
+      // Wait for connectedCallback to execute
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          const placeholder = element.querySelector('.cat-loader__print-placeholder');
+          expect(placeholder).toBeTruthy();
+          expect(placeholder.textContent).toBe('Loading complete');
+          resolve();
+        }, 10);
+      });
+    });
   });
 
   describe('properties', () => {

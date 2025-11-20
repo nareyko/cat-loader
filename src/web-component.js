@@ -43,6 +43,7 @@ export class CatLoaderElement extends HTMLElement {
       animationSpeed: this._parseAnimationSpeed(),
       label: this.getAttribute('label') || '',
       ariaLabel: this.getAttribute('aria-label') || 'Loading',
+      printPlaceholder: this.getAttribute('print-placeholder') || null,
     };
   }
 
@@ -244,6 +245,26 @@ export class CatLoaderElement extends HTMLElement {
   }
 
   /**
+   * Gets the print-placeholder attribute
+   * @returns {string|null}
+   */
+  get printPlaceholder() {
+    return this.getAttribute('print-placeholder');
+  }
+
+  /**
+   * Sets the print-placeholder attribute
+   * @param {string|null} value
+   */
+  set printPlaceholder(value) {
+    if (value) {
+      this.setAttribute('print-placeholder', value);
+    } else {
+      this.removeAttribute('print-placeholder');
+    }
+  }
+
+  /**
    * Starts the loader
    */
   start() {
@@ -314,7 +335,7 @@ export class CatLoaderElement extends HTMLElement {
    * Observed attributes
    */
   static get observedAttributes() {
-    return ['size', 'theme', 'animation-speed', 'label', 'aria-label', 'use-shadow-dom'];
+    return ['size', 'theme', 'animation-speed', 'label', 'aria-label', 'print-placeholder', 'use-shadow-dom'];
   }
 
   /**
@@ -332,7 +353,8 @@ export class CatLoaderElement extends HTMLElement {
         name === 'animation-speed' ||
         name === 'theme' ||
         name === 'label' ||
-        name === 'aria-label'
+        name === 'aria-label' ||
+        name === 'print-placeholder'
       ) {
         // Re-initialize core with new config
         const wasStarted = this._core.isStarted;
