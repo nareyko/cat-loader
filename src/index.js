@@ -6,3 +6,4 @@
 
 export { applyCatLoaderTheme, getCurrentTheme } from './theme.js';
 export { CatLoaderElement, defineCatLoaderElement } from './web-component.js';
+// Test comment
