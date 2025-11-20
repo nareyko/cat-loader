@@ -494,6 +494,17 @@ export class CatLoaderCore {
   destroy() {
     try {
       this.stop();
+      // Remove all DOM event listeners
+      if (this._domEventHandlers) {
+        this._domEventHandlers.forEach((handlers, eventName) => {
+          handlers.forEach((h) => {
+            if (this.container) {
+              this.container.removeEventListener(eventName, h.handler);
+            }
+          });
+        });
+        this._domEventHandlers.clear();
+      }
       // Remove all event listeners
       this.eventListeners.clear();
       this.container = null;
@@ -501,6 +512,16 @@ export class CatLoaderCore {
     } catch (error) {
       this.handleError(error, 'DestroyError');
       // Force cleanup
+      if (this._domEventHandlers) {
+        this._domEventHandlers.forEach((handlers, eventName) => {
+          handlers.forEach((h) => {
+            if (this.container) {
+              this.container.removeEventListener(eventName, h.handler);
+            }
+          });
+        });
+        this._domEventHandlers.clear();
+      }
       this.eventListeners.clear();
       this.container = null;
       this.config = null;

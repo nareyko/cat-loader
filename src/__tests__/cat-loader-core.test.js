@@ -437,6 +437,48 @@ describe('CatLoaderCore', () => {
       expect(core.container).toBeNull();
       expect(core.config).toBeNull();
     });
+
+    it('should remove all event listeners on destroy', () => {
+      const core = new CatLoaderCore(container);
+      const callback1 = vi.fn();
+      const callback2 = vi.fn();
+      core.on('cat-loader-start', callback1);
+      core.on('cat-loader-stop', callback2);
+      core.start();
+
+      // Verify listeners are registered
+      expect(core.eventListeners.size).toBe(2);
+      expect(core._domEventHandlers?.size || 0).toBe(2);
+
+      core.destroy();
+
+      // Verify event listeners are removed
+      expect(core.eventListeners.size).toBe(0);
+      expect(core._domEventHandlers?.size || 0).toBe(0);
+    });
+
+    it('should not leak memory with multiple create/destroy cycles', () => {
+      // Test multiple create/destroy cycles to ensure no memory leaks
+      for (let i = 0; i < 10; i++) {
+        const core = new CatLoaderCore(container);
+        const callback = vi.fn();
+        core.on('cat-loader-start', callback);
+        core.on('cat-loader-stop', callback);
+        core.on('cat-loader-theme-changed', callback);
+        core.on('cat-loader-error', callback);
+        core.start();
+        core.stop();
+        core.destroy();
+
+        // Verify cleanup after each cycle
+        expect(core.eventListeners.size).toBe(0);
+        expect(core._domEventHandlers?.size || 0).toBe(0);
+      }
+
+      // If we get here without errors, cleanup is working correctly
+      // Note: Full memory profiling requires browser DevTools
+      expect(container).toBeTruthy();
+    });
   });
 
   describe('getState', () => {
